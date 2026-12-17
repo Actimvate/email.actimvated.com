@@ -1,0 +1,3 @@
+# Local research downloads and screenshots stay local; the generator is kept.
+research/*
+!research/build_site.py
