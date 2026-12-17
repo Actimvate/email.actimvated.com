@@ -14,10 +14,12 @@ The first build was rejected for looking like a generic premium template: sage/c
 - **New palette tied to the supplied black-and-gold Actimvated mark:** ink `#0F0E0C`, deep panel `#191713`, bone `#F4F1E9`, paper `#FBFAF6`, warm solid grays, and one bronze accent `#855426` with a warm gold `#E2C07D` on dark. No sage, no cream/rust, no gradients.
 - **The supplied Actimvated logo mark** is now used in the header, footer, favicons and OG card, inside a bone tile so the black and gold read on dark surfaces.
 - **Email Kong-style floating header:** brand left, translucent pill nav centre, status pill + bronze CTA right. It turns into one dark frosted pill on scroll.
-- **Scroll-driven hero:** the hero is a 280vh section with a sticky stage. Copy stays anchored while three tilted columns of full email designs move upward through a fixed frame as you scroll, revealing different designs and different sections of each. The hero only leaves when its section scrolls out of view. No designs "fly away" independently.
+- **Scroll-driven hero, unboxed:** the hero is a 280vh section with a sticky stage. There is no frame, panel or progress bar. Three tilted columns of full email designs spill from the centre of the page past the right edge and move upward as you scroll, revealing different designs and different sections of each. Copy stays anchored. The hero only leaves when its section scrolls out of view.
+- **Two-line hero headline:** "Ads bring active income." / "Email makes it passive." Copy occupies 55% of the shell, reaching the centre of the section. At 1440px the copy ends at 786px and the unboxed designs begin at 806px.
 - **Sticky / Yocto-style work scroller:** a horizontal rail of eight complete email designs. Drag it sideways with the mouse, use the arrow buttons or arrow keys, and hover any design and scroll inside it to read from header to footer. Touch users swipe sideways and tap a design to open the full email.
 - **Work page shelf:** all eight designs in a three-column grid of tall scroll windows, plus a dialog showing each full email. Nothing is cropped to a thumbnail.
-- **Consistent sides:** one `.shell` grid (`max-width: 1440px`, padding `clamp(20px, 3.9vw, 56px)`) owns every section. At 1440px the logo tile starts at 56px, hero copy at 56px, work heading at 56px, and the gallery, header CTA and ledger end at 1384px.
+- **Consistent sides:** one `.shell` grid (`max-width: 1440px`, padding `clamp(20px, 3.9vw, 56px)`) owns every section. At 1440px the logo tile, hero copy, work heading and ledger start at 56px; header CTA and shell sections end at 1384px; the hero designs deliberately bleed past 1440px to the viewport edge.
+- **Final CTA rebuilt as a split section:** the dark CTA now shares its section with a tilted, unboxed Begmann email bleeding in from the right, with the copy and the three next-step columns held to 60% on the left. Works, pricing and about CTA buttons now use the bronze fill so they read as buttons on the dark ground.
 - **No em dashes or en dashes** anywhere in the generated HTML. Ranges use hyphens; lists use commas, colons or brackets.
 - **Founder section removed from the homepage.** Timothy's story, photo and review live only on `about.html`.
 - **No decorative gradients, blobs, stock teams, icon circles or fake badges.** Bronze is the single accent, with one full-bleed bronze feature band for the publisher case.
@@ -55,7 +57,7 @@ Open <http://127.0.0.1:8765/>.
 | `assets/fonts/InterTight-var.woff2` | The single self-hosted variable font (400-600). |
 | `assets/img/actimvated-mark.png` | Supplied Actimvated mark, background removed from the 512px source. |
 | `assets/img/work-*-full.webp` | Complete email designs at 720px wide (8 files) used in the hero, rail, grid and dialog. |
-| `assets/img/og-image-v3.jpg` | 1200x630 social card built from the new hero composition. |
+| `assets/img/og-image-v4.jpg` | 1200x630 social card built from the final bronze hero composition and two-line headline. |
 | `assets/img/favicon-32.png`, `apple-touch-icon.png`, `founder-timothy.webp` | Icons and founder photo. |
 | `research/build_site.py` | Generator for all nine HTML pages (shared header, footer, metadata, home, work, pricing, about, contact, legal, thank-you, 404). |
 | `research/` | Working research, reference screenshots, QA captures and generator helpers; not required at runtime and ignored by git except `build_site.py`. |
@@ -76,7 +78,7 @@ git commit -m "Describe the change"
 git push origin main
 ```
 
-GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four hours (`Cache-Control: max-age=14400`) and HTML for ten minutes. CSS and JS URLs carry `?v=3`; when you make a major asset change, bump `?v=3` in `page()` (or purge the Cloudflare cache for `email.actimvated.com`).
+GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four hours (`Cache-Control: max-age=14400`) and HTML for ten minutes. CSS and JS URLs carry `?v=4`; when you make a major asset change, bump `?v=4` in `page()` (or purge the Cloudflare cache for `email.actimvated.com`).
 
 ### Current hosting details
 
@@ -105,7 +107,7 @@ https://formsubmit.co/tim@actimvated.com
 - **No console errors or failed local assets**, all internal links and anchors resolve.
 - **No em or en dash characters** in any generated HTML file.
 - **Interactions tested in Playwright:** hero scroll progress + track transforms at 0/450/900/1350/1750px; rail next button scrolls 432px and updates `02 / 08`; hovering card 2 and wheeling scrolls its inner email `420px`; mouse drag starting on a card moves the rail `432 -> 692`; open full email opens the dialog with the right full asset, Esc closes and returns focus; mobile tap opens the dialog; mobile nav opens with focus trap; invalid form shows 3 field errors and focuses first name.
-- **Layout checks:** at 1440px header logo tile starts at 56px, hero copy at 56px, work heading/list at 56px, gallery and header actions end at 1384px; hero fits 1280x720 without clipping.
+- **Layout checks (revision 3):** at 1440px H1 is exactly two lines (60px each); copy spans 56px to 786px and unboxed designs begin at 806px, bleeding to 1468px. Checked 375, 390, 768, 1024, 1100, 1280, 1440 and 1920px with zero horizontal overflow. CTA split verified on home and pricing: bronze button visible, art clipped by section edge, text held to 60%.
 - **Fonts and requests:** one self-hosted font family, no runtime third-party calls, no analytics.
 
 ## Still to do (business/hosting, not design)

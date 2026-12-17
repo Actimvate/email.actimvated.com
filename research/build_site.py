@@ -173,8 +173,11 @@ def footer():
 </footer>'''
 
 
-def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v3.jpg", og_type="website", extra_head="", body_class=""):
+def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v4.jpg", og_type="website", extra_head="", body_class=""):
     canonical_url = SITE + "/" if canonical == "index.html" else SITE + "/" + canonical
+    cta_art = '<div class="big-cta__art" aria-hidden="true"><img src="assets/img/work-begmann-full.webp" alt="" width="720" height="4256" loading="lazy" decoding="async"></div>'
+    body = body.replace('<section class="section big-cta" id="audit">', '<section class="section big-cta" id="audit">' + cta_art)
+    body = body.replace('<section class="section section--paper big-cta">', '<section class="section section--paper big-cta">' + cta_art)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -185,8 +188,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <link rel="canonical" href="{canonical_url}">
   <meta name="theme-color" content="#0F0E0C">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="assets/img/favicon-32.png?v=3" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+  <link rel="icon" href="assets/img/favicon-32.png?v=4" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=4">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Actimvated">
   <meta property="og:locale" content="en_US">
@@ -200,8 +203,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{SITE}/{og_image}">
-  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=3" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=4" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -210,7 +213,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>
 '''
@@ -244,7 +247,7 @@ def home_body():
     <div class="shell hero-layout">
       <div class="hero-copy">
         <div class="eyebrow">Email marketing for ecommerce brands</div>
-        <h1 id="hero-title"><span class="line">Ads bring the active income.</span> <span class="line accent-text">Email brings the passive.</span></h1>
+        <h1 id="hero-title"><span class="line">Ads bring active income.</span> <span class="line accent-text">Email makes it passive.</span></h1>
         <p class="hero-lead">You already paid to acquire the customer. We build the flows, campaigns and deliverability that bring them back, so revenue keeps arriving after the ad click stops.</p>
         <div class="cta-row">
           <a class="btn btn--accent" href="contact.html">Get my free audit {ARROW}</a>
@@ -254,12 +257,7 @@ def home_body():
         <div class="hero-platforms"><span>Klaviyo</span><span>MailerLite</span><span>Kit</span><span>Omnisend</span></div>
       </div>
 
-      <div class="hero-gallery" data-hero-gallery aria-label="Full email designs moving through three columns as the page scrolls">
-        <div class="hero-gallery__bar">
-          <span>Full email designs</span>
-          <span class="hero-gallery__progress" aria-hidden="true"><i data-hero-progress></i></span>
-          <span>Scroll to flick through</span>
-        </div>
+      <div class="hero-designs" data-hero-gallery role="img" aria-label="Full email designs moving through three columns as the page scrolls">
         <div class="hero-plane" aria-hidden="true">
           {hero_plane}
         </div>
@@ -635,7 +633,7 @@ def write_home():
     body = home_body()
     jsonld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v3.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
+{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v4.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
 {"@type":"WebSite","@id":"https://email.actimvated.com/#website","url":"https://email.actimvated.com/","name":"Actimvated Email","publisher":{"@id":"https://email.actimvated.com/#org"},"inLanguage":"en"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What exactly do I get in the free audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep."}},
