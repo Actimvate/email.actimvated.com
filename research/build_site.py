@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """Builds the static Actimvated Email site into the project root.
-Run from anywhere: python research/build_site.py
+Run: python research/build_site.py
 """
 from pathlib import Path
-import html
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://email.actimvated.com"
@@ -12,35 +11,45 @@ UPDATED = "17 December 2026"
 
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
+MARK = "assets/img/actimvated-mark.png"
 
 DESIGNS = [
-    dict(slug="begmann", brand="Begmann", type="Cart follow-up · atelier", alt="Begmann email headed Ein kleines Dankeschön with a 10% offer in deep green and cream."),
-    dict(slug="thisscent", brand="This Scent", type="Abandoned checkout · fragrance", alt="This Scent email for perfume 707 on a black background with a gold-lit bottle."),
-    dict(slug="showerlabs", brand="Shower Labs", type="VIP launch · skincare", alt="Shower Labs launch email with five skincare products and a Danish VIP offer."),
-    dict(slug="brevite", brand="Liquid I.V.", type="Welcome campaign · hydration", alt="Liquid I.V. email in bright blue with a person pouring a hydration stick into a glass."),
-    dict(slug="dare", brand="Whiskey Road Hat Co.", type="Campaign · western", alt="Whiskey Road Hat Co. email for The Country Club with two smiling women in caps."),
-    dict(slug="lumya", brand="Lumya", type="Final-hours reminder · beauty", alt="Lumya final-hours email offering a free Anti-Cellulite Cream with a product jar and red free tag."),
-    dict(slug="shades", brand="The Pink Room", type="Seasonal campaign · hair", alt="The Pink Room Shades of the Season email with tape-in hair extensions and a pink swoosh."),
-    dict(slug="dreamydog", brand="Dreamydog", type="Educational campaign · pet", alt="Dreamydog email asking Not Sure Which Bed Size Is Right For Your Dog above a photo of a small dog."),
+    dict(slug="thisscent", brand="This Scent", type="Abandoned checkout · fragrance", h=4206, alt="This Scent abandoned checkout email for perfume 707 on a black background with a lit glass bottle."),
+    dict(slug="begmann", brand="Begmann", type="Cart follow-up · atelier", h=4256, alt="Begmann cart follow-up email headed Ein kleines Dankeschön with a 10% offer in deep green and cream."),
+    dict(slug="showerlabs", brand="Shower Labs", type="VIP launch · skincare", h=3961, alt="Shower Labs launch email with five skincare products and a Danish VIP early-access offer."),
+    dict(slug="brevite", brand="Liquid I.V.", type="Welcome campaign · hydration", h=4225, alt="Liquid I.V. welcome email in bright blue showing a person pouring a hydration stick into a glass."),
+    dict(slug="lumya", brand="Lumya", type="Final-hours reminder · beauty", h=2647, alt="Lumya final-hours email offering a free Anti-Cellulite Cream with a product jar and red free tag."),
+    dict(slug="dare", brand="Whiskey Road Hat Co.", type="Campaign · western", h=4880, alt="Whiskey Road Hat Co. campaign email for The Country Club with two smiling women in caps."),
+    dict(slug="shades", brand="The Pink Room", type="Seasonal campaign · hair", h=1953, alt="The Pink Room Shades of the Season email with tape-in hair extensions and a pink swoosh."),
+    dict(slug="dreamydog", brand="Dreamydog", type="Educational campaign · pet", h=3812, alt="Dreamydog educational email asking which bed size is right for your dog, above a photo of a small dog."),
 ]
+DESIGN_BY_SLUG = {d["slug"]: d for d in DESIGNS}
 
 
-def design_card(d, gallery=False):
-    return f'''<button class="design-card" type="button" data-design
+def work_card(d, index, eager=False):
+    n = f"{index + 1:02d}"
+    loading = 'loading="eager"' if eager else 'loading="lazy"'
+    return f'''<article class="work-card" data-design
         data-brand="{d['brand']}" data-type="{d['type']}"
-        data-src="assets/img/work-{d['slug']}.webp"
+        data-src="assets/img/work-{d['slug']}-full.webp"
         data-full="assets/img/work-{d['slug']}-full.webp"
         data-alt="{d['alt']}">
-        <span class="design-card__media">
-          <img src="assets/img/work-{d['slug']}.webp" alt="{d['alt']}" width="900" height="1125" loading="lazy" decoding="async">
-          <span class="design-card__view" aria-hidden="true">View full email ↗</span>
-        </span>
-        <span class="design-card__caption"><strong>{d['brand']}</strong><span>{d['type']}</span></span>
-      </button>'''
+        <div class="work-card__meta">
+          <div class="work-card__brand"><strong>{d['brand']}</strong><span>{d['type']}</span></div>
+          <span class="work-card__index">{n}</span>
+        </div>
+        <div class="work-viewport" tabindex="0" role="region" aria-label="{d['brand']} email design. Scroll inside to read the full email, or open full email.">
+          <img src="assets/img/work-{d['slug']}-full.webp" alt="{d['alt']}" width="720" height="{d['h']}" {loading} decoding="async">
+        </div>
+        <div class="work-card__foot">
+          <span class="work-scroll-hint">Scroll inside to read</span>
+          <button class="open-design" type="button">Open full email <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>'''
 
 
 def design_dialog():
-    return f'''<dialog class="design-dialog" id="design-dialog" aria-labelledby="design-dialog-title">
+    return '''<dialog class="design-dialog" id="design-dialog" aria-labelledby="design-dialog-title">
     <div class="design-dialog__bar">
       <div class="design-dialog__title" id="design-dialog-title">Email design</div>
       <div class="design-dialog__tools">
@@ -59,12 +68,12 @@ def design_dialog():
       <div class="design-dialog__stage" role="region" aria-label="Full email design. Scroll inside this region to read it." tabindex="0"><img data-dialog-img src="" alt="" width="720" height="1200"></div>
       <div class="design-dialog__info">
         <div>
-          <div class="eyebrow" style="margin-bottom:10px">Selected email design</div>
-          <h2 data-dialog-title>—</h2>
-          <p data-dialog-type style="margin-top:8px;color:var(--muted)">—</p>
+          <div class="eyebrow" style="margin-bottom:12px">Full email design</div>
+          <h2 data-dialog-title>Email design</h2>
+          <p data-dialog-type style="margin-top:8px;color:var(--muted)">Email design</p>
         </div>
-        <p class="small">A mix of client emails and self-initiated concepts, shown as design samples. Scroll inside the image to see the full email.</p>
-        <p class="design-dialog__count" data-dialog-count>—</p>
+        <p class="small">Shown complete, from header to footer. A mix of client emails and self-initiated concepts. Use the left and right arrow keys to move through the shelf.</p>
+        <p class="design-dialog__count" data-dialog-count>Email shown in full</p>
       </div>
     </div>
   </dialog>'''
@@ -74,12 +83,12 @@ def header(active=""):
     def cur(page):
         return ' aria-current="page"' if active == page else ""
     return f'''<a class="skip-link" href="#main">Skip to content</a>
-<div class="announce"><a href="contact.html">Complimentary Email Activation Audit <span class="announce__long">&nbsp;· 3–5 business days · Yours to keep</span> <span aria-hidden="true">→</span></a></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Actimvated — home">
-      <span class="brand__word">actimvated</span>
-      <span class="brand__tag">Email, activated.</span>
+  <div class="shell">
+   <div class="header-shell">
+    <a class="brand" href="index.html" aria-label="Actimvated, home">
+      <span class="brand__tile"><img src="{MARK}" alt="" width="35" height="35"></span>
+      <span class="brand__text"><span class="brand__name">ACTIMVATED</span><span class="brand__tag">Email, activated.</span></span>
     </a>
     <nav class="primary-nav" aria-label="Primary">
       <a href="work.html"{cur("work")}>Work</a>
@@ -87,16 +96,20 @@ def header(active=""):
       <a href="pricing.html"{cur("pricing")}>Pricing</a>
       <a href="about.html"{cur("about")}>About</a>
     </nav>
-    <a class="btn btn--primary btn--sm header-cta" href="contact.html">Get my free audit {ARROW}</a>
+    <div class="header-actions">
+      <span class="header-status">Free audit · 3-5 days</span>
+      <a class="btn btn--accent btn--sm header-cta" href="contact.html">Get my free audit {ARROW}</a>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
       <span></span><span></span>
     </button>
+   </div>
   </div>
 </header>
 <div class="mobile-nav" id="mobile-nav" hidden>
   <nav aria-label="Mobile">
     <div class="mobile-nav__links">
-      <a href="index.html"{' aria-current="page"' if active == 'home' else ''}>Home <span>01</span></a>
+      <a href="index.html"{' aria-current="page"' if active == "home" else ""}>Home <span>01</span></a>
       <a href="work.html"{cur("work")}>Work <span>02</span></a>
       <a href="index.html#services">Services <span>03</span></a>
       <a href="pricing.html"{cur("pricing")}>Pricing <span>04</span></a>
@@ -104,20 +117,20 @@ def header(active=""):
     </div>
   </nav>
   <div class="mobile-nav__foot">
-    <a class="btn btn--light btn--block" href="contact.html">Get my free audit {ARROW}</a>
-    <p>Complimentary 20+ page audit. 3–5 business days. Yours to keep.</p>
+    <a class="btn btn--accent btn--block" href="contact.html">Get my free audit {ARROW}</a>
+    <p>Complimentary 20+ page audit. 3-5 business days. Yours to keep.</p>
   </div>
 </div>'''
 
 
 def footer():
     return f'''<footer class="site-footer">
-  <div class="container">
+  <div class="shell">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Actimvated — home">
-          <span class="brand__word">actimvated</span>
-          <span class="brand__tag">Email, activated.</span>
+        <a class="brand" href="index.html" aria-label="Actimvated, home">
+          <span class="brand__tile"><img src="{MARK}" alt="" width="38" height="38"></span>
+          <span class="brand__text"><span class="brand__name">ACTIMVATED</span><span class="brand__tag">Email, activated.</span></span>
         </a>
         <p>Email marketing for ecommerce brands that want more from the customers they already paid to acquire.</p>
         <a class="footer-mail" href="mailto:{EMAIL}">{EMAIL}</a>
@@ -126,17 +139,17 @@ def footer():
         <h3>Services</h3>
         <ul>
           <li><a href="index.html#services">Lifecycle flows</a></li>
-          <li><a href="index.html#services">Campaigns &amp; calendar</a></li>
+          <li><a href="index.html#services">Campaigns and calendar</a></li>
           <li><a href="index.html#services">Deliverability</a></li>
-          <li><a href="index.html#services">Segmentation &amp; data</a></li>
-          <li><a href="index.html#services">Email design &amp; copy</a></li>
+          <li><a href="index.html#services">Segmentation and data</a></li>
+          <li><a href="index.html#services">Email design and copy</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Proof</h3>
         <ul>
           <li><a href="work.html">Case studies</a></li>
-          <li><a href="work.html#design">Email design</a></li>
+          <li><a href="work.html#design">Email design shelf</a></li>
           <li><a href="https://contra.com/timolukoya" target="_blank" rel="noopener">Contra profile ↗</a></li>
           <li><a href="https://www.linkedin.com/in/olukoyatimothy" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         </ul>
@@ -145,7 +158,7 @@ def footer():
         <h3>Company</h3>
         <ul>
           <li><a href="about.html">About Timothy</a></li>
-          <li><a href="pricing.html">Pricing &amp; guarantee</a></li>
+          <li><a href="pricing.html">Pricing and guarantee</a></li>
           <li><a href="contact.html">Free activation audit</a></li>
           <li><a href="pricing.html#faq">Pricing FAQ</a></li>
         </ul>
@@ -160,7 +173,7 @@ def footer():
 </footer>'''
 
 
-def page(title, desc, canonical, body, active="", og_image="assets/img/og-image.jpg", og_type="website", extra_head="", body_class=""):
+def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v2.jpg", og_type="website", extra_head="", body_class=""):
     canonical_url = SITE + "/" if canonical == "index.html" else SITE + "/" + canonical
     return f'''<!doctype html>
 <html lang="en">
@@ -170,11 +183,10 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image.
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{canonical_url}">
-  <meta name="theme-color" content="#163B3F">
+  <meta name="theme-color" content="#0B0E14">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Actimvated">
   <meta property="og:locale" content="en_US">
@@ -188,10 +200,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image.
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{SITE}/{og_image}">
-  <link rel="preload" href="assets/fonts/Fraunces-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Fraunces-italic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/InstrumentSans-normal-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -200,7 +210,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image.
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
 </body>
 </html>
 '''
@@ -210,110 +220,121 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image.
 # HOME
 # ---------------------------------------------------------------------------
 def home_body():
-    rail = "\n".join(f'<div class="rail__item">{design_card(d)}</div>' for d in DESIGNS[:6])
+    # Hero design tracks: 3 tilted columns of complete emails moving inside the frame as the page scrolls.
+    cols = [
+        ["thisscent", "begmann", "showerlabs"],
+        ["brevite", "lumya", "dreamydog"],
+        ["dare", "shades", "thisscent"],
+    ]
+    hero_cols = []
+    for i, slugs in enumerate(cols):
+        imgs = []
+        for slug in slugs:
+            d = DESIGN_BY_SLUG[slug]
+            imgs.append(f'<img src="assets/img/work-{slug}-full.webp" alt="" width="720" height="{d["h"]}" decoding="async">')
+        hero_cols.append(f'<div class="hero-col hero-col--{chr(97 + i)}"><div class="hero-track" data-hero-track>{"".join(imgs)}</div></div>')
+    hero_plane = "\n".join(hero_cols)
+
+    rail_cards = "\n".join(work_card(d, i, eager=(i < 2)) for i, d in enumerate(DESIGNS))
+    total_designs = f"{len(DESIGNS):02d}"
+
     return f'''
-<section class="hero">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <div class="eyebrow">Email marketing for ecommerce brands</div>
-      <h1><span class="h1-line">Ads bring the active income.</span> <em class="h1-line">Email brings the passive.</em></h1>
-      <p class="lead hero__lead">You already paid to acquire the customer. We build the Klaviyo flows, campaigns and deliverability that bring them back, so revenue keeps arriving after the ad click stops.</p>
-      <div class="cta-row">
-        <a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a>
-        <a class="text-link" href="#numbers">See the numbers {ARROW}</a>
+<section class="hero-scroll" data-hero-scroll aria-labelledby="hero-title">
+  <div class="hero-sticky">
+    <div class="shell hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow">Email marketing for ecommerce brands</div>
+        <h1 id="hero-title"><span class="line">Ads bring the active income.</span> <span class="line accent-text">Email brings the passive.</span></h1>
+        <p class="hero-lead">You already paid to acquire the customer. We build the flows, campaigns and deliverability that bring them back, so revenue keeps arriving after the ad click stops.</p>
+        <div class="cta-row">
+          <a class="btn btn--accent" href="contact.html">Get my free audit {ARROW}</a>
+          <a class="text-link" href="#work">See the work {ARROW}</a>
+        </div>
+        <p class="hero-note">3-5 business days. Collaborator access and an NDA. Yours to keep, even if we never work together.</p>
+        <div class="hero-platforms"><span>Klaviyo</span><span>MailerLite</span><span>Kit</span><span>Omnisend</span></div>
       </div>
-      <p class="hero__note">3–5 business days. Collaborator access and an NDA. Yours to keep, even if we never work together.</p>
-      <div class="hero__stack">
-        <strong>Works in your stack:</strong>
-        <div class="hero__tags">
-          <span class="pill">Klaviyo</span>
-          <span class="pill">MailerLite</span>
-          <span class="pill">Kit</span>
-          <span class="pill">Omnisend</span>
+
+      <div class="hero-gallery" data-hero-gallery aria-label="Full email designs moving through three columns as the page scrolls">
+        <div class="hero-gallery__bar">
+          <span>Full email designs</span>
+          <span class="hero-gallery__progress" aria-hidden="true"><i data-hero-progress></i></span>
+          <span>Scroll to flick through</span>
+        </div>
+        <div class="hero-plane" aria-hidden="true">
+          {hero_plane}
         </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="hero__art" aria-label="A selection of email designs built by Actimvated">
-      <div class="hero__shape" aria-hidden="true"></div>
-      <div class="email-card email-card--left" aria-hidden="true"><img src="assets/img/work-begmann.webp" alt="" width="900" height="1125"></div>
-      <div class="email-card email-card--right" aria-hidden="true"><img src="assets/img/work-showerlabs.webp" alt="" width="900" height="1125"></div>
-      <div class="email-card email-card--center" aria-hidden="true"><img src="assets/img/work-thisscent.webp" alt="" width="900" height="1125"></div>
-      <div class="hero__badge" aria-hidden="true"><span>Free</span><b>20+</b><span>page audit</span></div>
-      <div class="hero__stat">
-        <div class="figure tnum">4.4×</div>
-        <p>Email revenue growth in 29 days, for a UK store.</p>
-        <span class="source">£1,049 → £4,594 · Feb–Mar 2025</span>
-      </div>
+<section class="stat-band" aria-label="Results at a glance">
+  <div class="shell">
+    <div class="stat-grid">
+      <div class="stat-item"><div class="stat-item__figure tnum">4.4×</div><div class="stat-item__label">Email revenue in 29 days</div><div class="stat-item__source">UK store · £1,049 → £4,594</div></div>
+      <div class="stat-item"><div class="stat-item__figure tnum">20 → 91</div><div class="stat-item__label">Sender score in 29 days</div><div class="stat-item__source">PPE ecommerce brand · name withheld</div></div>
+      <div class="stat-item"><div class="stat-item__figure tnum">41.1%</div><div class="stat-item__label">Open rate across 1.62M emails</div><div class="stat-item__source">Six-title publisher · Jan-Oct 2026</div></div>
+      <div class="stat-item"><div class="stat-item__figure tnum">$0</div><div class="stat-item__label">The activation audit</div><div class="stat-item__source">20+ pages · yours to keep</div></div>
     </div>
   </div>
 </section>
 
-<section class="stat-strip" aria-label="Results at a glance">
-  <div class="container">
-    <div class="stat-strip__grid">
-      <div class="stat"><div class="stat__figure tnum">4.4×</div><div class="stat__label">Email revenue in 29 days</div><div class="stat__source">UK store · £1,049 → £4,594</div></div>
-      <div class="stat"><div class="stat__figure tnum">20 → 91</div><div class="stat__label">Sender score in 29 days</div><div class="stat__source">PPE ecommerce brand · name withheld</div></div>
-      <div class="stat"><div class="stat__figure tnum">41.1%</div><div class="stat__label">Open rate across 1.62M emails</div><div class="stat__source">Six-title publisher · Jan–Oct 2026</div></div>
-      <div class="stat"><div class="stat__figure tnum">$0</div><div class="stat__label">The activation audit</div><div class="stat__source">20+ pages · yours to keep</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="work">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="section-head__main">
+<section class="section section--bone" id="work">
+  <div class="shell">
+    <div class="work-head reveal">
+      <div class="work-head__main">
         <div class="eyebrow">The work</div>
-        <h2 class="h2">Emails built to be opened. <em>Designed to be clicked.</em></h2>
-        <p class="lead">A small shelf of recent design work: flows, launches, seasonal campaigns and the quiet reminder that brings someone back. Click any piece to see it full size.</p>
+        <h2 class="h2">Email designs that <span class="accent-text">earn the scroll.</span></h2>
+        <p class="lead">Drag sideways for more. Hover a design and scroll inside it to read the whole email, from header to footer. No cropped thumbnails standing in for the work.</p>
       </div>
-      <div class="section-head__aside rail-controls" aria-label="Scroll email designs">
+      <div class="work-controls" aria-label="Browse email designs">
+        <span class="work-rail-count" data-rail-count>01 / {total_designs}</span>
         <button class="rail-btn" type="button" data-rail-prev aria-label="Previous designs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button class="rail-btn" type="button" data-rail-next aria-label="More designs"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
-    <div class="rail-wrap reveal">
-      <div class="rail" tabindex="0" aria-label="Selected email designs, scroll horizontally">
-        {rail}
-      </div>
-    </div>
-    <div class="leaks-foot reveal" style="margin-top:32px">
-      <a class="text-link" href="work.html">See the work, the numbers and the full design shelf {ARROW}</a>
+  </div>
+  <div class="work-rail reveal" data-work-rail tabindex="0" aria-label="Email designs. Drag sideways, use the arrow buttons, or use left and right arrow keys. Hover a design and scroll to read it.">
+    {rail_cards}
+  </div>
+  <div class="shell">
+    <div class="leaks-foot reveal">
+      <p style="margin:0;color:var(--ink)">Eight designs, shown complete. Scroll inside a card to read it, or drag the row sideways for more.</p>
+      <a class="text-link" href="work.html">See the case studies and numbers {ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="section section--sand" id="leaks">
-  <div class="container">
+<section class="section section--paper" id="leaks">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">The quiet leaks</div>
-        <h2 class="h2">Your list is not the problem. <em>What you send it is.</em></h2>
+        <h2 class="h2">Your list is not the problem. <span class="accent-text">What you send it is.</span></h2>
         <p class="lead">Most stores don’t need more subscribers. They need the ones they already paid for to hear something worth opening.</p>
       </div>
     </div>
     <div class="leaks reveal">
       <div class="leak">
-        <div class="leak__top"><span class="leak__num">01</span></div>
+        <div class="leak__num">01</div>
         <h3>Your flow stops after one email.</h3>
         <p>A welcome discount, a cart nudge, then silence. Most of the money sits in emails four to seven, and most stores never send them.</p>
         <p class="leak__fix"><strong>The fix:</strong> a flow map built around real buying triggers, not a template.</p>
       </div>
       <div class="leak">
-        <div class="leak__top"><span class="leak__num">02</span></div>
+        <div class="leak__num">02</div>
         <h3>Gmail has stopped trusting you.</h3>
         <p>“Verified” is not the same as “activated”. When the sending domain is misaligned or the list is full of dormant addresses, even good emails land in spam.</p>
         <p class="leak__fix"><strong>The fix:</strong> domain activation, list cleaning and a send cadence inbox providers expect.</p>
       </div>
       <div class="leak">
-        <div class="leak__top"><span class="leak__num">03</span></div>
+        <div class="leak__num">03</div>
         <h3>Your campaigns are a calendar, not a reason to buy.</h3>
         <p>New arrivals. 20% off. Another newsletter. If any store in your category could send the same email, it gives no one a reason to open.</p>
         <p class="leak__fix"><strong>The fix:</strong> campaigns built around one idea, one audience and one next step.</p>
       </div>
       <div class="leak">
-        <div class="leak__top"><span class="leak__num">04</span></div>
+        <div class="leak__num">04</div>
         <h3>Nobody can tell you which email made money.</h3>
         <p>Without clean segments and attribution, every report is a guess. So decisions get made on opens and vibes.</p>
         <p class="leak__fix"><strong>The fix:</strong> a simple data model and a monthly report that names what earned.</p>
@@ -321,18 +342,18 @@ def home_body():
     </div>
     <div class="leaks-foot reveal">
       <p style="margin:0;color:var(--ink)">Recognise one? The audit shows where it’s happening in your account.</p>
-      <a class="text-link text-link--accent" href="contact.html">Get my free audit {ARROW}</a>
+      <a class="text-link" href="contact.html">Get my free audit {ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" id="services">
-  <div class="container">
+<section class="section section--ink" id="services">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">What we do</div>
-        <h2 class="h2">One channel. <em>Done properly.</em></h2>
-        <p class="lead">We don’t run your ads, your socials or your website. We make the channel you already own pay for the traffic you already bought. No “passive income” fairy tales — just the unglamorous flows and campaigns that keep sending, testing and earning.</p>
+        <h2 class="h2">One channel. <span class="accent-text">Done properly.</span></h2>
+        <p class="lead">We don’t run your ads, your socials or your website. We make the channel you already own pay for the traffic you already bought. No “passive income” fairy tales, just the unglamorous flows and campaigns that keep sending, testing and earning.</p>
       </div>
     </div>
     <div class="services-grid">
@@ -350,22 +371,22 @@ def home_body():
           </ol>
           <svg viewBox="0 0 520 250" role="img" aria-label="Example flow map: welcome, cart, checkout, post-purchase, win-back">
             <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9DB7AB"/></marker>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4C0FF"/></marker>
             </defs>
-            <g fill="none" stroke="#9DB7AB" stroke-width="1.5" opacity=".85">
+            <g fill="none" stroke="#B4C0FF" stroke-width="1.5" opacity=".85">
               <path d="M104 58H196" marker-end="url(#arrow)"/>
               <path d="M300 58H392" marker-end="url(#arrow)"/>
               <path d="M438 86V122Q438 136 424 136H288" marker-end="url(#arrow)"/>
               <path d="M196 136H112" marker-end="url(#arrow)"/>
               <path d="M58 164V196" marker-end="url(#arrow)"/>
             </g>
-            <g font-family="Instrument Sans, Arial, sans-serif" font-size="12" fill="#F8F4EC">
-              <g><rect x="8" y="34" width="100" height="48" rx="8" fill="#214A4E" stroke="#4E7374"/><text x="24" y="55" font-weight="600">Welcome</text><text x="24" y="71" font-size="10" fill="#B9CCC4">Day 0 → 7</text></g>
-              <g><rect x="200" y="34" width="100" height="48" rx="8" fill="#214A4E" stroke="#4E7374"/><text x="216" y="55" font-weight="600">Cart</text><text x="216" y="71" font-size="10" fill="#B9CCC4">1 hour</text></g>
-              <g><rect x="392" y="34" width="112" height="48" rx="8" fill="#214A4E" stroke="#4E7374"/><text x="408" y="55" font-weight="600">Checkout</text><text x="408" y="71" font-size="10" fill="#B9CCC4">4 hours</text></g>
-              <g><rect x="196" y="112" width="112" height="48" rx="8" fill="#214A4E" stroke="#4E7374"/><text x="212" y="133" font-weight="600">Post-purchase</text><text x="212" y="149" font-size="10" fill="#B9CCC4">Day 7 → 14</text></g>
-              <g><rect x="8" y="112" width="100" height="48" rx="8" fill="#214A4E" stroke="#4E7374"/><text x="24" y="133" font-weight="600">Win-back</text><text x="24" y="149" font-size="10" fill="#B9CCC4">Day 45 → 90</text></g>
-              <g><rect x="8" y="202" width="124" height="34" rx="17" fill="#AE4F2B"/><text x="26" y="223" fill="#FFFDF8" font-weight="600" font-size="11">Loyalty / VIP</text></g>
+            <g font-family="Inter Tight, Arial, sans-serif" font-size="12" fill="#FFFFFF">
+              <g><rect x="8" y="34" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="24" y="55" font-weight="500">Welcome</text><text x="24" y="71" font-size="10" fill="#A6ADBA">Day 0 → 7</text></g>
+              <g><rect x="200" y="34" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="216" y="55" font-weight="500">Cart</text><text x="216" y="71" font-size="10" fill="#A6ADBA">1 hour</text></g>
+              <g><rect x="392" y="34" width="112" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="408" y="55" font-weight="500">Checkout</text><text x="408" y="71" font-size="10" fill="#A6ADBA">4 hours</text></g>
+              <g><rect x="196" y="112" width="112" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="212" y="133" font-weight="500">Post-purchase</text><text x="212" y="149" font-size="10" fill="#A6ADBA">Day 7 → 14</text></g>
+              <g><rect x="8" y="112" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="24" y="133" font-weight="500">Win-back</text><text x="24" y="149" font-size="10" fill="#A6ADBA">Day 45 → 90</text></g>
+              <g><rect x="8" y="202" width="124" height="34" rx="17" fill="#2247F5"/><text x="26" y="223" fill="#FFFFFF" font-weight="500" font-size="11">Loyalty / VIP</text></g>
             </g>
           </svg>
           <figcaption>An example first flow map. Yours is built around your buying cycle, not copied from a template.</figcaption>
@@ -383,7 +404,7 @@ def home_body():
         </article>
         <article class="service-item">
           <div class="service-item__num">04</div>
-          <div><h3>Segmentation and clean data</h3><p>Tags, fields and segments that let you talk to a first-time buyer differently from a VIP — in Klaviyo, MailerLite, Kit or Omnisend. Built so the next person who opens your account can understand it.</p></div>
+          <div><h3>Segmentation and clean data</h3><p>Tags, fields and segments that let you talk to a first-time buyer differently from a VIP, in Klaviyo, MailerLite, Kit or Omnisend. Built so the next person who opens your account can understand it.</p></div>
         </article>
         <article class="service-item">
           <div class="service-item__num">05</div>
@@ -394,120 +415,120 @@ def home_body():
   </div>
 </section>
 
-<section class="section" id="numbers">
-  <div class="container">
+<section class="section section--bone" id="numbers">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">The receipts</div>
-        <h2 class="h2">Numbers we can <em>show you.</em></h2>
+        <h2 class="h2">Numbers we can <span class="accent-text">show you.</span></h2>
         <p class="lead">Real accounts. Real periods. Every figure links to the work behind it, with the caveats left in.</p>
       </div>
       <div class="section-head__aside"><a class="text-link" href="work.html">All case studies {ARROW}</a></div>
     </div>
-    <div class="results-grid">
-      <article class="result-card result-card--ink reveal">
-        <div class="result-card__tag">UK ecommerce · 29 days</div>
-        <div class="result-card__figure tnum">4.4×</div>
-        <h3 class="result-card__title">Email revenue in one month.</h3>
-        <p class="result-card__body">£1,049 → £4,594 after rebuilding the flows, signup capture and campaign calendar. Email went from 10.75% to 26.69% of total revenue.</p>
-        <div class="result-card__foot"><a class="text-link" href="work.html#uk">Read the 29-day breakdown {ARROW}</a></div>
+    <div class="ledger">
+      <article class="ledger-item reveal">
+        <div class="ledger-item__tag">UK ecommerce · 29 days</div>
+        <div class="ledger-item__figure tnum">4.4×</div>
+        <h3 class="ledger-item__title">Email revenue in one month.</h3>
+        <p class="ledger-item__body">£1,049 → £4,594 after rebuilding the flows, signup capture and campaign calendar. Email went from 10.75% to 26.69% of total revenue.</p>
+        <div class="ledger-item__foot"><a class="text-link" href="work.html#uk">Read the 29-day breakdown {ARROW}</a></div>
       </article>
-      <article class="result-card reveal" data-delay="1">
-        <div class="result-card__tag">PPE ecommerce · 29 days</div>
-        <div class="result-card__figure tnum">20 → 91</div>
-        <h3 class="result-card__title">Sender score. No campaigns paused.</h3>
-        <p class="result-card__body">Open rate 31.1% → 60.5%. Click rate 0.51% → 1.23%. Unsubscribe rate 2.40% → 0.21%.</p>
-        <div class="result-card__foot"><a class="text-link" href="work.html#ppe">See the deliverability recovery {ARROW}</a><span class="source">Client name withheld. Account results for the 29-day period.</span></div>
+      <article class="ledger-item reveal" data-delay="1">
+        <div class="ledger-item__tag">PPE ecommerce · 29 days</div>
+        <div class="ledger-item__figure tnum">20 → 91</div>
+        <h3 class="ledger-item__title">Sender score. No campaigns paused.</h3>
+        <p class="ledger-item__body">Open rate 31.1% → 60.5%. Click rate 0.51% → 1.23%. Unsubscribe rate 2.40% → 0.21%.</p>
+        <div class="ledger-item__foot"><a class="text-link" href="work.html#ppe">See the deliverability recovery {ARROW}</a><span class="source">Client name withheld. Account results for the 29-day period.</span></div>
       </article>
-      <article class="result-card reveal">
-        <div class="result-card__tag">Canadian ecommerce · Klaviyo flows</div>
-        <div class="result-card__figure tnum">CA$7.53K</div>
-        <h3 class="result-card__title">From flows, on autopilot.</h3>
-        <p class="result-card__body">58.5% open and 8% click rate on the email path, with a conditional split that added CA$2.25K from SMS without replacing email.</p>
-        <div class="result-card__foot"><a class="text-link" href="work.html#canada">See how the flow was built {ARROW}</a></div>
+      <article class="ledger-item reveal">
+        <div class="ledger-item__tag">Canadian ecommerce · Klaviyo flows</div>
+        <div class="ledger-item__figure tnum">CA$7.53K</div>
+        <h3 class="ledger-item__title">From flows, on autopilot.</h3>
+        <p class="ledger-item__body">58.5% open and 8% click rate on the email path, with a conditional split that added CA$2.25K from SMS without replacing email.</p>
+        <div class="ledger-item__foot"><a class="text-link" href="work.html#canada">See how the flow was built {ARROW}</a></div>
       </article>
-      <article class="result-card reveal" data-delay="1">
-        <div class="result-card__tag">Six-title publisher · Jan–Oct 2026</div>
-        <div class="result-card__figure tnum">41.1%</div>
-        <h3 class="result-card__title">Open rate, on 53.7% fewer emails.</h3>
-        <p class="result-card__body">Up from 11.6% in 2024. Click rate rose from 0.54% to 3.70% while send volume fell from 3.50M to 1.62M.</p>
-        <div class="result-card__foot"><a class="text-link" href="work.html#publisher">Read the publisher rebuild {ARROW}</a><span class="source">Account campaign log; not solely attributable to our work.</span></div>
+      <article class="ledger-item reveal" data-delay="1">
+        <div class="ledger-item__tag">Six-title publisher · Jan-Oct 2026</div>
+        <div class="ledger-item__figure tnum">41.1%</div>
+        <h3 class="ledger-item__title">Open rate, on 53.7% fewer emails.</h3>
+        <p class="ledger-item__body">Up from 11.6% in 2024. Click rate rose from 0.54% to 3.70% while send volume fell from 3.50M to 1.62M.</p>
+        <div class="ledger-item__foot"><a class="text-link" href="work.html#publisher">Read the publisher rebuild {ARROW}</a><span class="source">Account campaign log; not solely attributable to our work.</span></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="section section--ink" id="featured">
-  <div class="container featured-grid">
+<section class="section section--accent" id="featured">
+  <div class="shell featured-grid">
     <div class="featured-copy reveal">
       <div class="eyebrow">The publisher rebuild</div>
-      <h2 class="h2">From 11.6% opens to 41.1%. <em>On 53.7% fewer emails.</em></h2>
+      <h2 class="h2">From 11.6% opens to 41.1%. <span class="accent-text" style="color:#fff">On 53.7% fewer emails.</span></h2>
       <p>A six-title floral publisher was sending 3.5 million emails a year to a flat list it couldn’t classify. We authenticated all eight sending domains, cleaned the list, rebuilt the data model, replaced five signup forms, wired the routing in Make.com and launched six lifecycle workflows. The 2026 campaign log tells the rest.</p>
       <div class="featured-metrics">
-        <div class="featured-metric"><b class="tnum">+29.4 pts</b><span>Open rate, 2024 → 2026 YTD</span></div>
-        <div class="featured-metric"><b class="tnum">6.85×</b><span>Click rate, 2024 → 2026 YTD</span></div>
-        <div class="featured-metric"><b class="tnum">−53.7%</b><span>Emails sent, 3.50M → 1.62M</span></div>
+        <div class="featured-metric"><b class="tnum">+29.4 pts</b><span>Open rate, 2024 to 2026 YTD</span></div>
+        <div class="featured-metric"><b class="tnum">6.85×</b><span>Click rate, 2024 to 2026 YTD</span></div>
+        <div class="featured-metric"><b class="tnum">−53.7%</b><span>Emails sent, 3.50M to 1.62M</span></div>
       </div>
-      <span class="source">Account-level campaign-log outcomes for Jan–Oct 2026. Not solely attributable to our engagement; open rates can be inflated by mailbox privacy features.</span><br>
-      <a class="btn btn--outline-light" href="work.html#publisher">Read the publisher case study {ARROW}</a>
+      <span class="source">Account-level campaign-log outcomes for Jan-Oct 2026. Not solely attributable to our engagement; open rates can be inflated by mailbox privacy features.</span><br>
+      <a class="btn btn--light" href="work.html#publisher">Read the publisher case study {ARROW}</a>
     </div>
     <div class="chart-panel reveal" data-delay="1" role="group" aria-label="Before and after results for the publisher account">
       <div class="eyebrow">Before / after</div>
       <h3>Fewer emails. Far higher engagement.</h3>
-      <p>2024 full year compared with January–October 2026.</p>
+      <p>2024 full year compared with January-October 2026.</p>
       <div class="bar-groups">
         <div class="bar-group">
-          <div class="bar-group__head"><h4>Open rate</h4><span class="tnum">0–50% scale</span></div>
+          <div class="bar-group__head"><h4>Open rate</h4><span class="tnum">0-50% scale</span></div>
           <div class="bar-row"><div class="bar-row__label">2024</div><div class="bar-row__track"><div class="bar-row__fill" style="--w:23.2%"><span class="bar-row__val">11.6%</span></div></div></div>
           <div class="bar-row"><div class="bar-row__label">2026 YTD</div><div class="bar-row__track"><div class="bar-row__fill bar-row__fill--now" style="--w:82.1%"><span class="bar-row__val">41.1%</span></div></div></div>
         </div>
         <div class="bar-group">
-          <div class="bar-group__head"><h4>Click rate</h4><span class="tnum">0–4.5% scale</span></div>
+          <div class="bar-group__head"><h4>Click rate</h4><span class="tnum">0-4.5% scale</span></div>
           <div class="bar-row"><div class="bar-row__label">2024</div><div class="bar-row__track"><div class="bar-row__fill" style="--w:12%"><span class="bar-row__val" style="color:var(--ink);transform:translateX(calc(100% + 8px));padding-left:0">0.54%</span></div></div></div>
           <div class="bar-row"><div class="bar-row__label">2026 YTD</div><div class="bar-row__track"><div class="bar-row__fill bar-row__fill--now" style="--w:82.2%"><span class="bar-row__val">3.70%</span></div></div></div>
         </div>
         <div class="bar-group">
-          <div class="bar-group__head"><h4>Emails sent</h4><span class="tnum">0–3.5M scale</span></div>
+          <div class="bar-group__head"><h4>Emails sent</h4><span class="tnum">0-3.5M scale</span></div>
           <div class="bar-row"><div class="bar-row__label">2024</div><div class="bar-row__track"><div class="bar-row__fill" style="--w:100%"><span class="bar-row__val">3.50M</span></div></div></div>
           <div class="bar-row"><div class="bar-row__label">2026 YTD</div><div class="bar-row__track"><div class="bar-row__fill bar-row__fill--now" style="--w:46.3%"><span class="bar-row__val">1.62M</span></div></div></div>
         </div>
       </div>
-      <span class="source">Source: MailerLite campaign log — 107 campaigns in 2024, 221 in Jan–Oct 2026. Bars start at zero.</span>
+      <span class="source">Source: MailerLite campaign log, 107 campaigns in 2024 and 221 in Jan-Oct 2026. Bars start at zero.</span>
     </div>
   </div>
 </section>
 
-<section class="section" id="process">
-  <div class="container">
+<section class="section section--paper" id="process">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">How it starts</div>
-        <h2 class="h2">A real audit first. <em>Then a plan.</em></h2>
+        <h2 class="h2">A real audit first. <span class="accent-text">Then a plan.</span></h2>
         <p class="lead">No pitch deck. We look inside your account and show you what we’d fix first, in order of what it’s worth.</p>
       </div>
     </div>
     <div class="process-grid reveal">
-      <article class="step"><span class="step__num">01</span><h3>Free activation audit</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture.</p><span class="step__tag">3–5 business days</span></article>
+      <article class="step"><span class="step__num">01</span><h3>Free activation audit</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture.</p><span class="step__tag">3-5 business days</span></article>
       <article class="step"><span class="step__num">02</span><h3>Your 90-day roadmap</h3><p>Every finding ranked by revenue impact, with the fix, the owner and the order. Yours to keep, whether you hire us or not.</p><span class="step__tag">Yours to keep</span></article>
       <article class="step"><span class="step__num">03</span><h3>Build and launch</h3><p>We write, design, build and QA the flows and campaigns in your platform. First core flows live within 30 days.</p><span class="step__tag">First flows live in 30 days*</span></article>
       <article class="step"><span class="step__num">04</span><h3>Test and compound</h3><p>Monthly reporting and a standing test queue. We keep what works, kill what doesn’t and tell you why.</p><span class="step__tag">Every month</span></article>
     </div>
     <div class="process-foot reveal">
       <a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a>
-      <span class="source">3–5 business days. Collaborator access and an NDA. Yours to keep. *On The Build and The Engine, provided access, assets and approvals arrive on time — <a href="pricing.html#guarantee" style="text-decoration:underline;text-underline-offset:3px">see the 30-day launch promise</a>.</span>
+      <span class="source">3-5 business days. Collaborator access and an NDA. Yours to keep. *On The Build and The Engine, provided access, assets and approvals arrive on time. <a href="pricing.html#guarantee">See the 30-day launch promise</a>.</span>
     </div>
   </div>
 </section>
 
-<section class="section section--sage" id="pricing">
-  <div class="container">
+<section class="section section--bone" id="pricing">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Pricing</div>
-        <h2 class="h2">Clear scope. <em>Clear price.</em></h2>
+        <h2 class="h2">Clear scope. <span class="accent-text">Clear price.</span></h2>
         <p class="lead">Every engagement starts with the free audit. Then you choose: a one-time build, a monthly engine, or a custom project. No packages you can’t understand.</p>
       </div>
-      <div class="section-head__aside"><a class="text-link" href="pricing.html">Full pricing &amp; terms {ARROW}</a></div>
+      <div class="section-head__aside"><a class="text-link" href="pricing.html">Full pricing and terms {ARROW}</a></div>
     </div>
     <div class="plans">
       <article class="plan reveal">
@@ -518,7 +539,7 @@ def home_body():
         <ul class="plan__list">
           <li>{CHECK}<span>Core flows built: welcome, cart/checkout, post-purchase</span></li>
           <li>{CHECK}<span>Signup form and one campaign template</span></li>
-          <li>{CHECK}<span>Delivered in 2–3 weeks, plus 30 days of support</span></li>
+          <li>{CHECK}<span>Delivered in 2-3 weeks, plus 30 days of support</span></li>
         </ul>
         <div class="plan__foot"><a class="text-link" href="pricing.html#plans">See what’s included {ARROW}</a></div>
       </article>
@@ -548,43 +569,23 @@ def home_body():
       </article>
     </div>
     <div class="pricing-note reveal">
-      <p style="margin:0;max-width:62ch">Platform fees are billed to you by Klaviyo or your email platform and stay in your name. <a href="pricing.html#guarantee" style="text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-weight:600">Read the 30-day launch promise and its terms.</a></p>
+      <p style="margin:0;max-width:62ch">Platform fees are billed to you by Klaviyo or your email platform and stay in your name. <a href="pricing.html#guarantee">Read the 30-day launch promise and its terms.</a></p>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" id="about">
-  <div class="container founder-grid">
-    <figure class="founder-photo reveal">
-      <img src="assets/img/founder-timothy.webp" alt="Timothy Olukoya, founder of Actimvated, smiling in a patterned shirt against a yellow background." width="640" height="640" loading="lazy">
-      <figcaption><strong>Timothy Olukoya</strong><span>Founder, Actimvated · Lagos</span></figcaption>
-    </figure>
-    <div class="founder-copy reveal" data-delay="1">
-      <div class="eyebrow">Who you’ll work with</div>
-      <h2 class="h2">I’m Timothy. <em>I answer every audit myself.</em></h2>
-      <p>I started Actimvated because most ecommerce brands don’t have an email problem. They have an activation problem: the platform is paid for, the list exists, and the flows were switched on once and left alone.</p>
-      <p>I’ve built email systems for skincare, fragrance, supplements, publishing and education brands — in Klaviyo, MailerLite, Kit and Omnisend. You won’t meet an account manager or a junior. You’ll meet me, and I’ll be the one inside your account.</p>
-      <a class="text-link" href="about.html">More about how I work {ARROW}</a>
-      <figure class="pullquote">
-        <blockquote>Timothy built a segmented Kit architecture across 2 verticals: sequences, intent tagging, PDF delivery. Scope expanded and he absorbed it professionally. Clean delivery, strong comms, genuinely useful advice. Will hire again for phase 2.</blockquote>
-        <figcaption><strong>Nareg Dermanuelian</strong><span>Client review · 5.0 on Contra</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="container faq-grid">
+<section class="section section--paper" id="faq">
+  <div class="shell faq-grid">
     <div class="faq-intro reveal">
       <div class="eyebrow">FAQ</div>
-      <h2 class="h2">Questions we <em>hear a lot.</em></h2>
+      <h2 class="h2">Questions we <span class="accent-text">hear a lot.</span></h2>
       <p>Straight answers on what you get, what it costs and what none of us can promise.</p>
       <a class="text-link" href="mailto:{EMAIL}?subject=Question%20about%20the%20activation%20audit">Ask me something else {ARROW}</a>
     </div>
     <div class="faq-list reveal" data-delay="1">
       <details class="faq-item" open>
         <summary>What exactly do I get in the free audit?</summary>
-        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3–5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome.</p></div>
+        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome.</p></div>
       </details>
       <details class="faq-item">
         <summary>What access do you need?</summary>
@@ -592,7 +593,7 @@ def home_body():
       </details>
       <details class="faq-item">
         <summary>How quickly will I see results?</summary>
-        <div class="faq-item__body"><p>Some fixes show up in the next few sends: a domain that was never activated, a broken signup form, a welcome email that finally gives people a reason to stay. Flows compound over 60–90 days as they gather data. Anyone promising a specific revenue number by a specific date is guessing — or lying.</p></div>
+        <div class="faq-item__body"><p>Some fixes show up in the next few sends: a domain that was never activated, a broken signup form, a welcome email that finally gives people a reason to stay. Flows compound over 60-90 days as they gather data. Anyone promising a specific revenue number by a specific date is guessing, or lying.</p></div>
       </details>
       <details class="faq-item">
         <summary>Do you work with MailerLite, Kit or Omnisend?</summary>
@@ -610,19 +611,19 @@ def home_body():
   </div>
 </section>
 
-<section class="section section--sage big-cta" id="audit">
-  <div class="container">
+<section class="section big-cta" id="audit">
+  <div class="shell">
     <div class="reveal">
       <div class="eyebrow">One last thing</div>
-      <h2 class="h2">Your next sale is already on your list. <em>Let’s go and find it.</em></h2>
+      <h2 class="h2">Your next sale is already on your list. <span class="accent-text">Let’s go and find it.</span></h2>
       <p>Get a 20+ page activation audit, free, and a roadmap that’s yours to keep. If you want us to build it, you’ll know exactly what that costs before you decide.</p>
-      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3–5 business days. Collaborator access and an NDA. No newsletter. No follow-up sequence.</p>
+      <div class="cta-row"><a class="btn btn--accent" href="contact.html">Get my free audit {ARROW}</a></div>
+      <p class="source">3-5 business days. Collaborator access and an NDA. No newsletter. No follow-up sequence.</p>
     </div>
     <div class="big-cta__next reveal" data-delay="1">
-      <div class="big-cta__step"><b>01</b><span>Tell me about your store — two minutes.</span></div>
+      <div class="big-cta__step"><b>01</b><span>Tell me about your store. Two minutes.</span></div>
       <div class="big-cta__step"><b>02</b><span>I reply within one business day with next steps.</span></div>
-      <div class="big-cta__step"><b>03</b><span>You get the audit in 3–5 business days.</span></div>
+      <div class="big-cta__step"><b>03</b><span>You get the audit in 3-5 business days.</span></div>
     </div>
   </div>
 </section>
@@ -634,53 +635,54 @@ def write_home():
     body = home_body()
     jsonld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
+{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v2.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
 {"@type":"WebSite","@id":"https://email.actimvated.com/#website","url":"https://email.actimvated.com/","name":"Actimvated Email","publisher":{"@id":"https://email.actimvated.com/#org"},"inLanguage":"en"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What exactly do I get in the free audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3–5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep."}},
+{"@type":"Question","name":"What exactly do I get in the free audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep."}},
 {"@type":"Question","name":"What access do you need?","acceptedAnswer":{"@type":"Answer","text":"Collaborator or manager access to your email platform, plus read access to your store order and product data. No theme edits or code changes during the audit. We sign an NDA before anything is shared."}},
-{"@type":"Question","name":"How quickly will I see results?","acceptedAnswer":{"@type":"Answer","text":"Some fixes show up in the next few sends. Flows compound over 60–90 days as they gather data. We do not promise a specific revenue number by a specific date."}},
+{"@type":"Question","name":"How quickly will I see results?","acceptedAnswer":{"@type":"Answer","text":"Some fixes show up in the next few sends. Flows compound over 60-90 days as they gather data. We do not promise a specific revenue number by a specific date."}},
 {"@type":"Question","name":"Do you guarantee revenue?","acceptedAnswer":{"@type":"Answer","text":"No. Results depend on product, traffic, offer, list quality and margins. We guarantee the work we scope: if the core flows in a signed Build or Engine scope are not live within 30 days because of us, we keep working at no extra charge until they are."}}
 ]}
 ]}
 </script>'''
     out = page(
-        "Actimvated — Email Marketing Agency for Ecommerce Brands",
-        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Free 20+ page email activation audit in 3–5 business days.",
+        "Actimvated | Email Marketing Agency for Ecommerce Brands",
+        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Free 20+ page email activation audit in 3-5 business days.",
         "index.html", body, active="home", extra_head=jsonld)
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("wrote index.html")
+
 
 
 # ---------------------------------------------------------------------------
 # WORK
 # ---------------------------------------------------------------------------
 def work_body():
-    gallery = "\n".join(design_card(d) for d in DESIGNS)
+    gallery = "\n".join(work_card(d, i) for i, d in enumerate(DESIGNS))
     return f'''
 <section class="page-hero">
-  <div class="container">
+  <div class="shell">
     <div class="page-hero__grid">
       <div>
         <div class="eyebrow">The work</div>
-        <h1>The work. <em>And what it did.</em></h1>
+        <h1>The work. <span class="accent-text">And what it did.</span></h1>
       </div>
-      <p class="lead">Four accounts, four different problems, and the numbers behind each. Then a shelf of email designs, because the words and the art have to earn the click together.</p>
+      <p class="lead">Four accounts, four different problems, and the numbers behind each. Below the case studies is the full email design shelf, shown complete.</p>
     </div>
     <div class="case-index" aria-label="Case studies on this page">
       <a href="#uk"><span>01 · UK ecommerce</span><strong>£1,049 → £4,594</strong><em>4.4× email revenue in 29 days</em></a>
       <a href="#ppe"><span>02 · PPE ecommerce</span><strong>20 → 91</strong><em>Sender score in 29 days</em></a>
       <a href="#canada"><span>03 · Canadian ecommerce</span><strong>CA$7.53K</strong><em>Email flow revenue, plus CA$2.25K SMS</em></a>
-      <a href="#publisher"><span>04 · Publisher</span><strong>11.6% → 41.1%</strong><em>Open rate, Jan–Oct 2026</em></a>
+      <a href="#publisher"><span>04 · Publisher</span><strong>11.6% → 41.1%</strong><em>Open rate, Jan-Oct 2026</em></a>
     </div>
   </div>
 </section>
 
 <section class="case" id="uk">
-  <div class="container case-grid">
+  <div class="shell case-grid">
     <aside class="case-aside reveal">
       <div class="case-tag">UK ecommerce · 29 days</div>
-      <h2 class="h2">£1,049 to £4,594 in 29 days. <em>4.4×.</em></h2>
+      <h2 class="h2">£1,049 to £4,594 in 29 days. <span class="accent-text">4.4×.</span></h2>
       <p class="lead">A store with traffic, a real list and almost no email revenue. We rebuilt the foundation, launched the flows and gave the calendar a reason to exist.</p>
       <dl class="case-facts">
         <div class="case-fact"><dt>Market</dt><dd>United Kingdom</dd></div>
@@ -705,22 +707,22 @@ def work_body():
       <div class="evidence">
         <h3>Before and after</h3>
         <div class="compare-panel">
-          <div class="compare-row"><div class="compare-row__label">Total revenue</div><div class="compare-pair"><div class="compare-val"><b>1–28 Feb</b>£9,766.15</div><div class="compare-val compare-val--after"><b>1–29 Mar</b>£17,210.59</div></div></div>
-          <div class="compare-row"><div class="compare-row__label">Email revenue</div><div class="compare-pair"><div class="compare-val"><b>1–28 Feb</b>£1,049.48</div><div class="compare-val compare-val--after"><b>1–29 Mar</b>£4,594.27</div></div></div>
+          <div class="compare-row"><div class="compare-row__label">Total revenue</div><div class="compare-pair"><div class="compare-val"><b>1-28 Feb</b>£9,766.15</div><div class="compare-val compare-val--after"><b>1-29 Mar</b>£17,210.59</div></div></div>
+          <div class="compare-row"><div class="compare-row__label">Email revenue</div><div class="compare-pair"><div class="compare-val"><b>1-28 Feb</b>£1,049.48</div><div class="compare-val compare-val--after"><b>1-29 Mar</b>£4,594.27</div></div></div>
           <div class="compare-row"><div class="compare-row__label">Share from email</div><div class="compare-pair"><div class="compare-val"><b>Feb</b>10.75%</div><div class="compare-val compare-val--after"><b>Mar</b>26.69%</div></div></div>
           <div class="compare-row"><div class="compare-row__label">Flow revenue</div><div class="compare-pair"><div class="compare-val"><b>Feb</b>£699.57</div><div class="compare-val compare-val--after"><b>Mar</b>£4,355.43</div></div></div>
         </div>
-        <span class="source">Source: Klaviyo business performance summary for 1–28 Feb 2025 and 1–29 Mar 2025. Client name withheld. Historical result, not a guarantee.</span>
+        <span class="source">Source: Klaviyo business performance summary for 1-28 Feb 2025 and 1-29 Mar 2025. Client name withheld. Historical result, not a guarantee.</span>
       </div>
     </div>
   </div>
 </section>
 
 <section class="case" id="ppe">
-  <div class="container case-grid">
+  <div class="shell case-grid">
     <aside class="case-aside reveal">
       <div class="case-tag">PPE ecommerce · deliverability recovery</div>
-      <h2 class="h2">Sender score 20 to 91. <em>In 29 days.</em></h2>
+      <h2 class="h2">Sender score 20 to 91. <span class="accent-text">In 29 days.</span></h2>
       <p class="lead">A PPE ecommerce brand whose emails had stopped landing where they should. We fixed the reputation problem while the campaigns kept going out.</p>
       <dl class="case-facts">
         <div class="case-fact"><dt>Sector</dt><dd>PPE ecommerce</dd></div>
@@ -729,13 +731,13 @@ def work_body():
         <div class="case-fact"><dt>Scope</dt><dd>Deliverability diagnosis and sender reputation recovery</dd></div>
         <div class="case-fact"><dt>Result</dt><dd>Score 20 → 91, no campaigns paused</dd></div>
       </dl>
-      <p class="source" style="margin-top:16px">Client name withheld. <a href="https://contra.com/community/fAQaAtQg-diagnose-klaviyo-email-deliverability-and-gmail" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;color:var(--rust-dark)">Read the original breakdown on Contra ↗</a></p>
+      <p class="source" style="margin-top:16px">Client name withheld. <a href="https://contra.com/community/fAQaAtQg-diagnose-klaviyo-email-deliverability-and-gmail" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;color:var(--accent-deep)">Read the original breakdown on Contra ↗</a></p>
     </aside>
     <div class="case-body reveal" data-delay="1">
       <h3>The starting point</h3>
       <p>A Klaviyo sender score of <strong>20</strong> is about as bad as it gets. Inbox providers had little reason to trust the mail, open rates were stuck around 31%, clicks were barely half a percent, and unsubscribes were climbing. Spending more on campaigns would only have poured traffic into a leaky bucket.</p>
       <h3>What changed</h3>
-      <p>We worked through the account from the domain up — authentication, list quality and sending habits — and rebuilt trust with inbox providers. Just as important: <strong>we did not pause campaigns</strong> to manufacture a prettier number. The programme kept sending while it healed.</p>
+      <p>We worked through the account from the domain up: authentication, list quality and sending habits, and rebuilt trust with inbox providers. Just as important: <strong>we did not pause campaigns</strong> to manufacture a prettier number. The programme kept sending while it healed.</p>
       <h3>What happened</h3>
       <p>Inside 29 days, the sender score moved from 20 to <strong>91</strong>. Open rate nearly doubled, click rate more than doubled, and the unsubscribe rate fell to almost nothing.</p>
       <div class="case-metrics">
@@ -759,10 +761,10 @@ def work_body():
 </section>
 
 <section class="case" id="canada">
-  <div class="container case-grid">
+  <div class="shell case-grid">
     <aside class="case-aside reveal">
       <div class="case-tag">Canadian ecommerce · Klaviyo flows</div>
-      <h2 class="h2">Flows that kept earning <em>after the setup.</em></h2>
+      <h2 class="h2">Flows that kept earning <span class="accent-text">after the setup.</span></h2>
       <p class="lead">This brand already had traffic and subscribers. Email revenue was inconsistent because the flows were missing or badly structured. So we rebuilt them around behaviour, not volume.</p>
       <dl class="case-facts">
         <div class="case-fact"><dt>Market</dt><dd>Canada</dd></div>
@@ -783,7 +785,7 @@ def work_body():
       </ul>
       <p>The focus was clean structure and intent-based automation, not more sends.</p>
       <h3>What happened</h3>
-      <p>The email path settled at a <strong>58.5% open rate</strong> and an <strong>8% click rate</strong>, generating <strong>CA$7.53K</strong> in flow revenue. The SMS branch added <strong>CA$2.25K</strong> from the 22.3% of subscribers who could receive a text — incremental revenue, not a replacement.</p>
+      <p>The email path settled at a <strong>58.5% open rate</strong> and an <strong>8% click rate</strong>, generating <strong>CA$7.53K</strong> in flow revenue. The SMS branch added <strong>CA$2.25K</strong> from the 22.3% of subscribers who could receive a text: incremental revenue, not a replacement.</p>
       <div class="case-metrics">
         <div class="case-metric"><b>CA$7.53K</b><span>Email flow revenue</span></div>
         <div class="case-metric"><b>58.5%</b><span>Open rate, email path</span></div>
@@ -804,14 +806,14 @@ def work_body():
 </section>
 
 <section class="case" id="publisher">
-  <div class="container case-grid">
+  <div class="shell case-grid">
     <aside class="case-aside reveal">
       <div class="case-tag">Multi-title publisher · MailerLite rebuild</div>
-      <h2 class="h2">From 11.6% to 41.1% opens. <em>On 53.7% fewer emails.</em></h2>
-      <p class="lead">A six-title floral publisher was mailing a flat, unclassified list. We rebuilt the account from the ground up — domains, data, forms, routing and lifecycle — so the list finally knew who was on it.</p>
+      <h2 class="h2">From 11.6% to 41.1% opens. <span class="accent-text">On 53.7% fewer emails.</span></h2>
+      <p class="lead">A six-title floral publisher was mailing a flat, unclassified list. We rebuilt the account from the ground up (domains, data, forms, routing and lifecycle), so the list finally knew who was on it.</p>
       <dl class="case-facts">
         <div class="case-fact"><dt>Sector</dt><dd>Multi-title floral publishing</dd></div>
-        <div class="case-fact"><dt>Period</dt><dd>2024 baseline vs Jan–Oct 2026</dd></div>
+        <div class="case-fact"><dt>Period</dt><dd>2024 baseline vs Jan-Oct 2026</dd></div>
         <div class="case-fact"><dt>Stack</dt><dd>MailerLite, Tally, Make.com, Shopify, WordPress</dd></div>
         <div class="case-fact"><dt>Scope</dt><dd>8 domains, list clean, data model, 5 forms, 3 scenarios, 6 workflows</dd></div>
         <div class="case-fact"><dt>Result</dt><dd>11.6% → 41.1% opens · 0.54% → 3.70% clicks</dd></div>
@@ -819,17 +821,17 @@ def work_body():
     </aside>
     <div class="case-body reveal" data-delay="1">
       <h3>The starting point</h3>
-      <p>One MailerLite account served six titles across print, digital and e-commerce. A subscriber could be a retail florist, a print reader, an advertiser prospect and a FlowerBox buyer at the same time — and the account had no reliable way to tell them apart.</p>
+      <p>One MailerLite account served six titles across print, digital and e-commerce. A subscriber could be a retail florist, a print reader, an advertiser prospect and a FlowerBox buyer at the same time, and the account had no reliable way to tell them apart.</p>
       <p>The 2024 campaign log showed the cost: <strong>107 campaigns, 3.50 million emails, an average of 32,712 recipients per send, 11.63% opens and 0.54% clicks.</strong> Every dormant address was paid for on every send.</p>
       <h3>What we built</h3>
       <ul>
-        <li><strong>Foundation.</strong> Authenticated all eight brand sending domains with SPF and DKIM. Removed 1,649 subscribers inactive for 3+ years and 686 inactive for 1–2 years, staged 1,145 more, and settled the list at roughly <strong>19,988</strong>.</li>
+        <li><strong>Foundation.</strong> Authenticated all eight brand sending domains with SPF and DKIM. Removed 1,649 subscribers inactive for 3+ years and 686 inactive for 1-2 years, staged 1,145 more, and settled the list at roughly <strong>19,988</strong>.</li>
         <li><strong>Data model.</strong> Custom fields for identity, geography, 19 business types with advertiser-prospect flags, print eligibility, print status and source tracking. Consolidated duplicate legacy fields so automations pointed at canonical data.</li>
         <li><strong>Five signup forms, four routes.</strong> Purpose-built Tally forms for general newsletter, free US print, international reader, wholesale bulk request and advertiser referral. Three Make.com scenarios stamped brand origin, source and partner source on each subscriber, then routed US print-eligible, international digital, wholesaler or advertiser referral.</li>
         <li><strong>Lifecycle and launch.</strong> A preference centre, six workflows (welcome, print upsell, print re-verification, evergreen re-engagement, wholesale distribution, monthly print reminder), <code>?partner_source=</code> referral links, embeds for six brand sites and a full handoff document.</li>
       </ul>
       <h3>What happened</h3>
-      <p>In Jan–Oct 2026 the account ran <strong>221 campaigns and 1.62 million emails</strong>, with an average of 7,332 recipients per campaign. Opens landed at <strong>41.07%</strong>, clicks at <strong>3.70%</strong> and CTOR at <strong>9.00%</strong>. Hard bounces fell to 0.11%; spam complaints stayed at 0.01%.</p>
+      <p>In Jan-Oct 2026 the account ran <strong>221 campaigns and 1.62 million emails</strong>, with an average of 7,332 recipients per campaign. Opens landed at <strong>41.07%</strong>, clicks at <strong>3.70%</strong> and CTOR at <strong>9.00%</strong>. Hard bounces fell to 0.11%; spam complaints stayed at 0.01%.</p>
       <p>The 2027 Advertising Series to segmented advertisers sent 7,630 emails at 39.61% opens, 5.37% clicks and zero spam complaints. Across 123 campaigns with orders, Shopify recorded <strong>223 attributed orders and $31,488.64 in 30-day click-attributed revenue</strong>.</p>
       <div class="evidence">
         <h3>Before and after</h3>
@@ -840,7 +842,7 @@ def work_body():
           <div class="compare-row"><div class="compare-row__label">Avg recipients</div><div class="compare-pair"><div class="compare-val"><b>2024</b>32,712</div><div class="compare-val compare-val--after"><b>2026 YTD</b>7,332</div></div></div>
           <div class="compare-row"><div class="compare-row__label">Emails sent</div><div class="compare-pair"><div class="compare-val"><b>2024</b>3.50M</div><div class="compare-val compare-val--after"><b>2026 YTD</b>1.62M</div></div></div>
         </div>
-        <span class="source">Source: MailerLite campaign log, 107 campaigns in 2024 and 221 campaigns in Jan–Oct 2026. Account-level outcomes from the full programme; not solely attributable to our engagement. Revenue is 30-day click-attributed campaign revenue, not total store revenue. Open rates can be inflated by mailbox privacy features; clicks and CTOR are the harder proof. Client anonymised pending written permission.</span>
+        <span class="source">Source: MailerLite campaign log, 107 campaigns in 2024 and 221 campaigns in Jan-Oct 2026. Account-level outcomes from the full programme; not solely attributable to our engagement. Revenue is 30-day click-attributed campaign revenue, not total store revenue. Open rates can be inflated by mailbox privacy features; clicks and CTOR are the harder proof. Client anonymised pending written permission.</span>
       </div>
       <div class="evidence">
         <h3>Status note, 16 December 2026</h3>
@@ -851,28 +853,28 @@ def work_body():
 </section>
 
 <section class="section section--paper" id="more">
-  <div class="container">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Also in the portfolio</div>
-        <h2 class="h2">More builds, <em>same standard.</em></h2>
+        <h2 class="h2">More builds, <span class="accent-text">same standard.</span></h2>
         <p class="lead">Not every engagement needs a headline number. These are systems we’re happy to walk you through line by line.</p>
       </div>
       <div class="section-head__aside"><a class="text-link" href="https://contra.com/timolukoya" target="_blank" rel="noopener">See the Contra profile ↗</a></div>
     </div>
     <div class="more-builds reveal">
       <div class="more-build">
-        <h3>Test Prep Insight — Kit architecture &amp; segmentation</h3>
+        <h3>Test Prep Insight: Kit architecture &amp; segmentation</h3>
         <p>Verified client project. A 13-tag taxonomy across two verticals, two opt-in forms with goal selectors, four sequences and 12 automations that route subscribers by exam level, learning purpose and link-click intent.</p>
         <a class="text-link text-link--sm" href="https://contra.com/p/6sRbqAUN-test-prep-insight-kit-email-architecture-and-segmentation-build" target="_blank" rel="noopener">View project ↗</a>
       </div>
       <div class="more-build">
-        <h3>Resort Pathways — email foundation</h3>
+        <h3>Resort Pathways: email foundation</h3>
         <p>DNS records, sender authentication, domain warming and inbox-safe listing campaigns for a hospitality brand launching new resort opportunities.</p>
         <a class="text-link text-link--sm" href="https://contra.com/p/APlRgvZW-building-a-high-trust-email-foundation-for-resort-pathways" target="_blank" rel="noopener">View project ↗</a>
       </div>
       <div class="more-build">
-        <h3>Actimate Labs — email design overhaul</h3>
+        <h3>Actimate Labs: email design overhaul</h3>
         <p>A full visual system for a water-filtration and wellness brand: clearer hierarchy, warmer art direction and a mobile-first template kit. The published case reports a 2.0 percentage-point lift in click-through rate.</p>
         <a class="text-link text-link--sm" href="https://contra.com/p/XeYXroNl-actimate-labs-email-marketing-redesign" target="_blank" rel="noopener">View project ↗</a>
       </div>
@@ -880,31 +882,31 @@ def work_body():
   </div>
 </section>
 
-<section class="section" id="design">
-  <div class="container">
+<section class="section section--bone" id="design">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Email design shelf</div>
-        <h2 class="h2">Design that has to <em>earn the click.</em></h2>
-        <p class="lead">A mix of client emails and self-initiated concepts. Labelled honestly, because a pretty email is not a result. Click any piece to read it full size.</p>
+        <h2 class="h2">Designs shown complete. <span class="accent-text">Header to footer.</span></h2>
+        <p class="lead">A mix of client emails and self-initiated concepts. Hover any design and scroll inside it to read the whole email, or open it full size. Nothing here is cut off to fit a template.</p>
       </div>
     </div>
-    <div class="gallery-grid reveal">
+    <div class="work-grid reveal">
       {gallery}
     </div>
     <div class="leaks-foot reveal">
       <p style="margin:0;color:var(--ink)">Want this level of design on your list?</p>
-      <a class="text-link text-link--accent" href="contact.html">Start with the free audit {ARROW}</a>
+      <a class="text-link" href="contact.html">Start with the free audit {ARROW}</a>
     </div>
   </div>
 </section>
 
-<section class="section section--sand">
-  <div class="container">
+<section class="section section--paper">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">A client, in their own words</div>
-        <h2 class="h2">“Clean delivery, strong comms, <em>genuinely useful advice.</em>”</h2>
+        <h2 class="h2">Don’t take my word for it. <span class="accent-text">Take Nareg’s.</span></h2>
       </div>
     </div>
     <div class="founder-copy reveal" style="max-width:820px">
@@ -916,29 +918,20 @@ def work_body():
   </div>
 </section>
 
-<section class="section section--sage big-cta">
-  <div class="container">
+<section class="section section--paper big-cta">
+  <div class="shell">
     <div class="reveal">
       <div class="eyebrow">Your turn</div>
-      <h2 class="h2">Find the revenue already sitting in your account. <em>Then decide.</em></h2>
+      <h2 class="h2">Find the revenue already sitting in your account. <span class="accent-text">Then decide.</span></h2>
       <p>A 20+ page activation audit and a 90-day roadmap, free. If you want us to build it, you’ll know the scope and the price first.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3–5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
     </div>
   </div>
 </section>
 {design_dialog()}
 '''
 
-
-def write_work():
-    body = work_body()
-    out = page(
-        "Work & Case Studies — Actimvated Email",
-        "Real email marketing results: 4.4× email revenue in 29 days for a UK store, sender score 20 to 91 for a PPE brand, and an 11.6% to 41.1% open-rate rebuild for a publisher.",
-        "work.html", body, active="work")
-    (ROOT / "work.html").write_text(out, encoding="utf-8")
-    print("wrote work.html")
 
 
 # ---------------------------------------------------------------------------
@@ -948,11 +941,11 @@ def pricing_body():
     plan_check = CHECK
     return f'''
 <section class="page-hero">
-  <div class="container">
+  <div class="shell">
     <div class="page-hero__grid">
       <div>
         <div class="eyebrow">Pricing</div>
-        <h1>Pricing, out in the open. <em>Terms in plain words.</em></h1>
+        <h1>Pricing, out in the open. <span class="accent-text">Terms in plain words.</span></h1>
       </div>
       <p class="lead">Every engagement starts in the same place: a free activation audit. You see what’s leaking, what it’s worth fixing and what it costs before you commit to anything.</p>
     </div>
@@ -960,18 +953,18 @@ def pricing_body():
 </section>
 
 <section class="section section--paper section--tight" id="audit">
-  <div class="container">
+  <div class="shell">
     <div class="audit-panel reveal">
       <div class="audit-panel__main">
         <div class="eyebrow">Step one, always</div>
-        <h2 class="h2">The Email Activation Audit. <em>Free.</em></h2>
-        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it — built from your real numbers, before you commit to a retainer or decide anything.</p>
+        <h2 class="h2">The Email Activation Audit. <span class="accent-text">Free.</span></h2>
+        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it, built from your real numbers, before you commit to a retainer or decide anything.</p>
         <div class="audit-includes">
           <div class="audit-include">{plan_check}<div><b>Flow scorecard</b><span>Every core flow graded on logic, timing, offer and revenue.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>Campaign review</b><span>Recent sends: cadence, creative, segmentation and results.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>Deliverability &amp; domain check</b><span>SPF, DKIM, DMARC, domain activation, list hygiene and send sizes.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>List &amp; data health</b><span>Engaged vs dormant, fatigue signs, and the fields or segments that are missing.</span></div></div>
-          <div class="audit-include">{plan_check}<div><b>Signup &amp; capture</b><span>Forms, popups and offers — and where subscribers leak before they join.</span></div></div>
+          <div class="audit-include">{plan_check}<div><b>Signup &amp; capture</b><span>Forms, popups and offers, and where subscribers leak before they join.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>Your 90-day roadmap</b><span>Every fix ranked by impact, with the order to do it in.</span></div></div>
         </div>
       </div>
@@ -981,7 +974,7 @@ def pricing_body():
         <p>Free to qualified ecommerce brands. No card, no obligation to hire us.</p>
         <dl>
           <div class="fact"><dt>Length</dt><dd>20+ pages</dd></div>
-          <div class="fact"><dt>Turnaround</dt><dd>3–5 business days</dd></div>
+          <div class="fact"><dt>Turnaround</dt><dd>3-5 business days</dd></div>
           <div class="fact"><dt>What we need</dt><dd>Collaborator access + NDA</dd></div>
           <div class="fact"><dt>Ownership</dt><dd>Yours to keep, either way</dd></div>
         </dl>
@@ -993,11 +986,11 @@ def pricing_body():
 </section>
 
 <section class="section" id="plans">
-  <div class="container">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Monthly &amp; project pricing</div>
-        <h2 class="h2">Three ways to <em>work together.</em></h2>
+        <h2 class="h2">Three ways to <span class="accent-text">work together.</span></h2>
         <p class="lead">Quoted after the audit, so the price matches the actual work. The numbers below are honest starting points, not a bait-and-switch.</p>
       </div>
     </div>
@@ -1012,10 +1005,10 @@ def pricing_body():
           <li>{plan_check}<span>Three core flows built: welcome, cart/checkout, post-purchase</span></li>
           <li>{plan_check}<span>Signup form and one campaign template</span></li>
           <li>{plan_check}<span>Copy, design and build included</span></li>
-          <li>{plan_check}<span>2–3 week delivery, two revision rounds, 30 days of support</span></li>
+          <li>{plan_check}<span>2-3 week delivery, two revision rounds, 30 days of support</span></li>
         </ul>
         <div class="plan__foot">
-          <p class="small muted" style="margin-bottom:12px">Best for: stores doing roughly $15k–$80k a month who need the engine switched on.</p>
+          <p class="small muted" style="margin-bottom:12px">Best for: stores doing roughly $15k-$80k a month who need the engine switched on.</p>
           <a class="text-link" href="contact.html">Start with the free audit {ARROW}</a>
         </div>
       </article>
@@ -1063,7 +1056,7 @@ def pricing_body():
           <tr><th scope="col">What changes</th><th scope="col">The Build</th><th scope="col">The Engine</th><th scope="col">Custom</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Campaigns a month</th><td data-plan="The Build">—</td><td data-plan="The Engine">Up to 12</td><td data-plan="Custom">Scoped</td></tr>
+          <tr><th scope="row">Campaigns a month</th><td data-plan="The Build">None</td><td data-plan="The Engine">Up to 12</td><td data-plan="Custom">Scoped</td></tr>
           <tr><th scope="row">Core flows</th><td data-plan="The Build">Three core flows built</td><td data-plan="The Engine">Built and optimised</td><td data-plan="Custom">Scoped</td></tr>
           <tr><th scope="row">Deliverability</th><td data-plan="The Build">Set up correctly at launch</td><td data-plan="The Engine">Monitored and fixed</td><td data-plan="Custom">Rescue or rebuild</td></tr>
           <tr><th scope="row">Reporting</th><td data-plan="The Build">30-day handoff report</td><td data-plan="The Engine">Monthly report and biweekly calls</td><td data-plan="Custom">Scoped</td></tr>
@@ -1076,7 +1069,7 @@ def pricing_body():
 </section>
 
 <section class="section section--paper section--tight" id="guarantee">
-  <div class="container">
+  <div class="shell">
     <div class="guarantee reveal">
       <div>
         <div class="guarantee__seal" aria-hidden="true">
@@ -1084,25 +1077,25 @@ def pricing_body():
           <span style="font-size:.625rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:2px">days</span>
         </div>
         <div class="eyebrow">Our promise</div>
-        <h2 class="h2">The 30-day <em>launch promise.</em></h2>
+        <h2 class="h2">The 30-day <span class="accent-text">launch promise.</span></h2>
         <p class="guarantee__lead">Most agencies ask you to wait two months to see whether they’ll deliver. We’d rather put a date on it.</p>
       </div>
       <div>
         <ul class="guarantee__terms">
-          <li><b>01</b><span><strong style="color:var(--cream)">What we promise.</strong> If the core flows in your signed Build or Engine scope are not live within 30 days of kickoff, and the delay is on us, we keep working at no additional charge until they are live.</span></li>
-          <li><b>02</b><span><strong style="color:var(--cream)">What “live” means.</strong> Switched on in your email platform and receiving real customer traffic — not sitting in a draft or waiting on a sign-off we already have.</span></li>
-          <li><b>03</b><span><strong style="color:var(--cream)">When the clock pauses.</strong> While we’re waiting on access, brand assets, product information, approvals or feedback from your team. It restarts when they arrive.</span></li>
-          <li><b>04</b><span><strong style="color:var(--cream)">What happens if we miss it.</strong> We work at no extra charge until the scoped flows are live. No cash refund is offered for the audit, fees already earned, or platform costs.</span></li>
-          <li><b>05</b><span><strong style="color:var(--cream)">What this is not.</strong> A revenue guarantee. We can’t control your product, traffic, offer or margins. No honest agency can promise a specific return, and we won’t.</span></li>
+          <li><b>01</b><span><strong style="color:#fff">What we promise.</strong> If the core flows in your signed Build or Engine scope are not live within 30 days of kickoff, and the delay is on us, we keep working at no additional charge until they are live.</span></li>
+          <li><b>02</b><span><strong style="color:#fff">What “live” means.</strong> Switched on in your email platform and receiving real customer traffic, not sitting in a draft or waiting on a sign-off we already have.</span></li>
+          <li><b>03</b><span><strong style="color:#fff">When the clock pauses.</strong> While we’re waiting on access, brand assets, product information, approvals or feedback from your team. It restarts when they arrive.</span></li>
+          <li><b>04</b><span><strong style="color:#fff">What happens if we miss it.</strong> We work at no extra charge until the scoped flows are live. No cash refund is offered for the audit, fees already earned, or platform costs.</span></li>
+          <li><b>05</b><span><strong style="color:#fff">What this is not.</strong> A revenue guarantee. We can’t control your product, traffic, offer or margins. No honest agency can promise a specific return, and we won’t.</span></li>
         </ul>
-        <p class="guarantee__not">Applies to The Build and the first 30 days of The Engine once the signed scope and kickoff date are confirmed. The full wording is in your proposal and in our <a href="terms.html#guarantee" style="text-decoration:underline;text-underline-offset:3px;color:var(--cream)">terms</a>.</p>
+        <p class="guarantee__not">Applies to The Build and the first 30 days of The Engine once the signed scope and kickoff date are confirmed. The full wording is in your proposal and in our <a href="terms.html#guarantee" style="text-decoration:underline;text-underline-offset:3px;color:#fff">terms</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="terms">
-  <div class="container">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Contract terms</div>
@@ -1118,11 +1111,11 @@ def pricing_body():
   </div>
 </section>
 
-<section class="section section--sand" id="faq">
-  <div class="container faq-grid">
+<section class="section section--bone" id="faq">
+  <div class="shell faq-grid">
     <div class="faq-intro reveal">
       <div class="eyebrow">Pricing FAQ</div>
-      <h2 class="h2">Money questions, <em>straight answers.</em></h2>
+      <h2 class="h2">Money questions, <span class="accent-text">straight answers.</span></h2>
       <p>If something’s missing, ask before you buy. That’s what the free audit is for.</p>
       <a class="text-link" href="mailto:{EMAIL}?subject=Pricing%20question">Ask me directly {ARROW}</a>
     </div>
@@ -1145,7 +1138,7 @@ def pricing_body():
       </details>
       <details class="faq-item">
         <summary>Can you guarantee inbox placement or revenue?</summary>
-        <div class="faq-item__body"><p>No. Mailbox providers change the rules and revenue depends on factors outside our control. We fix what is in our control — authentication, domain activation, list quality, cadence, offer and creative — and report honestly on what changes.</p></div>
+        <div class="faq-item__body"><p>No. Mailbox providers change the rules and revenue depends on factors outside our control. We fix what is in our control (authentication, domain activation, list quality, cadence, offer and creative) and report honestly on what changes.</p></div>
       </details>
       <details class="faq-item">
         <summary>Do I have to switch email platforms?</summary>
@@ -1155,35 +1148,19 @@ def pricing_body():
   </div>
 </section>
 
-<section class="section section--sage big-cta">
-  <div class="container">
+<section class="section section--paper big-cta">
+  <div class="shell">
     <div class="reveal">
       <div class="eyebrow">Start here</div>
-      <h2 class="h2">Know what your programme needs <em>before you commit.</em></h2>
+      <h2 class="h2">Know what your programme needs <span class="accent-text">before you commit.</span></h2>
       <p>The audit is free, the roadmap is yours, and the decision stays yours. That’s the whole funnel.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3–5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
     </div>
   </div>
 </section>
 '''
 
-
-def write_pricing():
-    body = pricing_body()
-    extra = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is the audit free?","acceptedAnswer":{"@type":"Answer","text":"It is the best sales call we know. We get to show how we think on your actual account; you get a roadmap that is useful whether you hire us or not."}},
-{"@type":"Question","name":"How many clients do you take at once?","acceptedAnswer":{"@type":"Answer","text":"A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
-{"@type":"Question","name":"Can you guarantee inbox placement or revenue?","acceptedAnswer":{"@type":"Answer","text":"No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}}
-]}
-</script>'''
-    out = page(
-        "Pricing & Guarantee — Actimvated Email",
-        "Transparent email marketing pricing: a free 20+ page activation audit, one-time builds from $1,500, and monthly email management from $4,500. Clear terms and a 30-day launch promise.",
-        "pricing.html", body, active="pricing", extra_head=extra)
-    (ROOT / "pricing.html").write_text(out, encoding="utf-8")
-    print("wrote pricing.html")
 
 
 # ---------------------------------------------------------------------------
@@ -1192,28 +1169,28 @@ def write_pricing():
 def about_body():
     return f'''
 <section class="page-hero page-hero--ink">
-  <div class="container">
+  <div class="shell">
     <div class="page-hero__grid">
       <div>
         <div class="eyebrow">About Actimvated</div>
-        <h1>Most email is almost activated. <em>We finish the job.</em></h1>
+        <h1>Most email is almost activated. <span class="accent-text">We finish the job.</span></h1>
       </div>
-      <p class="lead">Actimvated is a deliberate misspelling of activated. It’s also a diagnosis: most stores already have the platform, the list and a few flows — sitting at 80%, never switched fully on.</p>
+      <p class="lead">Actimvated is a deliberate misspelling of activated. It’s also a diagnosis: most stores already have the platform, the list and a few flows, sitting at 80%, never switched fully on.</p>
     </div>
   </div>
 </section>
 
 <section class="section section--paper">
-  <div class="container founder-grid">
+  <div class="shell founder-grid">
     <figure class="founder-photo reveal">
       <img src="assets/img/founder-timothy.webp" alt="Timothy Olukoya, founder of Actimvated, smiling in a patterned shirt against a yellow background." width="640" height="640">
       <figcaption><strong>Timothy Olukoya</strong><span>Founder · Lagos, Nigeria</span></figcaption>
     </figure>
     <div class="founder-copy reveal" data-delay="1">
       <div class="eyebrow">The short version</div>
-      <h2 class="h2">I’m Timothy. <em>I answer every audit myself.</em></h2>
+      <h2 class="h2">I’m Timothy. <span class="accent-text">I answer every audit myself.</span></h2>
       <p>I started Actimvated because most ecommerce brands don’t have an email problem. They have an activation problem. The platform is paid for. The list exists. A welcome email is technically live and a popup collects addresses. Then nothing: no second email, no cart sequence worth reading, no idea which campaign paid for itself.</p>
-      <p>I’ve built email systems for skincare, fragrance, supplements, publishing and education brands across the US, UK, Canada and Denmark — in Klaviyo, MailerLite, Kit, Omnisend and Constant Contact. Some were full rebuilds. Some were a single deliverability fix that unlocked everything else.</p>
+      <p>I’ve built email systems for skincare, fragrance, supplements, publishing and education brands across the US, UK, Canada and Denmark, in Klaviyo, MailerLite, Kit, Omnisend and Constant Contact. Some were full rebuilds. Some were a single deliverability fix that unlocked everything else.</p>
       <p>You won’t meet an account manager or a junior. You’ll meet me, and I’ll be the one inside your account. I take on a small number of brands at a time because that’s the only way the work stays good.</p>
       <div class="profile-links">
         <a class="btn btn--primary btn--sm" href="contact.html">Work with me {ARROW}</a>
@@ -1225,16 +1202,16 @@ def about_body():
 </section>
 
 <section class="section" id="principles">
-  <div class="container">
+  <div class="shell">
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">How I work</div>
-        <h2 class="h2">Five rules I don’t <em>bend.</em></h2>
+        <h2 class="h2">Five rules I don’t <span class="accent-text">bend.</span></h2>
         <p class="lead">They make some conversations shorter. They make the work better.</p>
       </div>
     </div>
     <div class="principles reveal">
-      <article class="principle"><b>01</b><div><h3>Audit before you buy.</h3><p>No retainer until you’ve seen the findings and the plan. If email isn’t your bottleneck, I’ll tell you that too — and you can keep the roadmap.</p></div></article>
+      <article class="principle"><b>01</b><div><h3>Audit before you buy.</h3><p>No retainer until you’ve seen the findings and the plan. If email isn’t your bottleneck, I’ll tell you that too, and you can keep the roadmap.</p></div></article>
       <article class="principle"><b>02</b><div><h3>One job per email.</h3><p>Every email gets one idea, one audience and one next step. If it needs a meeting to explain what it’s asking for, it isn’t ready to send.</p></div></article>
       <article class="principle"><b>03</b><div><h3>The list is people.</h3><p>Suppress the subscribers who never open. Don’t send someone who bought a dog bed an email about cat food. Relevance is the deliverability strategy.</p></div></article>
       <article class="principle"><b>04</b><div><h3>You own your accounts.</h3><p>Your email platform, your data, your subscriber relationship. I work as a collaborator and leave clean documentation behind. No hostage situations.</p></div></article>
@@ -1243,13 +1220,13 @@ def about_body():
   </div>
 </section>
 
-<section class="section section--sand">
-  <div class="container">
+<section class="section section--bone">
+  <div class="shell">
     <div class="founder-grid">
       <div class="founder-copy reveal">
         <div class="eyebrow">What clients say</div>
-        <h2 class="h2">Don’t take my word for it. <em>Take Nareg’s.</em></h2>
-        <p style="margin-top:16px">A client review from Contra, where I also hold a 5.0 rating across two reviews. One of those projects — the Kit architecture for Test Prep Insight — is formally verified on the platform.</p>
+        <h2 class="h2">Don’t take my word for it. <span class="accent-text">Take Nareg’s.</span></h2>
+        <p style="margin-top:16px">A client review from Contra, where I also hold a 5.0 rating across two reviews. One of those projects (the Kit architecture for Test Prep Insight) is formally verified on the platform.</p>
         <figure class="pullquote">
           <blockquote>Timothy built a segmented Kit architecture across 2 verticals: sequences, intent tagging, PDF delivery. Scope expanded and he absorbed it professionally. Clean delivery, strong comms, genuinely useful advice. Will hire again for phase 2.</blockquote>
           <figcaption><strong>Nareg Dermanuelian</strong><span>Client review · 5 May 2026</span></figcaption>
@@ -1275,18 +1252,46 @@ def about_body():
   </div>
 </section>
 
-<section class="section section--sage big-cta">
-  <div class="container">
+<section class="section section--paper big-cta">
+  <div class="shell">
     <div class="reveal">
       <div class="eyebrow">Let’s find out</div>
-      <h2 class="h2">See what your email is <em>leaving on the table.</em></h2>
+      <h2 class="h2">See what your email is <span class="accent-text">leaving on the table.</span></h2>
       <p>A free 20+ page activation audit and a 90-day roadmap. You’ll know what I’d fix before you decide whether to hire me.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3–5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
     </div>
   </div>
 </section>
 '''
+
+
+
+def write_work():
+    body = work_body()
+    out = page(
+        "Work & Case Studies | Actimvated Email",
+        "Real email marketing results: 4.4x email revenue in 29 days for a UK store, sender score 20 to 91 for a PPE brand, and an 11.6% to 41.1% open-rate rebuild for a publisher.",
+        "work.html", body, active="work")
+    (ROOT / "work.html").write_text(out, encoding="utf-8")
+    print("wrote work.html")
+
+
+def write_pricing():
+    body = pricing_body()
+    extra = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is the audit free?","acceptedAnswer":{"@type":"Answer","text":"It is the best sales call we know. We get to show how we think on your actual account; you get a roadmap that is useful whether you hire us or not."}},
+{"@type":"Question","name":"How many clients do you take at once?","acceptedAnswer":{"@type":"Answer","text":"A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
+{"@type":"Question","name":"Can you guarantee inbox placement or revenue?","acceptedAnswer":{"@type":"Answer","text":"No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}}
+]}
+</script>"""
+    out = page(
+        "Pricing & Guarantee | Actimvated Email",
+        "Transparent email marketing pricing: a free 20+ page activation audit, one-time builds from $1,500, and monthly email management from $4,500. Clear terms and a 30-day launch promise.",
+        "pricing.html", body, active="pricing", extra_head=extra)
+    (ROOT / "pricing.html").write_text(out, encoding="utf-8")
+    print("wrote pricing.html")
 
 
 def write_about():
@@ -1300,164 +1305,22 @@ def write_about():
 
 
 # ---------------------------------------------------------------------------
-# CONTACT
-# ---------------------------------------------------------------------------
-def contact_body():
-    return f'''
-<section class="section section--sage" id="contact">
-  <div class="container contact-grid">
-    <div class="contact-aside reveal">
-      <div class="eyebrow">Free activation audit</div>
-      <h1>Tell me what’s <em>leaking.</em></h1>
-      <p class="lead">Five fields, two minutes. I’ll reply within one business day with a straight answer on whether the audit is a fit.</p>
-      <div class="contact-steps">
-        <div class="contact-step"><b>01</b><div><strong>I reply within one business day.</strong><span>With a straight answer on fit and the next step.</span></div></div>
-        <div class="contact-step"><b>02</b><div><strong>We sign an NDA and get access.</strong><span>Collaborator access to your email platform and read access to store data. Nothing else.</span></div></div>
-        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3–5 business days.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough.</span></div></div>
-        <div class="contact-step"><b>04</b><div><strong>You decide.</strong><span>Take the roadmap and run, or we scope the build together. No pressure either way.</span></div></div>
-      </div>
-      <p class="contact-direct">Prefer email? <a href="mailto:{EMAIL}?subject=Activation%20audit%20question">{EMAIL}</a> — I read it myself.</p>
-    </div>
-
-    <form class="contact-form reveal" data-contact-form action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="New activation audit request — email.actimvated.com">
-      <input type="hidden" name="_next" value="{SITE}/thank-you.html">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <div style="display:none" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-ignore></label></div>
-
-      <div class="form-head">
-        <div>
-          <h2 class="h2">Request your audit</h2>
-          <p>No card. No obligation. No newsletter.</p>
-        </div>
-        <span class="form-badge">Reply in 1 business day</span>
-      </div>
-
-      <div class="field">
-        <label for="first-name">First name <span class="req" aria-hidden="true">*</span></label>
-        <input id="first-name" name="First name" type="text" autocomplete="given-name" placeholder="Ada" required aria-required="true">
-        <span class="field__help">So I know who I’m writing to.</span>
-        <span class="field__error" role="alert"></span>
-      </div>
-
-      <div class="field">
-        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ada@yourstore.com" required aria-required="true">
-        <span class="field__help">The best address to reach you. I reply from {EMAIL}.</span>
-        <span class="field__error" role="alert"></span>
-      </div>
-
-      <div class="field">
-        <label for="store-url">Store URL</label>
-        <input id="store-url" name="Store URL" type="url" autocomplete="url" inputmode="url" placeholder="https://yourstore.com">
-        <span class="field__help">If it’s live. A Shopify preview link or a product page works too.</span>
-        <span class="field__error" role="alert"></span>
-      </div>
-
-      <div class="field">
-        <label for="platform">Email platform <span class="req" aria-hidden="true">*</span></label>
-        <select id="platform" name="Email platform" required aria-required="true">
-          <option value="">Choose one…</option>
-          <option>Klaviyo</option>
-          <option>MailerLite</option>
-          <option>Kit (ConvertKit)</option>
-          <option>Omnisend</option>
-          <option>Constant Contact</option>
-          <option>Something else / not sure yet</option>
-        </select>
-        <span class="field__help">The one you’re on now. “Not sure” is a valid answer.</span>
-        <span class="field__error" role="alert"></span>
-      </div>
-
-      <div class="field">
-        <label for="goal">What do you want fixed first?</label>
-        <textarea id="goal" name="Message" rows="4" placeholder="Optional. One or two lines is plenty — e.g. “flows barely earn” or “opens fell off a cliff”."></textarea>
-        <span class="field__help">Optional. Plain English beats a brief.</span>
-        <span class="field__error" role="alert"></span>
-      </div>
-
-      <p class="form-status" data-form-status role="alert" hidden></p>
-
-      <div class="form-foot">
-        <button class="btn btn--primary btn--block" type="submit">Send my audit request {ARROW}</button>
-        <span class="source">By sending this you agree to the <a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">privacy notice</a>. I use your details to reply and prepare your audit. Nothing else.</span>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section class="section section--tight">
-  <div class="container">
-    <div class="leaks-foot reveal" style="margin-top:0">
-      <p style="margin:0;color:var(--ink)">Not ready to ask for the audit? See what we’ve built first.</p>
-      <a class="text-link" href="work.html">Read the case studies {ARROW}</a>
-    </div>
-  </div>
-</section>
-'''
-
-
-def write_contact():
-    body = contact_body()
-    out = page(
-        "Get Your Free Email Activation Audit — Actimvated",
-        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3–5 business days, collaborator access and an NDA.",
-        "contact.html", body)
-    (ROOT / "contact.html").write_text(out, encoding="utf-8")
-    print("wrote contact.html")
-
-
-def thank_you_body():
-    return f'''
-<section class="section section--tight" style="padding-top:72px">
-  <div class="container">
-    <div style="max-width:820px">
-      <div class="eyebrow">Request received</div>
-      <h1 style="margin-top:16px;max-width:14ch">Thank you. <em>Here’s what happens next.</em></h1>
-      <p class="lead" style="margin-top:24px">Your note is with me. I reply within one business day, Monday to Friday, Lagos time. If it’s urgent, email <a href="mailto:{EMAIL}" style="color:var(--rust-dark);text-decoration:underline;text-underline-offset:3px">{EMAIL}</a>.</p>
-    </div>
-    <div class="next-grid reveal" style="margin-top:48px">
-      <div class="next-step"><b>01</b><h3>I read it myself.</h3><p>Within one business day you get a straight reply: fit, questions, next step. No automated sequence.</p></div>
-      <div class="next-step"><b>02</b><h3>We sign an NDA and get access.</h3><p>If the audit is a fit, I send a short NDA and ask for collaborator access to your email platform and store data.</p></div>
-      <div class="next-step"><b>03</b><h3>Your audit lands in 3–5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep.</p></div>
-    </div>
-    <div class="cta-row" style="margin-top:40px">
-      <a class="btn btn--primary" href="work.html">Read a case study while you wait {ARROW}</a>
-      <a class="text-link" href="index.html">Back to home {ARROW}</a>
-    </div>
-    <p class="source" style="margin-top:24px;max-width:60ch">No newsletter. No automated sales sequence. Just a reply from me.</p>
-  </div>
-</section>
-'''
-
-
-def write_thank_you():
-    out = page(
-        "Request received — Actimvated Email",
-        "Your activation audit request has been received. I reply within one business day, Monday to Friday, Lagos time.",
-        "thank-you.html", thank_you_body(), extra_head='<meta name="robots" content="noindex, follow">')
-    (ROOT / "thank-you.html").write_text(out, encoding="utf-8")
-    print("wrote thank-you.html")
-
-
-# ---------------------------------------------------------------------------
 # LEGAL
 # ---------------------------------------------------------------------------
 def legal_body(toc, prose):
     links = "\n".join(f'<li><a href="#{anchor}">{label}</a></li>' for anchor, label in toc)
     return f'''
 <section class="page-hero">
-  <div class="container">
+  <div class="shell">
     <div style="max-width:820px">
       <div class="eyebrow" id="top">Legal</div>
       <h1 style="max-width:16ch;margin-top:16px">{prose["h1"]}</h1>
-      <p class="updated" style="margin-top:16px;color:var(--muted);font-size:var(--fs-xs)">Last updated: {UPDATED}</p>
+      <p class="updated" style="margin-top:16px;color:var(--muted-dark);font-size:var(--fs-xs)">Last updated: {UPDATED}</p>
     </div>
   </div>
 </section>
 <section class="section section--paper section--tight" style="padding-bottom:96px">
-  <div class="container legal-layout">
+  <div class="shell legal-layout">
     <nav class="legal-toc" aria-label="On this page">
       <h2>On this page</h2>
       <ul>{links}</ul>
@@ -1518,7 +1381,7 @@ def write_privacy():
 <h2 id="contact">Contact</h2>
 <p>Questions about this notice or your data? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with “Privacy” in the subject line.</p>
 '''
-    out = page("Privacy Notice — Actimvated Email", "How Actimvated collects, uses and protects the personal data you send through the audit form and email.", "privacy.html", legal_body(toc, {"h1": "Privacy notice, without the fog.", "body": body}), extra_head='<meta name="robots" content="index, follow">')
+    out = page("Privacy Notice | Actimvated Email", "How Actimvated collects, uses and protects the personal data you send through the audit form and email.", "privacy.html", legal_body(toc, {"h1": "Privacy notice, without the fog.", "body": body}), extra_head='<meta name="robots" content="index, follow">')
     (ROOT / "privacy.html").write_text(out, encoding="utf-8")
     print("wrote privacy.html")
 
@@ -1545,7 +1408,7 @@ def write_terms():
 <p>This promise applies to The Build and the first 30 days of The Engine once the signed scope and kickoff date are confirmed.</p>
 <ul>
   <li><strong>What we promise.</strong> If the core flows in your signed Build or Engine scope are not live within 30 days of kickoff, and the delay is caused by us, we will keep working at no additional charge until they are live.</li>
-  <li><strong>What “live” means.</strong> Switched on in your email platform and receiving real customer traffic — not sitting in a draft or waiting on a sign-off we already hold.</li>
+  <li><strong>What “live” means.</strong> Switched on in your email platform and receiving real customer traffic, not sitting in a draft or waiting on a sign-off we already hold.</li>
   <li><strong>When the clock pauses.</strong> While we are waiting on access, brand assets, product information, approvals or feedback from your team. It restarts when those arrive.</li>
   <li><strong>What happens if we miss it.</strong> The remedy is continued work at no extra charge until the scoped flows are live. No cash refund is offered for the audit, fees already earned, or platform costs.</li>
   <li><strong>What it is not.</strong> A revenue, deliverability or ranking guarantee. Those depend on factors outside our control.</li>
@@ -1558,7 +1421,7 @@ def write_terms():
 <p>We work hard and show our receipts, but we do not guarantee any specific revenue, open rate, click rate, deliverability, ranking or profit. Case studies, figures and testimonials on this site are historical outcomes for specific accounts and periods. They are not averages, targets or promises. Some are account-level outcomes that result from a wider programme and are not solely attributable to us. Your results depend on your product, offer, traffic, list quality, pricing, margins and decisions.</p>
 
 <h2 id="ownership">Ownership and confidentiality</h2>
-<p>When a paid engagement is completed and paid for, you own the deliverables created specifically for you — flows, campaigns, templates and documentation — and the accounts they live in. We may keep general know-how, methods, templates and anonymised learnings, and may reference the work in our portfolio only where anonymity is preserved or you have given permission. Each side will keep the other’s non-public information confidential and use it only for the engagement. We sign client NDAs on request.</p>
+<p>When a paid engagement is completed and paid for, you own the deliverables created specifically for you (flows, campaigns, templates and documentation) and the accounts they live in. We may keep general know-how, methods, templates and anonymised learnings, and may reference the work in our portfolio only where anonymity is preserved or you have given permission. Each side will keep the other’s non-public information confidential and use it only for the engagement. We sign client NDAs on request.</p>
 
 <h2 id="cancel">Cancellation</h2>
 <p>The Build can be cancelled in writing before the start date for a full refund of any deposit paid, less any third-party costs already committed on your behalf. After work starts, it can be cancelled for the unused portion of the fee, less work completed and costs committed. The Engine can be cancelled after its 6-month initial term with 30 days’ written notice; fees for the notice period remain payable. We may suspend or end an engagement if fees are overdue, if you ask us to do something unlawful or deceptive, or if the working relationship becomes abusive. We will give you a clear handover of what has been delivered.</p>
@@ -1575,27 +1438,185 @@ def write_terms():
 <h2 id="contact">Contact</h2>
 <p>Questions about these terms or a project? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 '''
-    out = page("Terms & Guarantee — Actimvated Email", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}))
+    out = page("Terms & Guarantee | Actimvated Email", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}))
     (ROOT / "terms.html").write_text(out, encoding="utf-8")
     print("wrote terms.html")
 
-
-def write_404():
-    body = '''
-<section class="section big-cta" style="padding-block:88px 112px">
-  <div class="container container--narrow">
-    <div class="error-code" aria-hidden="true">404</div>
-    <div class="eyebrow" style="margin-top:24px">Wrong turn</div>
-    <h1 class="h2" style="margin-top:12px;max-width:16ch">This page took an <em>unplanned unsubscribe.</em></h1>
-    <p>The link is broken or the page has moved. The good stuff is still one click away.</p>
-    <div class="cta-row" style="justify-content:center">
-      <a class="btn btn--primary" href="index.html">Back to home ''' + ARROW + '''</a>
-      <a class="text-link" href="work.html">Read the case studies ''' + ARROW + '''</a>
+# ---------------------------------------------------------------------------
+# CONTACT
+# ---------------------------------------------------------------------------
+def contact_body():
+    return f"""
+<section class="page-hero">
+  <div class="shell">
+    <div class="page-hero__grid">
+      <div>
+        <div class="eyebrow">Free activation audit</div>
+        <h1>Tell me what’s <span class="accent-text">leaking.</span></h1>
+      </div>
+      <p class="lead">Five fields, two minutes. I’ll reply within one business day with a straight answer on whether the audit is a fit.</p>
     </div>
   </div>
 </section>
-'''
-    out = page("Page not found — Actimvated Email", "That page could not be found. Head back to Actimvated or read the email marketing case studies.", "404.html", body, extra_head='<meta name="robots" content="noindex, follow">')
+
+<section class="section section--bone" id="contact">
+  <div class="shell contact-grid">
+    <div class="contact-aside reveal">
+      <div class="eyebrow">What happens next</div>
+      <h2 class="h2">No pitch deck. <span class="accent-text">Just a plan.</span></h2>
+      <p>You don’t need a brief. Tell me where the store is and what feels stuck, and I’ll take it from there.</p>
+      <div class="contact-steps">
+        <div class="contact-step"><b>01</b><div><strong>I reply within one business day.</strong><span>With a straight answer on fit and the next step.</span></div></div>
+        <div class="contact-step"><b>02</b><div><strong>We sign an NDA and get access.</strong><span>Collaborator access to your email platform and read access to store data. Nothing else.</span></div></div>
+        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3-5 business days.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough.</span></div></div>
+        <div class="contact-step"><b>04</b><div><strong>You decide.</strong><span>Take the roadmap and run, or we scope the build together. No pressure either way.</span></div></div>
+      </div>
+      <p class="contact-direct">Prefer email? <a href="mailto:{EMAIL}?subject=Activation%20audit%20question">{EMAIL}</a>. I read it myself.</p>
+    </div>
+
+    <form class="contact-form reveal" data-contact-form action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New activation audit request from email.actimvated.com">
+      <input type="hidden" name="_next" value="{SITE}/thank-you.html">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <div style="display:none" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" data-ignore></label></div>
+
+      <div class="form-head">
+        <div>
+          <h2 class="h2">Request your audit</h2>
+          <p>No card. No obligation. No newsletter.</p>
+        </div>
+        <span class="form-badge">Reply in 1 business day</span>
+      </div>
+
+      <div class="field">
+        <label for="first-name">First name <span class="req" aria-hidden="true">*</span></label>
+        <input id="first-name" name="First name" type="text" autocomplete="given-name" placeholder="Ada" required aria-required="true">
+        <span class="field__help">So I know who I’m writing to.</span>
+        <span class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="ada@yourstore.com" required aria-required="true">
+        <span class="field__help">The best address to reach you. I reply from {EMAIL}.</span>
+        <span class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="store-url">Store URL</label>
+        <input id="store-url" name="Store URL" type="url" autocomplete="url" inputmode="url" placeholder="https://yourstore.com">
+        <span class="field__help">If it’s live. A Shopify preview link or a product page works too.</span>
+        <span class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="platform">Email platform <span class="req" aria-hidden="true">*</span></label>
+        <select id="platform" name="Email platform" required aria-required="true">
+          <option value="">Choose one…</option>
+          <option>Klaviyo</option>
+          <option>MailerLite</option>
+          <option>Kit (ConvertKit)</option>
+          <option>Omnisend</option>
+          <option>Constant Contact</option>
+          <option>Something else / not sure yet</option>
+        </select>
+        <span class="field__help">The one you’re on now. “Not sure” is a valid answer.</span>
+        <span class="field__error" role="alert"></span>
+      </div>
+
+      <div class="field">
+        <label for="goal">What do you want fixed first?</label>
+        <textarea id="goal" name="Message" rows="4" placeholder="Optional. One or two lines is plenty, e.g. “flows barely earn” or “opens fell off a cliff”."></textarea>
+        <span class="field__help">Optional. Plain English beats a brief.</span>
+        <span class="field__error" role="alert"></span>
+      </div>
+
+      <p class="form-status" data-form-status role="alert" hidden></p>
+
+      <div class="form-foot">
+        <button class="btn btn--accent btn--block" type="submit">Send my audit request {ARROW}</button>
+        <span class="source">By sending this you agree to the <a href="privacy.html">privacy notice</a>. I use your details to reply and prepare your audit. Nothing else.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--tight section--paper">
+  <div class="shell">
+    <div class="leaks-foot reveal" style="margin-top:0">
+      <p style="margin:0;color:var(--ink)">Not ready to ask for the audit? See what we’ve built first.</p>
+      <a class="text-link" href="work.html">Read the case studies {ARROW}</a>
+    </div>
+  </div>
+</section>
+"""
+
+
+def write_contact():
+    body = contact_body()
+    out = page(
+        "Get Your Free Email Activation Audit | Actimvated",
+        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, collaborator access and an NDA.",
+        "contact.html", body)
+    (ROOT / "contact.html").write_text(out, encoding="utf-8")
+    print("wrote contact.html")
+
+
+def thank_you_body():
+    return f"""
+<section class="page-hero">
+  <div class="shell">
+    <div style="max-width:960px">
+      <div class="eyebrow">Request received</div>
+      <h1 style="max-width:13ch">Thank you. <span class="accent-text">Here’s what happens next.</span></h1>
+      <p class="lead" style="margin-top:24px">Your note is with me. I reply within one business day, Monday to Friday, Lagos time. If it’s urgent, email <a href="mailto:{EMAIL}" class="thank-you-link">{EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--bone">
+  <div class="shell">
+    <div class="next-grid reveal">
+      <div class="next-step"><b>01</b><h3>I read it myself.</h3><p>Within one business day you get a straight reply: fit, questions, next step. No automated sequence.</p></div>
+      <div class="next-step"><b>02</b><h3>We sign an NDA and get access.</h3><p>If the audit is a fit, I send a short NDA and ask for collaborator access to your email platform and store data.</p></div>
+      <div class="next-step"><b>03</b><h3>Your audit lands in 3-5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep.</p></div>
+    </div>
+    <div class="cta-row" style="margin-top:40px">
+      <a class="btn btn--primary" href="work.html">Read a case study while you wait {ARROW}</a>
+      <a class="text-link" href="index.html">Back to home {ARROW}</a>
+    </div>
+    <p class="source" style="margin-top:24px;max-width:60ch">No newsletter. No automated sales sequence. Just a reply from me.</p>
+  </div>
+</section>
+"""
+
+
+def write_thank_you():
+    out = page(
+        "Request received | Actimvated Email",
+        "Your activation audit request has been received. I reply within one business day, Monday to Friday, Lagos time.",
+        "thank-you.html", thank_you_body(), extra_head='<meta name="robots" content="noindex, follow">')
+    (ROOT / "thank-you.html").write_text(out, encoding="utf-8")
+    print("wrote thank-you.html")
+
+
+def write_404():
+    body = """
+<section class="section big-cta" style="padding-top:190px;padding-bottom:128px">
+  <div class="shell">
+    <div class="error-code" aria-hidden="true">404</div>
+    <div class="eyebrow" style="margin-top:24px">Wrong turn</div>
+    <h2 class="h2" style="margin-top:16px;max-width:15ch">This page took an <span class="accent-text">unplanned unsubscribe.</span></h2>
+    <p>The link is broken or the page has moved. The good stuff is still one click away.</p>
+    <div class="cta-row">
+      <a class="btn btn--accent" href="index.html">Back to home """ + ARROW + """</a>
+      <a class="text-link" href="work.html">Read the case studies """ + ARROW + """</a>
+    </div>
+  </div>
+</section>
+"""
+    out = page("Page not found | Actimvated Email", "That page could not be found. Head back to Actimvated or read the email marketing case studies.", "404.html", body, extra_head='<meta name="robots" content="noindex, follow">')
     (ROOT / "404.html").write_text(out, encoding="utf-8")
     print("wrote 404.html")
 

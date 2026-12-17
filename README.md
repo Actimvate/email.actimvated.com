@@ -1,74 +1,90 @@
-# Actimvated Email — `email.actimvated.com`
+# Actimvated Email: `email.actimvated.com`
 
-A hand-built static website for Actimvated’s email marketing agency: **“Email, activated.”**
-No framework, no build step required to host, no runtime dependencies beyond the files in this folder.
+A hand-built static website for Actimvated's email marketing agency: **"Email, activated."**
 
 **Live:** <https://email.actimvated.com/>
 **Repo:** <https://github.com/Actimvate/email.actimvated.com>
-**Hosting:** GitHub Pages (`main` / root) behind a Cloudflare-proxied CNAME (`email` → `actimvate.github.io`). HTTPS is served by Cloudflare and HTTP redirects to HTTPS.
+**Hosting:** GitHub Pages (`main` / root) behind a Cloudflare-proxied CNAME (`email` -> `actimvate.github.io`).
+
+## What changed in v2 (the redesign)
+
+The first build was rejected for looking like a generic premium template: sage/cream/rust palette, serif display italics, em dashes, misaligned side padding, the founder block on the homepage, cropped design cards, and a flat hero. V2 replaces all of that.
+
+- **One font family:** self-hosted **Inter Tight** (the same family Zettler uses for body copy), weights 400/500/600. No serif, no italic clichés. Headings use Inter Tight 500 with tight tracking, in the Zettler spirit.
+- **New palette tied to the supplied black-and-gold Actimvated mark:** ink `#0B0E14`, deep panel `#141A24`, bone `#F2F1EC`, paper `#FCFCFA`, cool solid grays, and one electric cobalt accent `#2247F5` with a light `#B4C0FF` on dark. No sage, no cream/rust, no gradients.
+- **The supplied Actimvated logo mark** is now used in the header, footer, favicons and OG card, inside a bone tile so the black and gold read on dark surfaces.
+- **Email Kong-style floating header:** brand left, translucent pill nav centre, status pill + cobalt CTA right. It turns into one dark frosted pill on scroll.
+- **Scroll-driven hero:** the hero is a 280vh section with a sticky stage. Copy stays anchored while three tilted columns of full email designs move upward through a fixed frame as you scroll, revealing different designs and different sections of each. The hero only leaves when its section scrolls out of view. No designs "fly away" independently.
+- **Sticky / Yocto-style work scroller:** a horizontal rail of eight complete email designs. Drag it sideways with the mouse, use the arrow buttons or arrow keys, and hover any design and scroll inside it to read from header to footer. Touch users swipe sideways and tap a design to open the full email.
+- **Work page shelf:** all eight designs in a three-column grid of tall scroll windows, plus a dialog showing each full email. Nothing is cropped to a thumbnail.
+- **Consistent sides:** one `.shell` grid (`max-width: 1440px`, padding `clamp(20px, 3.9vw, 56px)`) owns every section. At 1440px the logo tile starts at 56px, hero copy at 56px, work heading at 56px, and the gallery, header CTA and ledger end at 1384px.
+- **No em dashes or en dashes** anywhere in the generated HTML. Ranges use hyphens; lists use commas, colons or brackets.
+- **Founder section removed from the homepage.** Timothy's story, photo and review live only on `about.html`.
+- **No decorative gradients, blobs, stock teams, icon circles or fake badges.** Cobalt is the single accent, with one full-bleed cobalt feature band for the publisher case.
+
+Read `GERMAINE-PLAN-V2.md` and `GERMAINE-VERIFICATION.md` for the design rules applied and the checked evidence.
 
 ## Preview locally
 
-From this folder:
-
 ```powershell
+cd C:\Users\user\actimvated-email
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8765/>.
+Open <http://127.0.0.1:8765/>.
 
-## What’s here
+## Pages
 
 | File | Purpose |
 |---|---|
-| `index.html` | Homepage: hero, stat strip, design rail, leak diagnosis, services, numbers, publisher case band, process, pricing preview, founder, FAQ, final CTA |
-| `work.html` | Four full case studies (`#uk`, `#ppe`, `#canada`, `#publisher`), more builds, 8-piece design gallery with lightbox |
-| `pricing.html` | Free audit details, Build / Engine / Custom plans, comparison table, 30-day launch promise, contract terms, pricing FAQ |
-| `about.html` | The name story, founder story, five working principles, client review, practical details |
-| `contact.html` | Five-field audit request form, what happens next, direct email fallback |
-| `thank-you.html` | Post-submission page with next steps (noindex) |
-| `privacy.html`, `terms.html` | Plain-language legal pages (draft — get them reviewed) |
-| `404.html` | Not-found page |
-| `assets/css/style.css` | One stylesheet: tokens, layout, components, responsive, reduced motion, print |
-| `assets/js/main.js` | Header state, mobile nav, rail controls, design lightbox, form validation/loading, reveal motion |
-| `assets/fonts/` | Self-hosted WOFF2: Fraunces 400 normal + italic and Instrument Sans variable (400–600) |
-| `assets/img/` | Optimised WebP/JPG crops, full-size design images for the lightbox, founder photo, favicons, OG image |
-| `research/` | Source notes, screenshots, build script, original research downloads. Not required at runtime. |
-| `GERMAINE-PLAN.md` | Design rule plan written before the site was built |
-| `RESEARCH.md` | Every reference takeaway, every proof number and its source, caveats and open items |
-| `CNAME`, `robots.txt`, `sitemap.xml` | Hosting/SEO basics for `https://email.actimvated.com/` |
+| `index.html` | Homepage: scroll-driven hero, stat band, draggable work rail with inner-scroll designs, leak diagnosis, dark services section, ruled receipts ledger, cobalt publisher feature, process, pricing preview, FAQ, dark CTA. No founder block. |
+| `work.html` | Four case studies (`#uk`, `#ppe`, `#canada`, `#publisher`), more builds, and the eight-piece complete-design shelf (`#design`). |
+| `pricing.html` | Free audit, Build / Engine / Custom plans, comparison table, 30-day launch promise, contract terms, pricing FAQ. |
+| `about.html` | The name story, founder story, photo, five principles, client review, practical details. |
+| `contact.html` | Five-field audit request form, what happens next, direct email fallback. |
+| `thank-you.html` | Post-submission page with concrete next steps (noindex). |
+| `privacy.html`, `terms.html` | Plain-language legal drafts (get them reviewed). |
+| `404.html` | Not-found page. |
 
-## Deployment
+## Assets and code
 
-The site is already live on **GitHub Pages**:
+| Path | Purpose |
+|---|---|
+| `assets/css/style.css` | One stylesheet: v2 tokens, floating header, sticky hero, drag rail, scroll windows, ledger, plans, legal, contact form, dialog, responsive, reduced motion. |
+| `assets/js/main.js` | Header scroll state, mobile nav focus trap, hero scroll progress, work rail mouse drag + arrows + counter, touch tap-to-open, design dialog, form validation/loading, reveals. |
+| `assets/fonts/InterTight-var.woff2` | The single self-hosted variable font (400-600). |
+| `assets/img/actimvated-mark.png` | Supplied Actimvated mark, background removed from the 512px source. |
+| `assets/img/work-*-full.webp` | Complete email designs at 720px wide (8 files) used in the hero, rail, grid and dialog. |
+| `assets/img/og-image-v2.jpg` | 1200x630 social card built from the new hero composition. |
+| `assets/img/favicon-32.png`, `apple-touch-icon.png`, `founder-timothy.webp` | Icons and founder photo. |
+| `research/build_site.py` | Generator for all nine HTML pages (shared header, footer, metadata, home, work, pricing, about, contact, legal, thank-you, 404). |
+| `research/` | Working research, reference screenshots, QA captures and generator helpers; not required at runtime and ignored by git except `build_site.py`. |
 
-- Repo: `Actimvate/email.actimvated.com` (public, `main` branch, root folder).
-- Pages URL: `https://actimvate.github.io/email.actimvated.com/` (redirects to the custom domain).
-- Custom domain: `email.actimvated.com`; `CNAME` holds the domain.
-- Cloudflare DNS (zone `actimvated.com`): `CNAME` · name `email` · target `actimvate.github.io` · **Proxied**. Cloudflare handles edge HTTPS and the HTTP→HTTPS redirect. This matches the existing `translate` and `business` subdomains.
-- GitHub Pages also shows `protected_domain_state: verified`; its own certificate field may stay empty while Cloudflare terminates TLS at the edge.
+## Editing and deploying
 
-### To update the live site
+The nine pages are generated by `research/build_site.py` so the header, footer, logo, metadata and pricing stay consistent. Either edit the generated HTML directly, or edit `research/build_site.py` and run:
 
 ```powershell
-cd C:\Users\user\actimvated-email
-# make changes (browser preview: python -m http.server 8765 --bind 127.0.0.1)
+python research/build_site.py
+```
+
+Then commit and push:
+
+```powershell
 git add -A
 git commit -m "Describe the change"
 git push origin main
 ```
 
-GitHub Pages rebuilds in about a minute. Cloudflare caches HTML for up to 10 minutes (`Cache-Control: max-age=600`); use Cloudflare **Purge Cache** or a hard refresh if a change seems slow to appear.
+GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four hours (`Cache-Control: max-age=14400`) and HTML for ten minutes. CSS and JS URLs carry `?v=2`; when you make a major asset change, bump `?v=2` in `page()` (or purge the Cloudflare cache for `email.actimvated.com`).
 
-### Alternative hosts
+### Current hosting details
 
-The folder also works unchanged on Netlify, Cloudflare Pages or Vercel (no build command, publish root). Only switch if you have a reason to; the GitHub deployment is live now.
-
-### After deploying / launch checklist
-
-- Submit `https://email.actimvated.com/sitemap.xml` in Google Search Console.
-- Test the OG card in LinkedIn Post Inspector / Facebook Sharing Debugger.
-- Test the contact form once from the live domain (see below).
+- GitHub repo: `Actimvate/email.actimvated.com`, public, `main`, root folder.
+- GitHub Pages URL: `https://actimvate.github.io/email.actimvated.com/` (redirects to the custom domain).
+- `CNAME`: `email.actimvated.com`.
+- Cloudflare DNS for `actimvated.com`: `CNAME` · name `email` · target `actimvate.github.io` · **Proxied** · Auto TTL. Cloudflare terminates edge HTTPS and redirects HTTP to HTTPS.
+- GitHub reports the custom domain as verified (`protected_domain_state: verified`). GitHub's own cert field may remain empty while Cloudflare proxies the hostname.
 
 ## Contact form
 
@@ -79,55 +95,24 @@ https://formsubmit.co/tim@actimvated.com
 ```
 
 - **First submission requires activation.** FormSubmit emails `tim@actimvated.com` a confirmation link. Click it once. After that, submissions arrive as a table and redirect to `https://email.actimvated.com/thank-you.html`.
-- If you want to use a different inbox (e.g. `hello@actimvated.com`), replace the address in `contact.html`, `privacy.html`, `terms.html` and the footer across all pages. The generator is `research/build_site.py` (`EMAIL = "tim@actimvated.com"` at the top).
-- If you prefer not to use FormSubmit, point `action` at your own form endpoint (Basin, Netlify Forms, Tally embed, etc.) and keep the field names. Current validation/loading behaviour is in `assets/js/main.js`; native submission still works if JS is disabled.
-- Optional: add a hidden `_replyto` field or adjust `_subject`; it already sends `_subject`, `_template=table`, `_captcha=false` and a `_honey` honeypot.
+- Hidden fields already included: `_subject`, `_next`, `_template=table`, `_captcha=false` and a `_honey` honeypot.
+- To change inbox, update `EMAIL` in `research/build_site.py`, regenerate, and update any remaining hard-coded links.
 
-## Editing the site
+## Quality checks run after v2
 
-The nine HTML pages were generated by `research/build_site.py` so the header, footer and metadata stay consistent. You can either:
+- **axe-core (WCAG 2.0/2.1 A + AA):** 0 violations on all 9 pages at 1440px and 390px, plus the open design dialog and open mobile navigation.
+- **No horizontal overflow** at 375, 390, 768, 900, 1024 and 1440px across all 9 pages.
+- **No console errors or failed local assets**, all internal links and anchors resolve.
+- **No em or en dash characters** in any generated HTML file.
+- **Interactions tested in Playwright:** hero scroll progress + track transforms at 0/450/900/1350/1750px; rail next button scrolls 432px and updates `02 / 08`; hovering card 2 and wheeling scrolls its inner email `420px`; mouse drag starting on a card moves the rail `432 -> 692`; open full email opens the dialog with the right full asset, Esc closes and returns focus; mobile tap opens the dialog; mobile nav opens with focus trap; invalid form shows 3 field errors and focuses first name.
+- **Layout checks:** at 1440px header logo tile starts at 56px, hero copy at 56px, work heading/list at 56px, gallery and header actions end at 1384px; hero fits 1280x720 without clipping.
+- **Fonts and requests:** one self-hosted font family, no runtime third-party calls, no analytics.
 
-- edit the HTML files directly (they are plain, commented only lightly, and complete), or
-- edit `research/build_site.py` and run `python research/build_site.py` to regenerate all pages.
+## Still to do (business/hosting, not design)
 
-Useful places to edit:
-
-| What | Where |
-|---|---|
-| Email address | `EMAIL` at the top of `research/build_site.py` + the generated HTML |
-| Palette / type / spacing | `:root` tokens at the top of `assets/css/style.css` |
-| Case-study numbers and caveats | `work_body()` in `research/build_site.py` or `work.html` directly |
-| Pricing / guarantee | `pricing_body()` / `write_terms()` and `index.html` pricing preview |
-| Design gallery captions / labels | `DESIGNS` list at the top of `research/build_site.py` |
-| Contact form endpoint | `action` in `contact.html` |
-
-The `research/` folder includes the original Figma exports, Drive assets, reference screenshots, axe-core results tooling, and `build_site.py`. It is safe to leave it in the repo; none of it is loaded by the pages.
-
-## Quality checks run (17 Dec 2026)
-
-- **No browser console errors** on all 9 pages, desktop and mobile.
-- **No horizontal overflow** at 375, 390, 768, 1024 and 1440 px.
-- **axe-core (WCAG 2.0/2.1 A + AA)** — 0 violations on all 9 pages, desktop and mobile, after fixing contrast on the header micro-label, sage-band source lines and guarantee eyebrow.
-- **Keyboard/focus tests** — skip link, mobile menu (focus moves in, Esc closes, focus returns), design dialog (`showModal`, arrow-key next/previous, Esc closes, focus returns, scroll locks), form validation (errors on submit, focus first invalid field, error clears on input).
-- **Local links, anchors and assets** — all resolve.
-- **Image dimensions** — explicit `width`/`height` on content images; below-fold images lazy-loaded; fonts preloaded.
-- **Reduced motion** — all non-essential motion disabled under `prefers-reduced-motion: reduce`.
-- **No third-party network calls at runtime** (fonts self-hosted, no analytics, no tracking).
-
-## Honesty notes baked into the copy
-
-- The publisher case is anonymised, labelled account-level, and includes a 16 Dec 2026 status note (free plan over limits, sending paused, Make scenarios inactive).
-- The UK and Canadian cases have no client names because none were supplied.
-- The PPE case is labelled “name withheld”.
-- The design gallery says it is a mix of client work and self-initiated concepts.
-- No revenue guarantee is made. The 30-day launch promise is about delivery of signed flows, not income.
-- Stimulate does not publish a guarantee; our 30-day launch promise is Actimvated’s own. See `RESEARCH.md` §1 and §4.
-
-## Still to do — confirm these
-
-1. **Activate the FormSubmit email address** with one test submission from the live site (confirmation link goes to `tim@actimvated.com`).
-2. Confirm the prices: Build from $1,500, Engine from $4,500/month with a 6-month minimum (aligned with Sticky Digital’s published “retainers from $4,500 a month / six-month minimum” structure).
-3. Confirm which gallery designs were paid client work so labels can be made per-card.
-4. Optional: get the floral publisher’s written permission to name them, then replace the anonymised case; do not publish screenshots with personal data.
-5. Have a lawyer review `privacy.html` and `terms.html`; they are plain-language drafts, not legal advice.
-6. If you add analytics, update the privacy notice and add consent if required.
+1. **Activate the FormSubmit inbox** with one test submission from the live site, then click the confirmation email sent to `tim@actimvated.com`.
+2. **Confirm prices:** Build from $1,500; Engine from $4,500/month with a 6-month minimum. The Engine follows Sticky's published entry structure and is higher than the existing $1,500/month Contra retainer, so be ready to explain the jump or send smaller stores to The Build.
+3. **Confirm design labels.** The gallery says it is a mix of client emails and self-initiated concepts. If you tell me which are paid client work, each card can get a "Client work" or "Concept" tag.
+4. **Optional publisher permission.** The floral publisher case is anonymised pending written permission; naming it would make the case stronger.
+5. **Legal review.** Privacy and terms are plain-language drafts, not legal advice.
+6. **Analytics.** None installed. If added, update the privacy notice and add consent if required.
