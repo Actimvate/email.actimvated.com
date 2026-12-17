@@ -173,7 +173,7 @@ def footer():
 </footer>'''
 
 
-def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v2.jpg", og_type="website", extra_head="", body_class=""):
+def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v3.jpg", og_type="website", extra_head="", body_class=""):
     canonical_url = SITE + "/" if canonical == "index.html" else SITE + "/" + canonical
     return f'''<!doctype html>
 <html lang="en">
@@ -183,10 +183,10 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{canonical_url}">
-  <meta name="theme-color" content="#0B0E14">
+  <meta name="theme-color" content="#0F0E0C">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="assets/img/favicon-32.png?v=2" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="icon" href="assets/img/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Actimvated">
   <meta property="og:locale" content="en_US">
@@ -200,8 +200,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{SITE}/{og_image}">
-  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=3" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -210,7 +210,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
 '''
@@ -371,9 +371,9 @@ def home_body():
           </ol>
           <svg viewBox="0 0 520 250" role="img" aria-label="Example flow map: welcome, cart, checkout, post-purchase, win-back">
             <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B4C0FF"/></marker>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E2C07D"/></marker>
             </defs>
-            <g fill="none" stroke="#B4C0FF" stroke-width="1.5" opacity=".85">
+            <g fill="none" stroke="#E2C07D" stroke-width="1.5" opacity=".85">
               <path d="M104 58H196" marker-end="url(#arrow)"/>
               <path d="M300 58H392" marker-end="url(#arrow)"/>
               <path d="M438 86V122Q438 136 424 136H288" marker-end="url(#arrow)"/>
@@ -381,12 +381,12 @@ def home_body():
               <path d="M58 164V196" marker-end="url(#arrow)"/>
             </g>
             <g font-family="Inter Tight, Arial, sans-serif" font-size="12" fill="#FFFFFF">
-              <g><rect x="8" y="34" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="24" y="55" font-weight="500">Welcome</text><text x="24" y="71" font-size="10" fill="#A6ADBA">Day 0 → 7</text></g>
-              <g><rect x="200" y="34" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="216" y="55" font-weight="500">Cart</text><text x="216" y="71" font-size="10" fill="#A6ADBA">1 hour</text></g>
-              <g><rect x="392" y="34" width="112" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="408" y="55" font-weight="500">Checkout</text><text x="408" y="71" font-size="10" fill="#A6ADBA">4 hours</text></g>
-              <g><rect x="196" y="112" width="112" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="212" y="133" font-weight="500">Post-purchase</text><text x="212" y="149" font-size="10" fill="#A6ADBA">Day 7 → 14</text></g>
-              <g><rect x="8" y="112" width="100" height="48" rx="8" fill="#1B2230" stroke="#3E4760"/><text x="24" y="133" font-weight="500">Win-back</text><text x="24" y="149" font-size="10" fill="#A6ADBA">Day 45 → 90</text></g>
-              <g><rect x="8" y="202" width="124" height="34" rx="17" fill="#2247F5"/><text x="26" y="223" fill="#FFFFFF" font-weight="500" font-size="11">Loyalty / VIP</text></g>
+              <g><rect x="8" y="34" width="100" height="48" rx="8" fill="#221F19" stroke="#4A4034"/><text x="24" y="55" font-weight="500">Welcome</text><text x="24" y="71" font-size="10" fill="#B3ADA2">Day 0 → 7</text></g>
+              <g><rect x="200" y="34" width="100" height="48" rx="8" fill="#221F19" stroke="#4A4034"/><text x="216" y="55" font-weight="500">Cart</text><text x="216" y="71" font-size="10" fill="#B3ADA2">1 hour</text></g>
+              <g><rect x="392" y="34" width="112" height="48" rx="8" fill="#221F19" stroke="#4A4034"/><text x="408" y="55" font-weight="500">Checkout</text><text x="408" y="71" font-size="10" fill="#B3ADA2">4 hours</text></g>
+              <g><rect x="196" y="112" width="112" height="48" rx="8" fill="#221F19" stroke="#4A4034"/><text x="212" y="133" font-weight="500">Post-purchase</text><text x="212" y="149" font-size="10" fill="#B3ADA2">Day 7 → 14</text></g>
+              <g><rect x="8" y="112" width="100" height="48" rx="8" fill="#221F19" stroke="#4A4034"/><text x="24" y="133" font-weight="500">Win-back</text><text x="24" y="149" font-size="10" fill="#B3ADA2">Day 45 → 90</text></g>
+              <g><rect x="8" y="202" width="124" height="34" rx="17" fill="#855426"/><text x="26" y="223" fill="#FFFFFF" font-weight="500" font-size="11">Loyalty / VIP</text></g>
             </g>
           </svg>
           <figcaption>An example first flow map. Yours is built around your buying cycle, not copied from a template.</figcaption>
@@ -635,7 +635,7 @@ def write_home():
     body = home_body()
     jsonld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v2.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
+{"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v3.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
 {"@type":"WebSite","@id":"https://email.actimvated.com/#website","url":"https://email.actimvated.com/","name":"Actimvated Email","publisher":{"@id":"https://email.actimvated.com/#org"},"inLanguage":"en"},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What exactly do I get in the free audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep."}},

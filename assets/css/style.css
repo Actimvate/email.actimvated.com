@@ -1,6 +1,6 @@
 /* ==========================================================================
    Actimvated Email: v2 visual system
-   One family (Inter Tight), ink + bone + one cobalt accent.
+   One family (Inter Tight), ink + bone + bronze and gold.
    Tokens, type, spacing and motion follow GERMAINE-PLAN-V2.md.
    ========================================================================== */
 
@@ -14,31 +14,31 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --ink: #0B0E14;
-  --ink-2: #141A24;
-  --ink-3: #1B2230;
-  --ink-deep: #07090D;
-  --paper: #FCFCFA;
-  --bone: #F2F1EC;
-  --stone: #E5E4DD;
+  --ink: #0F0E0C;
+  --ink-2: #191713;
+  --ink-3: #221F19;
+  --ink-deep: #090806;
+  --paper: #FBFAF6;
+  --bone: #F4F1E9;
+  --stone: #E8E2D5;
   --white: #FFFFFF;
 
-  --accent: #2247F5;
-  --accent-deep: #1737D6;
-  --accent-soft: #B4C0FF;
-  --accent-wash: #E9ECFF;
+  --accent: #855426;
+  --accent-deep: #6B431B;
+  --accent-soft: #E2C07D;
+  --accent-wash: #F1E6D2;
 
-  --body: #3A414D;
-  --muted: #5D6472;
-  --muted-dark: #A6ADBA;
+  --body: #403C35;
+  --muted: #676158;
+  --muted-dark: #B3ADA2;
 
-  --line: #D9DBE1;
-  --line-soft: #E8E9EC;
+  --line: #DCD5C8;
+  --line-soft: #EBE6DC;
   --line-dark: rgba(255, 255, 255, 0.14);
-  --field-border: #7A8290;
+  --field-border: #837C70;
 
-  --focus: #1737D6;
-  --focus-light: #B4C0FF;
+  --focus: #6B431B;
+  --focus-light: #E2C07D;
 
   /* One 1.25 scale from 16px */
   --fs-xs: 0.8rem;
@@ -197,6 +197,7 @@ h1, .display {
 
 .accent-text { color: var(--accent); }
 .section--ink .accent-text { color: var(--accent-soft); }
+.hero-scroll .accent-text, .big-cta .accent-text { color: var(--accent-soft); }
 .section--accent .accent-text { color: #fff; }
 
 .eyebrow {
@@ -302,7 +303,7 @@ h1, .display {
 .btn--primary { background: var(--ink); color: #fff; }
 .btn--primary:hover { background: var(--accent); color: #fff; }
 .btn--accent { background: var(--accent); color: #fff; }
-.btn--accent:hover { background: #355AFB; color: #fff; }
+.btn--accent:hover { background: #6E451D; color: #fff; }
 .btn--light { background: var(--paper); color: var(--ink); }
 .btn--light:hover { background: #fff; color: var(--accent-deep); }
 .btn--outline { border-color: var(--ink); color: var(--ink); background: transparent; }
@@ -739,7 +740,7 @@ h1, .display {
   box-shadow: var(--shadow-pop);
   overflow: hidden;
 }
-.design-dialog::backdrop { background: rgba(7, 9, 13, 0.8); }
+.design-dialog::backdrop { background: rgba(9, 8, 6, 0.82); }
 .design-dialog__bar {
   display: flex;
   align-items: center;
@@ -850,7 +851,7 @@ h1, .display {
 .ledger-item__foot { margin-top: auto; padding-top: 24px; }
 .ledger-item .source { margin-top: 12px; }
 
-/* ---------- Featured publisher band (cobalt) ---------- */
+/* ---------- Featured publisher band (bronze) ---------- */
 .featured-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 980px) { .featured-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 64px; } }
 .featured-copy h2 { margin-top: 16px; color: #fff; }

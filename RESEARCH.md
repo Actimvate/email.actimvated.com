@@ -9,7 +9,7 @@ The first build was rejected: sage/cream/rust plus a serif display italic felt l
 | Source the client named | What v2 took | What it did not take |
 |---|---|---|
 | **Zettler Digital** (`zettlerdigital.com`) | The typography direction. Zettler uses **Degular** for headings and **Inter Tight** for body copy. V2 uses one family, self-hosted **Inter Tight**, throughout, with 500/600 headings and tight tracking. Also a bone/off-white canvas, near-black ink and a clean all-sans, no-italic tone. | Their Shopify/paid-media services, partner logos, client names, or paid Degular font files. Inter Tight is open source. |
-| **Email Kong** (`emailkong.com`) | The header structure: brand left, translucent pill nav centre, status pill and bright CTA right, all on a dark hero. V2 uses a floating header that turns into one dark frosted pill on scroll. | Their cinematic photo hero, partner badges, unverified "140+ brands / $59M+" claims, or mint colour. V2 uses its own cobalt accent. |
+| **Email Kong** (`emailkong.com`) | The header structure: brand left, translucent pill nav centre, status pill and bright CTA right, all on a dark hero. V2 uses a floating header that turns into one dark frosted pill on scroll. | Their cinematic photo hero, partner badges, unverified "140+ brands / $59M+" claims, or mint colour. V2 uses a bronze and gold palette pulled from the supplied Actimvated logo. |
 | **Magnet Monster** (`magnetmonster.com`) | The second-section behaviour: multiple columns of email mockups moving at different rates inside a fixed tilted frame as the page scrolls. In v2 this became the **hero**: a 280vh section with a sticky stage and three tilted columns of complete emails moving upward inside the frame, revealing different designs and sections while the copy stays anchored. The designs do not fly off on their own; the whole hero only leaves when the section scrolls out. | Red/coral palette, video hero, flat-fee unlimited promise, or partner badges. |
 | **Sticky Digital** (`stickydigital.io`) | The horizontal work scroller idea: a full-bleed row of tall email designs cut off by the frame so you can tell each is a real long design, not a thumbnail. Also audit-first funnel, receipts, $4,500/month six-month-minimum pricing structure and plain-word contract terms. | Sage/cream/rust palette, serif display type, 35-40 page audit claim, $5,500-$15,000 upper tiers, or team-of-people wording. |
 | **YOCTO** (`yocto.agency/ecommerce-email-marketing-agency`) | The work-rail interaction concept: "Drag sideways for more emails, and scroll inside one to read all of it." V2's rail is mouse-draggable, has arrow/keyboard controls and a counter, and every card is a vertical scroll window showing the complete design. Also the audit gameplan offer. | Neon green brutalist look, founder-runs-every-audit claim, partner credentials. |
@@ -17,15 +17,15 @@ The first build was rejected: sage/cream/rust plus a serif display italic felt l
 
 ### Palette and type in v2
 
-- Ink `#0B0E14`, deep panel `#141A24`, deep footer `#07090D`.
-- Bone `#F2F1EC`, paper `#FCFCFA`, stone `#E5E4DD`.
-- One accent: cobalt `#2247F5`, deep `#1737D6`, soft on dark `#B4C0FF`, wash `#E9ECFF`.
-- Solid cool grays for text; no gradients, blobs, glass cards, serif italics, em dashes or en dashes.
+- Ink `#0F0E0C`, deep panel `#191713`, deep footer `#090806`.
+- Bone `#F4F1E9`, paper `#FBFAF6`, stone `#E8E2D5`.
+- One accent: bronze `#855426`, deep `#6B431B`, soft on dark `#E2C07D`, wash `#F1E6D2`.
+- Solid warm grays for text; no gradients, blobs, glass cards, serif italics, em dashes or en dashes.
 - One font family: Inter Tight variable, 400/500/600, self-hosted (`assets/fonts/InterTight-var.woff2`). No Google Fonts request at runtime.
 
 ### Logo
 
-The supplied Actimvated mark (black and metallic gold AV on white) was taken from the 512px source, converted from white background to transparent alpha, trimmed and exported as `assets/img/actimvated-mark.png`. It sits in a bone rounded tile in the header and footer so the black part of the mark is readable on dark surfaces. The same mark is composed into `favicon-32.png`, `apple-touch-icon.png` and `og-image-v2.jpg`.
+The supplied Actimvated mark (black and metallic gold AV on white) was taken from the 512px source, converted from white background to transparent alpha, trimmed and exported as `assets/img/actimvated-mark.png`. It sits in a bone rounded tile in the header and footer so the black part of the mark is readable on dark surfaces. The same mark is composed into `favicon-32.png`, `apple-touch-icon.png` and `og-image-v3.jpg`.
 
 ## 2. Proof used on the site
 
