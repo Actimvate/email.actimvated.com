@@ -92,7 +92,7 @@ The gallery intro says explicitly: “A mix of client emails and self-initiated 
 
 ## 6. Open items before or at launch
 
-1. **DNS / hosting** — `email.actimvated.com` did not resolve from this environment on 17 Dec 2026. `CNAME` is set to `email.actimvated.com` for GitHub Pages; point the registrar CNAME record for `email` at `actimvate.github.io` (or the chosen host).
+1. **DNS / hosting — DONE (17 Dec 2026).** Deployed to GitHub Pages at `Actimvate/email.actimvated.com` and added a proxied Cloudflare CNAME: `email` → `actimvate.github.io`. `https://email.actimvated.com/` is live, HTTP redirects to HTTPS, and GitHub reports the custom domain as verified. Cloudflare terminates edge TLS, matching the existing `translate` and `business` subdomains.
 2. **Form activation** — the contact form posts to FormSubmit’s endpoint for `tim@actimvated.com`. FormSubmit requires the recipient to click a confirmation link on the first submission. Until then, use `mailto:tim@actimvated.com` in the contact aside, or swap in another endpoint (e.g. a form backend you already use).
 3. **Publisher permission** — the floral publisher case is anonymised. If Travis gives written permission for naming and metrics, replace “six-title floral publisher” with the real brand names and add screenshots; do not publish cropped MailerLite screenshots with personal data.
 4. **Pricing confirmation** — confirm $1,500 Build, $4,500/month Engine and the 6-month minimum are the numbers you want to honour. The Engine is priced in line with Sticky Digital’s published entry retainer; the Build sits at Sticky’s $1,500 deep-dive level. Your existing Contra retainer is $1,500/month, so be prepared to explain the jump or route smaller stores to The Build.

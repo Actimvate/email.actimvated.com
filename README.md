@@ -3,6 +3,10 @@
 A hand-built static website for Actimvated’s email marketing agency: **“Email, activated.”**
 No framework, no build step required to host, no runtime dependencies beyond the files in this folder.
 
+**Live:** <https://email.actimvated.com/>
+**Repo:** <https://github.com/Actimvate/email.actimvated.com>
+**Hosting:** GitHub Pages (`main` / root) behind a Cloudflare-proxied CNAME (`email` → `actimvate.github.io`). HTTPS is served by Cloudflare and HTTP redirects to HTTPS.
+
 ## Preview locally
 
 From this folder:
@@ -34,27 +38,33 @@ Then open <http://127.0.0.1:8765/>.
 | `RESEARCH.md` | Every reference takeaway, every proof number and its source, caveats and open items |
 | `CNAME`, `robots.txt`, `sitemap.xml` | Hosting/SEO basics for `https://email.actimvated.com/` |
 
-## Deploy
+## Deployment
 
-### Option A — GitHub Pages (matches the `CNAME`)
+The site is already live on **GitHub Pages**:
 
-1. Create a public repo under `Actimvate` (e.g. `email.actimvated.com`).
-2. Upload the **contents** of this folder to the repo root (not the folder itself). Make sure `index.html` sits at the root.
-3. Repo → Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
-4. At the DNS provider for `actimvated.com`, add:
-   - Type: `CNAME`
-   - Host/Name: `email`
-   - Value: `actimvate.github.io`
-5. Once DNS resolves, tick **Enforce HTTPS** in Pages settings.
-6. `CNAME` already contains `email.actimvated.com`.
+- Repo: `Actimvate/email.actimvated.com` (public, `main` branch, root folder).
+- Pages URL: `https://actimvate.github.io/email.actimvated.com/` (redirects to the custom domain).
+- Custom domain: `email.actimvated.com`; `CNAME` holds the domain.
+- Cloudflare DNS (zone `actimvated.com`): `CNAME` · name `email` · target `actimvate.github.io` · **Proxied**. Cloudflare handles edge HTTPS and the HTTP→HTTPS redirect. This matches the existing `translate` and `business` subdomains.
+- GitHub Pages also shows `protected_domain_state: verified`; its own certificate field may stay empty while Cloudflare terminates TLS at the edge.
 
-### Option B — Netlify / Cloudflare Pages / Vercel
+### To update the live site
 
-- Publish directory: this folder (no build command).
-- Add custom domain `email.actimvated.com`, then follow the host’s DNS instructions.
-- Keep `CNAME` only if you stay on GitHub Pages; other hosts can ignore or delete it.
+```powershell
+cd C:\Users\user\actimvated-email
+# make changes (browser preview: python -m http.server 8765 --bind 127.0.0.1)
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
 
-### After deploying
+GitHub Pages rebuilds in about a minute. Cloudflare caches HTML for up to 10 minutes (`Cache-Control: max-age=600`); use Cloudflare **Purge Cache** or a hard refresh if a change seems slow to appear.
+
+### Alternative hosts
+
+The folder also works unchanged on Netlify, Cloudflare Pages or Vercel (no build command, publish root). Only switch if you have a reason to; the GitHub deployment is live now.
+
+### After deploying / launch checklist
 
 - Submit `https://email.actimvated.com/sitemap.xml` in Google Search Console.
 - Test the OG card in LinkedIn Post Inspector / Facebook Sharing Debugger.
@@ -113,12 +123,11 @@ The `research/` folder includes the original Figma exports, Drive assets, refere
 - No revenue guarantee is made. The 30-day launch promise is about delivery of signed flows, not income.
 - Stimulate does not publish a guarantee; our 30-day launch promise is Actimvated’s own. See `RESEARCH.md` §1 and §4.
 
-## Before launch — confirm these
+## Still to do — confirm these
 
-1. DNS for `email.actimvated.com` is not connected yet (it did not resolve on 17 Dec 2026).
-2. Activate the FormSubmit email address with one test submission.
-3. Confirm the prices: Build from $1,500, Engine from $4,500/month with a 6-month minimum (aligned with Sticky Digital’s published “retainers from $4,500 a month / six-month minimum” structure).
-4. Confirm which gallery designs were paid client work so labels can be made per-card.
-5. Optional: get the floral publisher’s written permission to name them, then replace the anonymised case; do not publish screenshots with personal data.
-6. Have a lawyer review `privacy.html` and `terms.html`; they are plain-language drafts, not legal advice.
-7. If you add analytics, update the privacy notice and add consent if required.
+1. **Activate the FormSubmit email address** with one test submission from the live site (confirmation link goes to `tim@actimvated.com`).
+2. Confirm the prices: Build from $1,500, Engine from $4,500/month with a 6-month minimum (aligned with Sticky Digital’s published “retainers from $4,500 a month / six-month minimum” structure).
+3. Confirm which gallery designs were paid client work so labels can be made per-card.
+4. Optional: get the floral publisher’s written permission to name them, then replace the anonymised case; do not publish screenshots with personal data.
+5. Have a lawyer review `privacy.html` and `terms.html`; they are plain-language drafts, not legal advice.
+6. If you add analytics, update the privacy notice and add consent if required.
