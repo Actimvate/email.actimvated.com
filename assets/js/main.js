@@ -10,6 +10,27 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touchMode = function () { return window.matchMedia('(hover: none), (max-width: 760px)').matches; };
 
+  /* ---------- Deferred images: load just before they enter the viewport ---------- */
+  var deferredImgs = $$('img[data-defer-src]');
+  if (deferredImgs.length) {
+    var revealDeferred = function (img) {
+      var src = img.getAttribute('data-defer-src');
+      if (!src) { return; }
+      img.src = src;
+      img.removeAttribute('data-defer-src');
+    };
+    if ('IntersectionObserver' in window) {
+      var deferredIO = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { revealDeferred(entry.target); obs.unobserve(entry.target); }
+        });
+      }, { rootMargin: '400px 0px' });
+      deferredImgs.forEach(function (img) { deferredIO.observe(img); });
+    } else {
+      deferredImgs.forEach(revealDeferred);
+    }
+  }
+
   /* ---------- Header shadow ---------- */
   var header = $('.site-header');
   if (header) {
@@ -17,6 +38,18 @@
     setHeader();
     window.addEventListener('scroll', setHeader, { passive: true });
   }
+
+  /* ---------- Trust marquee pause control ---------- */
+  $$('[data-trust-toggle]').forEach(function (btn) {
+    var band = btn.closest('.trust-band');
+    if (!band) { return; }
+    btn.addEventListener('click', function () {
+      var paused = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!paused));
+      btn.setAttribute('aria-label', paused ? 'Pause logo scrolling' : 'Play logo scrolling');
+      band.classList.toggle('is-paused', !paused);
+    });
+  });
 
   /* ---------- Mobile navigation ---------- */
   var navToggle = $('.nav-toggle');
@@ -130,6 +163,32 @@
     };
 
     refreshHero();
+
+    // Below-the-fold hero columns load on the first scroll (or straight away for deep links).
+    var heroLazy = $$('[data-hero-lazy]', hero);
+    var heroLazyOnScroll;
+    var loadHeroLazy = function () {
+      if (!heroLazy.length) { return; }
+      heroLazy.forEach(function (img) {
+        if (img.getAttribute('data-src')) { img.src = img.getAttribute('data-src'); }
+        if (img.getAttribute('data-srcset')) { img.srcset = img.getAttribute('data-srcset'); }
+        if (img.getAttribute('data-sizes')) { img.sizes = img.getAttribute('data-sizes'); }
+        img.removeAttribute('data-hero-lazy');
+        img.removeAttribute('data-src');
+        img.removeAttribute('data-srcset');
+        img.removeAttribute('data-sizes');
+      });
+      window.removeEventListener('scroll', heroLazyOnScroll);
+      heroLazy = [];
+    };
+    heroLazyOnScroll = function () {
+      if (window.scrollY > 4) { loadHeroLazy(); }
+    };
+    if (heroLazy.length) {
+      if (window.scrollY > 4 || window.location.hash) { loadHeroLazy(); }
+      else { window.addEventListener('scroll', heroLazyOnScroll, { passive: true }); }
+    }
+
     window.addEventListener('scroll', requestHero, { passive: true });
     window.addEventListener('resize', refreshHero);
     window.addEventListener('load', refreshHero);

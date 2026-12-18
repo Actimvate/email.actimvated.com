@@ -2,6 +2,7 @@
 """Builds the static Actimvated Email site into the project root.
 Run: python research/build_site.py
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,17 +12,17 @@ UPDATED = "17 December 2026"
 
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
-MARK = "assets/img/actimvated-mark.png"
-TRUST_BRANDS = [
-    "Leoshield",
-    "This Scent",
-    "Wrapama",
-    "Inkaraa",
-    "Florist's Review",
-    "Megan's Miracle",
-    "OC Salsa",
-    "Crash Acting",
-    "Resort Pathways",
+MARK = "assets/img/actimvated-mark.webp?v=6"
+TRUST_LOGOS = [
+    dict(name="Leoshield", slug="leoshield", alt="Leoshield logo", w=244, h=96),
+    dict(name="This Scent", slug="this-scent", alt="This Scent Fragrance logo", w=349, h=88),
+    dict(name="Wrapama", slug="wrapama", alt="Wrapama logo", w=216, h=112),
+    dict(name="Inkaara", slug="inkaara", alt="Inkaara logo", w=300, h=84),
+    dict(name="Florists' Review", slug="florists-review", alt="Florists' Review logo", w=600, h=72),
+    dict(name="Megan's Miracle", slug="megans-miracle", alt="Megan's Miracle logo", w=248, h=132),
+    dict(name="OC Salsa", slug="oc-salsa", alt="OC Salsa logo", w=186, h=59),
+    dict(name="Crash Acting", slug="crash-acting", alt="Crash Acting logo", w=490, h=100),
+    dict(name="Resort Pathways", slug="resort-pathways", alt="Resort Pathways logo", w=424, h=80),
 ]
 
 DESIGNS = [
@@ -38,7 +39,82 @@ DESIGN_BY_SLUG = {d["slug"]: d for d in DESIGNS}
 
 
 def design_src(slug):
-    return f"assets/img/work-{slug}-full.webp?v=5"
+    return f"assets/img/work-{slug}-full.webp?v=6"
+
+
+def card_src(slug):
+    return f"assets/img/work-{slug}-card.webp"
+
+
+def hero_img(slug, index):
+    d = DESIGN_BY_SLUG[slug]
+    h600 = round(d["h"] * 600 / 720)
+    base = f"assets/img/work-{slug}-hero-600.webp"
+    srcset = f"assets/img/work-{slug}-hero-360.webp 360w, {base} 600w"
+    sizes = "(min-width: 1920px) 320px, (min-width: 1100px) 26vw, (min-width: 700px) 31vw, 30vw"
+    if index == 0:
+        return (
+            f'<img src="{base}" srcset="{srcset}" sizes="{sizes}" alt="" width="600" height="{h600}" '
+            f'loading="eager" fetchpriority="low" decoding="async" draggable="false">'
+        )
+    placeholder = f"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20600%20{h600}'/%3E"
+    return (
+        f'<img src="{placeholder}" data-hero-lazy data-src="{base}" data-srcset="{srcset}" data-sizes="{sizes}" '
+        f'alt="" width="600" height="{h600}" loading="lazy" decoding="async" draggable="false">'
+    )
+
+
+def trust_band():
+    def logos(dup=False):
+        rows = []
+        for logo in TRUST_LOGOS:
+            alt = "" if dup else logo["alt"]
+            rows.append(
+                f'<li class="trust-logo trust-logo--{logo["slug"]}">'
+                f'<img src="assets/img/logos/{logo["slug"]}.webp" alt="{alt}" width="{logo["w"]}" height="{logo["h"]}" '
+                f'decoding="async" draggable="false"></li>'
+            )
+        return "\n          ".join(rows)
+    return f'''<section class="trust-band" aria-label="Trusted by brands">
+  <div class="shell trust-band__inner">
+    <div class="trust-band__head">
+      <p class="trust-band__label">Trusted by</p>
+      <button class="trust-toggle" type="button" data-trust-toggle aria-pressed="false" aria-label="Pause logo scrolling">
+        <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1" fill="currentColor"/><rect x="7" y="1.5" width="3" height="9" rx="1" fill="currentColor"/></svg>
+        <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8a.6.6 0 0 0 .92.5l6.4-4.4a.6.6 0 0 0 0-1L3.92 1.1A.6.6 0 0 0 3 1.6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="trust-marquee" data-trust-marquee>
+      <div class="trust-track">
+        <ul class="trust-group" role="list">
+          {logos()}
+        </ul>
+        <ul class="trust-group" role="list" aria-hidden="true">
+          {logos(True)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+def breadcrumb_items(items):
+    return [
+        {"@type": "ListItem", "position": i, "name": name, "item": (SITE + "/" if path == "index.html" else SITE + "/" + path)}
+        for i, (name, path) in enumerate(items, 1)
+    ]
+
+
+def inner_jsonld(page_type, name, desc, path, crumbs, extra=None):
+    url = SITE + "/" + path
+    graph = [
+        {"@type": page_type, "@id": url + "#webpage", "url": url, "name": name, "description": desc, "inLanguage": "en",
+         "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "Actimvated Email", "url": SITE + "/"}},
+        {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": breadcrumb_items(crumbs)},
+    ]
+    if extra:
+        graph.extend(extra)
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + '</script>'
 
 
 def work_card(d, index, eager=False):
@@ -46,7 +122,7 @@ def work_card(d, index, eager=False):
     loading = 'loading="eager"' if eager else 'loading="lazy"'
     return f'''<article class="work-card" data-design
         data-brand="{d['brand']}" data-type="{d['type']}"
-        data-src="{design_src(d['slug'])}"
+        data-src="{card_src(d['slug'])}"
         data-full="{design_src(d['slug'])}"
         data-alt="{d['alt']}">
         <div class="work-card__meta">
@@ -54,7 +130,7 @@ def work_card(d, index, eager=False):
           <span class="work-card__index">{n}</span>
         </div>
         <div class="work-viewport" tabindex="0" role="region" aria-label="{d['brand']} email design. Scroll inside to read the full email, or open full email.">
-          <img src="{design_src(d['slug'])}" alt="{d['alt']}" width="720" height="{d['h']}" {loading} decoding="async" draggable="false">
+          <img data-defer-src="{card_src(d['slug'])}" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20560%20{round(d['h'] * 560 / 720)}'/%3E" alt="{d['alt']}" width="560" height="{round(d['h'] * 560 / 720)}" {loading} decoding="async" draggable="false">
         </div>
         <div class="work-card__foot">
           <span class="work-scroll-hint">Scroll inside to read</span>
@@ -188,7 +264,7 @@ def footer():
 </footer>'''
 
 
-def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v4.jpg", og_type="website", extra_head="", body_class=""):
+def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v4.jpg", og_type="website", extra_head="", body_class="", robots="index, follow, max-image-preview:large"):
     canonical_url = SITE + "/" if canonical == "index.html" else SITE + "/" + canonical
     cta_img = design_src("begmann")
     cta_art = f'<div class="big-cta__art" aria-hidden="true"><img src="{cta_img}" alt="" width="720" height="4256" loading="lazy" decoding="async" draggable="false"></div>'
@@ -203,9 +279,9 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{canonical_url}">
   <meta name="theme-color" content="#0F0E0C">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="assets/img/favicon-32.png?v=5" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
+  <meta name="robots" content="{robots}">
+  <link rel="icon" href="assets/img/favicon-32.png?v=6" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=6">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Actimvated">
   <meta property="og:locale" content="en_US">
@@ -213,14 +289,17 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:image" content="{SITE}/{og_image}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Actimvated Email: email marketing that turns paid traffic into repeat revenue.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{SITE}/{og_image}">
-  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=5" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <meta name="twitter:image:alt" content="Actimvated Email: email marketing that turns paid traffic into repeat revenue.">
+  <link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -229,7 +308,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js?v=5" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
 '''
@@ -247,14 +326,11 @@ def home_body():
     ]
     hero_cols = []
     for i, slugs in enumerate(cols):
-        imgs = []
-        for slug in slugs:
-            d = DESIGN_BY_SLUG[slug]
-            imgs.append(f'<img src="{design_src(slug)}" alt="" width="720" height="{d["h"]}" decoding="async" draggable="false">')
+        imgs = [hero_img(slug, idx) for idx, slug in enumerate(slugs)]
         hero_cols.append(f'<div class="hero-col hero-col--{chr(97 + i)}"><div class="hero-track" data-hero-track>{"".join(imgs)}</div></div>')
     hero_plane = "\n".join(hero_cols)
 
-    rail_cards = "\n".join(work_card(d, i, eager=(i < 2)) for i, d in enumerate(DESIGNS))
+    rail_cards = "\n".join(work_card(d, i) for i, d in enumerate(DESIGNS))
     total_designs = f"{len(DESIGNS):02d}"
 
     return f'''
@@ -282,14 +358,7 @@ def home_body():
   </div>
 </section>
 
-<section class="trust-band" aria-label="Trusted by">
-  <div class="shell trust-band__inner">
-    <p class="trust-band__label">Trusted by</p>
-    <ul class="trust-band__list" role="list">
-      {"".join(f"<li>{b}</li>" for b in TRUST_BRANDS)}
-    </ul>
-  </div>
-</section>
+{trust_band()}
 
 <section class="stat-band" aria-label="Results at a glance">
   <div class="shell">
@@ -670,7 +739,7 @@ def write_home():
 </script>'''
     out = page(
         "Actimvated | Email Marketing Agency for Ecommerce Brands",
-        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Free 20+ page email activation audit in 3-5 business days.",
+        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Free 20+ page email audit in 3-5 business days.",
         "index.html", body, active="home", extra_head=jsonld)
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("wrote index.html")
@@ -1292,37 +1361,75 @@ def about_body():
 
 def write_work():
     body = work_body()
+    jsonld = inner_jsonld(
+        "CollectionPage",
+        "Email marketing case studies and results",
+        "Real email marketing results across ecommerce, PPE, skincare and publishing accounts, plus the full Actimvated email design shelf.",
+        "work.html",
+        [("Home", "index.html"), ("Work", "work.html")],
+        extra=[{"@type": "ItemList", "name": "Actimvated email marketing case studies", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "UK ecommerce: 4.4x email revenue in 29 days", "url": SITE + "/work.html#uk"},
+            {"@type": "ListItem", "position": 2, "name": "PPE ecommerce: sender score 20 to 91 in 29 days", "url": SITE + "/work.html#ppe"},
+            {"@type": "ListItem", "position": 3, "name": "Canadian ecommerce: Klaviyo flows that kept earning", "url": SITE + "/work.html#canada"},
+            {"@type": "ListItem", "position": 4, "name": "Multi-title publisher: 11.6% to 41.1% opens", "url": SITE + "/work.html#publisher"},
+        ]}],
+    )
     out = page(
-        "Work & Case Studies | Actimvated Email",
-        "Real email marketing results: 4.4x email revenue in 29 days for a UK store, sender score 20 to 91 for a PPE brand, and an 11.6% to 41.1% open-rate rebuild for a publisher.",
-        "work.html", body, active="work")
+        "Email Marketing Case Studies & Results | Actimvated",
+        "Real email marketing results: 4.4x email revenue in 29 days for a UK store, sender score 20 to 91 for a PPE brand, and 11.6% to 41.1% opens.",
+        "work.html", body, active="work", extra_head=jsonld)
     (ROOT / "work.html").write_text(out, encoding="utf-8")
     print("wrote work.html")
 
 
 def write_pricing():
     body = pricing_body()
-    extra = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why is the audit free?","acceptedAnswer":{"@type":"Answer","text":"It is the best sales call we know. We get to show how we think on your actual account; you get a roadmap that is useful whether you hire us or not."}},
-{"@type":"Question","name":"How many clients do you take at once?","acceptedAnswer":{"@type":"Answer","text":"A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
-{"@type":"Question","name":"Can you guarantee inbox placement or revenue?","acceptedAnswer":{"@type":"Answer","text":"No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}}
-]}
-</script>"""
+    faq = {
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": "Why is the audit free?", "acceptedAnswer": {"@type": "Answer", "text": "It is the best sales call we know. We get to show how we think on your actual account; you get a roadmap that is useful whether you hire us or not."}},
+            {"@type": "Question", "name": "How many clients do you take at once?", "acceptedAnswer": {"@type": "Answer", "text": "A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
+            {"@type": "Question", "name": "Can you guarantee inbox placement or revenue?", "acceptedAnswer": {"@type": "Answer", "text": "No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}},
+        ],
+    }
+    extra = inner_jsonld(
+        "WebPage",
+        "Email marketing pricing and guarantee",
+        "Transparent email marketing pricing: free activation audit, one-time builds from $1,500, and monthly email management from $4,500.",
+        "pricing.html",
+        [("Home", "index.html"), ("Pricing", "pricing.html")],
+        extra=[faq],
+    )
     out = page(
-        "Pricing & Guarantee | Actimvated Email",
-        "Transparent email marketing pricing: a free 20+ page activation audit, one-time builds from $1,500, and monthly email management from $4,500. Clear terms and a 30-day launch promise.",
+        "Email Marketing Pricing & Free Audit | Actimvated",
+        "Transparent email marketing pricing: a free 20+ page activation audit, one-time builds from $1,500, and monthly email management from $4,500.",
         "pricing.html", body, active="pricing", extra_head=extra)
     (ROOT / "pricing.html").write_text(out, encoding="utf-8")
     print("wrote pricing.html")
 
-
 def write_about():
     body = about_body()
+    person = {
+        "@type": "Person",
+        "@id": SITE + "/about.html#timothy",
+        "name": "Timothy Olukoya",
+        "jobTitle": "Founder and email marketing strategist",
+        "url": SITE + "/about.html",
+        "sameAs": ["https://contra.com/timolukoya", "https://www.linkedin.com/in/olukoyatimothy"],
+        "worksFor": {"@type": "Organization", "@id": SITE + "/#org", "name": "Actimvated", "url": SITE + "/"},
+    }
+    jsonld = inner_jsonld(
+        "AboutPage",
+        "About Timothy Olukoya and Actimvated Email",
+        "Meet Timothy Olukoya, the founder behind Actimvated's Klaviyo, MailerLite, Kit and Omnisend email work for ecommerce brands.",
+        "about.html",
+        [("Home", "index.html"), ("About", "about.html")],
+        extra=[person],
+    )
     out = page(
-        "About Timothy Olukoya & Actimvated Email",
-        "Actimvated is a founder-led email marketing agency for ecommerce brands, led by Timothy Olukoya in Lagos. Klaviyo, MailerLite, Kit and Omnisend. Every audit answered personally.",
-        "about.html", body, active="about")
+        "About Timothy Olukoya | Actimvated Email",
+        "Meet Timothy Olukoya, the founder behind Actimvated's Klaviyo, MailerLite, Kit and Omnisend email work for ecommerce brands.",
+        "about.html", body, active="about", extra_head=jsonld)
     (ROOT / "about.html").write_text(out, encoding="utf-8")
     print("wrote about.html")
 
@@ -1404,7 +1511,8 @@ def write_privacy():
 <h2 id="contact">Contact</h2>
 <p>Questions about this notice or your data? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with “Privacy” in the subject line.</p>
 '''
-    out = page("Privacy Notice | Actimvated Email", "How Actimvated collects, uses and protects the personal data you send through the audit form and email.", "privacy.html", legal_body(toc, {"h1": "Privacy notice, without the fog.", "body": body}), extra_head='<meta name="robots" content="index, follow">')
+    jsonld = inner_jsonld("WebPage", "Privacy notice", "How Actimvated collects, uses and protects the personal data you send through the audit form and email.", "privacy.html", [("Home", "index.html"), ("Privacy notice", "privacy.html")])
+    out = page("Privacy Notice | Actimvated Email", "How Actimvated collects, uses and protects the personal data you send through the audit form and email.", "privacy.html", legal_body(toc, {"h1": "Privacy notice, without the fog.", "body": body}), extra_head=jsonld)
     (ROOT / "privacy.html").write_text(out, encoding="utf-8")
     print("wrote privacy.html")
 
@@ -1461,7 +1569,8 @@ def write_terms():
 <h2 id="contact">Contact</h2>
 <p>Questions about these terms or a project? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 '''
-    out = page("Terms & Guarantee | Actimvated Email", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}))
+    jsonld = inner_jsonld("WebPage", "Terms and guarantee", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", [("Home", "index.html"), ("Terms", "terms.html")])
+    out = page("Terms & Guarantee | Actimvated Email", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}), extra_head=jsonld)
     (ROOT / "terms.html").write_text(out, encoding="utf-8")
     print("wrote terms.html")
 
@@ -1578,10 +1687,17 @@ def contact_body():
 
 def write_contact():
     body = contact_body()
+    jsonld = inner_jsonld(
+        "ContactPage",
+        "Request a free email activation audit",
+        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, NDA included.",
+        "contact.html",
+        [("Home", "index.html"), ("Contact", "contact.html")],
+    )
     out = page(
-        "Get Your Free Email Activation Audit | Actimvated",
-        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, collaborator access and an NDA.",
-        "contact.html", body)
+        "Request a Free Email Activation Audit | Actimvated",
+        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, NDA included.",
+        "contact.html", body, extra_head=jsonld)
     (ROOT / "contact.html").write_text(out, encoding="utf-8")
     print("wrote contact.html")
 
@@ -1619,7 +1735,7 @@ def write_thank_you():
     out = page(
         "Request received | Actimvated Email",
         "Your activation audit request has been received. I reply within one business day, Monday to Friday, Lagos time.",
-        "thank-you.html", thank_you_body(), extra_head='<meta name="robots" content="noindex, follow">')
+        "thank-you.html", thank_you_body(), robots="noindex, follow")
     (ROOT / "thank-you.html").write_text(out, encoding="utf-8")
     print("wrote thank-you.html")
 
@@ -1630,7 +1746,7 @@ def write_404():
   <div class="shell">
     <div class="error-code" aria-hidden="true">404</div>
     <div class="eyebrow" style="margin-top:24px">Wrong turn</div>
-    <h2 class="h2" style="margin-top:16px;max-width:15ch">This page took an <span class="accent-text">unplanned unsubscribe.</span></h2>
+    <h1 class="h2" style="margin-top:16px;max-width:15ch">This page took an <span class="accent-text">unplanned unsubscribe.</span></h1>
     <p>The link is broken or the page has moved. The good stuff is still one click away.</p>
     <div class="cta-row">
       <a class="btn btn--accent" href="index.html">Back to home """ + ARROW + """</a>
@@ -1639,7 +1755,7 @@ def write_404():
   </div>
 </section>
 """
-    out = page("Page not found | Actimvated Email", "That page could not be found. Head back to Actimvated or read the email marketing case studies.", "404.html", body, extra_head='<meta name="robots" content="noindex, follow">')
+    out = page("Page not found | Actimvated Email", "That page could not be found. Head back to Actimvated or read the email marketing case studies.", "404.html", body, robots="noindex, follow")
     (ROOT / "404.html").write_text(out, encoding="utf-8")
     print("wrote 404.html")
 
