@@ -72,7 +72,7 @@ def trust_band():
             rows.append(
                 f'<li class="trust-logo trust-logo--{logo["slug"]}">'
                 f'<img src="assets/img/logos/{logo["slug"]}.webp" alt="{alt}" width="{logo["w"]}" height="{logo["h"]}" '
-                f'decoding="async" draggable="false"></li>'
+                f'fetchpriority="low" decoding="async" draggable="false"></li>'
             )
         return "\n          ".join(rows)
     return f'''<section class="trust-band" aria-label="Trusted by brands">

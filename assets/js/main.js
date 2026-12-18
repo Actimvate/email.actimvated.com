@@ -39,17 +39,29 @@
     window.addEventListener('scroll', setHeader, { passive: true });
   }
 
-  /* ---------- Trust marquee pause control ---------- */
-  $$('[data-trust-toggle]').forEach(function (btn) {
-    var band = btn.closest('.trust-band');
-    if (!band) { return; }
-    btn.addEventListener('click', function () {
-      var paused = btn.getAttribute('aria-pressed') === 'true';
-      btn.setAttribute('aria-pressed', String(!paused));
-      btn.setAttribute('aria-label', paused ? 'Pause logo scrolling' : 'Play logo scrolling');
-      band.classList.toggle('is-paused', !paused);
+  /* ---------- Trust marquee: start in view, pause on hover and via toggle ---------- */
+  var trustBand = $('.trust-band');
+  if (trustBand) {
+    var startTrust = function () { trustBand.classList.add('is-running'); };
+    if ('IntersectionObserver' in window) {
+      var trustIO = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { startTrust(); obs.disconnect(); }
+        });
+      }, { threshold: 0.05 });
+      trustIO.observe(trustBand);
+    } else {
+      startTrust();
+    }
+    $$('[data-trust-toggle]', trustBand).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var paused = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!paused));
+        btn.setAttribute('aria-label', paused ? 'Pause logo scrolling' : 'Play logo scrolling');
+        trustBand.classList.toggle('is-paused', !paused);
+      });
     });
-  });
+  }
 
   /* ---------- Mobile navigation ---------- */
   var navToggle = $('.nav-toggle');

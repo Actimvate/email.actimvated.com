@@ -657,7 +657,8 @@ h1, .display {
 .trust-toggle[aria-pressed="true"] .icon-pause { display: none; }
 .trust-toggle[aria-pressed="true"] .icon-play { display: block; }
 .trust-marquee { min-width: 0; overflow: hidden; margin-right: calc(-1 * (max(0px, (100vw - 1440px) / 2) + var(--pad))); }
-.trust-track { display: flex; width: max-content; animation: trust-marquee 46s linear infinite; will-change: transform; }
+.trust-track { display: flex; width: max-content; animation: trust-marquee 46s linear infinite; animation-play-state: paused; will-change: transform; }
+.trust-band.is-running .trust-track { animation-play-state: running; }
 .trust-marquee:hover .trust-track,
 .trust-band.is-paused .trust-track { animation-play-state: paused; }
 .trust-group { display: flex; align-items: center; gap: 58px; flex: none; margin: 0; padding: 0 58px 0 0; list-style: none; }
