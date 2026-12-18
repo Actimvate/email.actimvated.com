@@ -103,7 +103,7 @@
         var total = rect.height - vh;
         p = total > 0 ? (-rect.top) / total : 0;
       } else {
-        p = ((vh * 0.78) - rect.top) / (rect.height + vh * 0.45);
+        p = (-rect.top) / Math.max(1, rect.height);
       }
       p = Math.max(0, Math.min(1, p));
       if (reduceMotion) { p = 0; }

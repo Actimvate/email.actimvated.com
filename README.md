@@ -14,11 +14,13 @@ The first build was rejected for looking like a generic premium template: sage/c
 - **New palette tied to the supplied black-and-gold Actimvated mark:** ink `#0F0E0C`, deep panel `#191713`, bone `#F4F1E9`, paper `#FBFAF6`, warm solid grays, and one bronze accent `#855426` with a warm gold `#E2C07D` on dark. No sage, no cream/rust, no gradients.
 - **The supplied Actimvated logo mark** is now used in the header, footer, favicons and OG card, inside a bone tile so the black and gold read on dark surfaces.
 - **Email Kong-style floating header:** brand left, translucent pill nav centre, status pill + bronze CTA right. It turns into one dark frosted pill on scroll.
-- **Scroll-driven hero, unboxed:** the hero is a 280vh section with a sticky stage. There is no frame, panel or progress bar. Three tilted columns of full email designs spill from the centre of the page past the right edge and move upward as you scroll, revealing different designs and different sections of each. Copy stays anchored. The hero only leaves when its section scrolls out of view.
-- **Two-line hero headline:** "Ads bring active income." / "Email makes it passive." Copy occupies 55% of the shell, reaching the centre of the section. At 1440px the copy ends at 786px and the unboxed designs begin at 806px.
+- **Scroll-driven hero, unboxed and slanted:** the hero is a 280vh section with a sticky stage. There is no frame, panel, crop container or progress bar, and the design stage is `overflow: visible`. Three columns of complete emails sit on one plane rotated `-6.5deg` around its top-right corner, so their natural card tops show and the columns lean toward the headline and spill off the right and bottom of the viewport as you scroll. The design tracks move upward at different distances, revealing different designs and sections of each. Copy stays anchored and the hero only leaves when its section scrolls out of view.
+- **Two-line hero headline, text untouched:** "Ads bring active income." / "Email makes it passive." Copy stays 55% of the shell at the same size and position as revision 3. At 1440px the copy block is still `[56, 269, 786, 727]` and the headline lines end at 623px and 583px. The first email sits beside the headline (its left edge is about 641px at the headline centre, an 18px gap) and all three columns are visible at about 251px wide each. At 1280px the gap is about 12px. The plane top-right starts at 1412px (28px inside the viewport) and slants off the right edge lower down, so no third column is mostly cropped.
+- **Trust band:** directly below the hero, a slim ink strip labels "Trusted by" and sets nine names as plain typographic wordmarks: Leoshield, This Scent, Wrapama, Inkaraa, Florist's Review, Megan's Miracle, OC Salsa, Crash Acting and Resort Pathways. It is one row at 1100px and wider, a three-column grid from 700px to 1099px, and a two-column grid below 700px. No invented logo files are used.
+- **Design protection, without false promises:** the eight complete email WebPs carry a baked, repeating diagonal watermark ("ACTIMVATED" plus "EMAIL.ACTIMVATED.COM") in white with a thin dark outline so it stays readable on dark, coloured and cream designs. Because it is baked into the pixels it survives Save Image As, right-click download and browser-extension grabs. Markup also sets `draggable="false"` and CSS disables image drag, selection and iOS long-press callouts. Those are casual deterrents only: no public browser image can be made extension-proof, and clean pre-watermark masters are kept outside the repo.
 - **Sticky / Yocto-style work scroller:** a horizontal rail of eight complete email designs. Drag it sideways with the mouse, use the arrow buttons or arrow keys, and hover any design and scroll inside it to read from header to footer. Touch users swipe sideways and tap a design to open the full email.
 - **Work page shelf:** all eight designs in a three-column grid of tall scroll windows, plus a dialog showing each full email. Nothing is cropped to a thumbnail.
-- **Consistent sides:** one `.shell` grid (`max-width: 1440px`, padding `clamp(20px, 3.9vw, 56px)`) owns every section. At 1440px the logo tile, hero copy, work heading and ledger start at 56px; header CTA and shell sections end at 1384px; the hero designs deliberately bleed past 1440px to the viewport edge.
+- **Consistent sides:** one `.shell` grid (`max-width: 1440px`, padding `clamp(20px, 3.9vw, 56px)`) owns every section. At 1440px the logo tile, hero copy, work heading, trust label and ledger start at 56px; header CTA, trust list and shell sections end at 1384px; the unboxed hero designs deliberately sit outside the shell from just beside the headline to the viewport edge.
 - **Final CTA rebuilt as a split section:** the dark CTA now shares its section with a tilted, unboxed Begmann email bleeding in from the right, with the copy and the three next-step columns held to 60% on the left. Works, pricing and about CTA buttons now use the bronze fill so they read as buttons on the dark ground.
 - **No em dashes or en dashes** anywhere in the generated HTML. Ranges use hyphens; lists use commas, colons or brackets.
 - **Founder section removed from the homepage.** Timothy's story, photo and review live only on `about.html`.
@@ -39,7 +41,7 @@ Open <http://127.0.0.1:8765/>.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Homepage: scroll-driven hero, stat band, draggable work rail with inner-scroll designs, leak diagnosis, dark services section, ruled receipts ledger, bronze publisher feature, process, pricing preview, FAQ, dark CTA. No founder block. |
+| `index.html` | Homepage: scroll-driven unboxed hero, nine-brand trust band, stat band, draggable work rail with inner-scroll designs, leak diagnosis, dark services section, ruled receipts ledger, bronze publisher feature, process, pricing preview, FAQ, dark CTA. No founder block. |
 | `work.html` | Four case studies (`#uk`, `#ppe`, `#canada`, `#publisher`), more builds, and the eight-piece complete-design shelf (`#design`). |
 | `pricing.html` | Free audit, Build / Engine / Custom plans, comparison table, 30-day launch promise, contract terms, pricing FAQ. |
 | `about.html` | The name story, founder story, photo, five principles, client review, practical details. |
@@ -52,14 +54,15 @@ Open <http://127.0.0.1:8765/>.
 
 | Path | Purpose |
 |---|---|
-| `assets/css/style.css` | One stylesheet: v2 tokens, floating header, sticky hero, drag rail, scroll windows, ledger, plans, legal, contact form, dialog, responsive, reduced motion. |
+| `assets/css/style.css` | One stylesheet: v2 tokens, floating header, sticky slanted hero, trust band, drag rail, scroll windows, ledger, plans, legal, contact form, dialog, responsive, reduced motion. |
 | `assets/js/main.js` | Header scroll state, mobile nav focus trap, hero scroll progress, work rail mouse drag + arrows + counter, touch tap-to-open, design dialog, form validation/loading, reveals. |
 | `assets/fonts/InterTight-var.woff2` | The single self-hosted variable font (400-600). |
 | `assets/img/actimvated-mark.png` | Supplied Actimvated mark, background removed from the 512px source. |
-| `assets/img/work-*-full.webp` | Complete email designs at 720px wide (8 files) used in the hero, rail, grid and dialog. |
+| `assets/img/work-*-full.webp` | Complete email designs at 720px wide (8 files, baked Actimvated watermark) used in the hero, rail, grid, dialog and final CTA. URLs carry `?v=5` to bypass cached pre-watermark copies. |
 | `assets/img/og-image-v4.jpg` | 1200x630 social card built from the final bronze hero composition and two-line headline. |
 | `assets/img/favicon-32.png`, `apple-touch-icon.png`, `founder-timothy.webp` | Icons and founder photo. |
 | `research/build_site.py` | Generator for all nine HTML pages (shared header, footer, metadata, home, work, pricing, about, contact, legal, thank-you, 404). |
+| `research/watermark_designs.py` | Local helper that bakes the watermark into the eight WebPs from clean masters in `C:\Users\user\actimvated-email-masters`. Never put clean masters in the repo or deploy zip. |
 | `research/` | Working research, reference screenshots, QA captures and generator helpers; not required at runtime and ignored by git except `build_site.py`. |
 
 ## Editing and deploying
@@ -78,7 +81,7 @@ git commit -m "Describe the change"
 git push origin main
 ```
 
-GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four hours (`Cache-Control: max-age=14400`) and HTML for ten minutes. CSS and JS URLs carry `?v=4`; when you make a major asset change, bump `?v=4` in `page()` (or purge the Cloudflare cache for `email.actimvated.com`).
+GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four hours (`Cache-Control: max-age=14400`) and HTML for ten minutes. CSS and JS URLs carry `?v=5`, and design image URLs carry `?v=5`; when you make a major asset change, bump the version in `page()` / `design_src()` (or purge the Cloudflare cache for `email.actimvated.com`).
 
 ### Current hosting details
 
@@ -103,11 +106,11 @@ https://formsubmit.co/tim@actimvated.com
 ## Quality checks run after v2
 
 - **axe-core (WCAG 2.0/2.1 A + AA):** 0 violations on all 9 pages at 1440px and 390px, plus the open design dialog and open mobile navigation.
-- **No horizontal overflow** at 375, 390, 768, 900, 1024 and 1440px across all 9 pages.
+- **No horizontal overflow** at 375, 390, 768, 900, 1024, 1099, 1100, 1200, 1280, 1366, 1440, 1600 and 1920px across all 9 pages.
 - **No console errors or failed local assets**, all internal links and anchors resolve.
 - **No em or en dash characters** in any generated HTML file.
 - **Interactions tested in Playwright:** hero scroll progress + track transforms at 0/450/900/1350/1750px; rail next button scrolls 432px and updates `02 / 08`; hovering card 2 and wheeling scrolls its inner email `420px`; mouse drag starting on a card moves the rail `432 -> 692`; open full email opens the dialog with the right full asset, Esc closes and returns focus; mobile tap opens the dialog; mobile nav opens with focus trap; invalid form shows 3 field errors and focuses first name.
-- **Layout checks (revision 3):** at 1440px H1 is exactly two lines (60px each); copy spans 56px to 786px and unboxed designs begin at 806px, bleeding to 1468px. Checked 375, 390, 768, 1024, 1100, 1280, 1440 and 1920px with zero horizontal overflow. CTA split verified on home and pricing: bronze button visible, art clipped by section edge, text held to 60%.
+- **Layout checks (revision 4):** at 1440px H1 is exactly two lines (60px each); copy block is unchanged at `[56, 269, 786, 727]`; the design stage has `overflow: visible`, transparent background and zero border; the plane is rotated `-6.5deg` around its top-right corner; first email top-left is at 624px, 198px and sits about 18px from the headline at its vertical centre; three columns are about 251px wide each; third column top-right is at 1412px, 28px inside the viewport, then overflows right as it descends; natural card tops start at 114-198px, not at a clipped box edge. Mobile and tablet show natural slanted card tops at scroll 0 with zero cropping line. Trust band verified: 9 names, one row at 1100px and wider, 3 rows at 700-1099px, 5 rows at 2 columns below 700px, zero text or list overflow. Watermark verified in hero, work rail, Work grid and dialog; 8 WebPs contain the baked mark and cache-busting `?v=5`. Checked 375, 390, 768, 900, 1024, 1099, 1100, 1200, 1280, 1366, 1440, 1600 and 1920px with zero horizontal overflow.
 - **Fonts and requests:** one self-hosted font family, no runtime third-party calls, no analytics.
 
 ## Still to do (business/hosting, not design)
@@ -118,3 +121,4 @@ https://formsubmit.co/tim@actimvated.com
 4. **Optional publisher permission.** The floral publisher case is anonymised pending written permission; naming it would make the case stronger.
 5. **Legal review.** Privacy and terms are plain-language drafts, not legal advice.
 6. **Analytics.** None installed. If added, update the privacy notice and add consent if required.
+7. **Repo history and clean masters.** The GitHub repo is public, so commits before the watermark commit still contain the clean design files. Make the repo private or rewrite history before force-pushing if the clean assets must not be public. Clean local masters live at `C:\Users\user\actimvated-email-masters`; do not commit or zip them into the deploy package.

@@ -12,6 +12,17 @@ UPDATED = "17 December 2026"
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 MARK = "assets/img/actimvated-mark.png"
+TRUST_BRANDS = [
+    "Leoshield",
+    "This Scent",
+    "Wrapama",
+    "Inkaraa",
+    "Florist's Review",
+    "Megan's Miracle",
+    "OC Salsa",
+    "Crash Acting",
+    "Resort Pathways",
+]
 
 DESIGNS = [
     dict(slug="thisscent", brand="This Scent", type="Abandoned checkout · fragrance", h=4206, alt="This Scent abandoned checkout email for perfume 707 on a black background with a lit glass bottle."),
@@ -26,20 +37,24 @@ DESIGNS = [
 DESIGN_BY_SLUG = {d["slug"]: d for d in DESIGNS}
 
 
+def design_src(slug):
+    return f"assets/img/work-{slug}-full.webp?v=5"
+
+
 def work_card(d, index, eager=False):
     n = f"{index + 1:02d}"
     loading = 'loading="eager"' if eager else 'loading="lazy"'
     return f'''<article class="work-card" data-design
         data-brand="{d['brand']}" data-type="{d['type']}"
-        data-src="assets/img/work-{d['slug']}-full.webp"
-        data-full="assets/img/work-{d['slug']}-full.webp"
+        data-src="{design_src(d['slug'])}"
+        data-full="{design_src(d['slug'])}"
         data-alt="{d['alt']}">
         <div class="work-card__meta">
           <div class="work-card__brand"><strong>{d['brand']}</strong><span>{d['type']}</span></div>
           <span class="work-card__index">{n}</span>
         </div>
         <div class="work-viewport" tabindex="0" role="region" aria-label="{d['brand']} email design. Scroll inside to read the full email, or open full email.">
-          <img src="assets/img/work-{d['slug']}-full.webp" alt="{d['alt']}" width="720" height="{d['h']}" {loading} decoding="async">
+          <img src="{design_src(d['slug'])}" alt="{d['alt']}" width="720" height="{d['h']}" {loading} decoding="async" draggable="false">
         </div>
         <div class="work-card__foot">
           <span class="work-scroll-hint">Scroll inside to read</span>
@@ -175,7 +190,8 @@ def footer():
 
 def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-v4.jpg", og_type="website", extra_head="", body_class=""):
     canonical_url = SITE + "/" if canonical == "index.html" else SITE + "/" + canonical
-    cta_art = '<div class="big-cta__art" aria-hidden="true"><img src="assets/img/work-begmann-full.webp" alt="" width="720" height="4256" loading="lazy" decoding="async"></div>'
+    cta_img = design_src("begmann")
+    cta_art = f'<div class="big-cta__art" aria-hidden="true"><img src="{cta_img}" alt="" width="720" height="4256" loading="lazy" decoding="async" draggable="false"></div>'
     body = body.replace('<section class="section big-cta" id="audit">', '<section class="section big-cta" id="audit">' + cta_art)
     body = body.replace('<section class="section section--paper big-cta">', '<section class="section section--paper big-cta">' + cta_art)
     return f'''<!doctype html>
@@ -188,8 +204,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <link rel="canonical" href="{canonical_url}">
   <meta name="theme-color" content="#0F0E0C">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="icon" href="assets/img/favicon-32.png?v=4" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=4">
+  <link rel="icon" href="assets/img/favicon-32.png?v=5" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="Actimvated">
   <meta property="og:locale" content="en_US">
@@ -203,8 +219,8 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{SITE}/{og_image}">
-  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="preload" href="assets/fonts/InterTight-var.woff2?v=5" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -213,7 +229,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
 '''
@@ -234,7 +250,7 @@ def home_body():
         imgs = []
         for slug in slugs:
             d = DESIGN_BY_SLUG[slug]
-            imgs.append(f'<img src="assets/img/work-{slug}-full.webp" alt="" width="720" height="{d["h"]}" decoding="async">')
+            imgs.append(f'<img src="{design_src(slug)}" alt="" width="720" height="{d["h"]}" decoding="async" draggable="false">')
         hero_cols.append(f'<div class="hero-col hero-col--{chr(97 + i)}"><div class="hero-track" data-hero-track>{"".join(imgs)}</div></div>')
     hero_plane = "\n".join(hero_cols)
 
@@ -263,6 +279,15 @@ def home_body():
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="trust-band" aria-label="Trusted by">
+  <div class="shell trust-band__inner">
+    <p class="trust-band__label">Trusted by</p>
+    <ul class="trust-band__list" role="list">
+      {"".join(f"<li>{b}</li>" for b in TRUST_BRANDS)}
+    </ul>
   </div>
 </section>
 
