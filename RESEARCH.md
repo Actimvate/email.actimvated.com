@@ -25,7 +25,7 @@ The first build was rejected: sage/cream/rust plus a serif display italic felt l
 
 ### Logo
 
-The supplied Actimvated mark (black and metallic gold AV on white) was taken from the 512px source, converted from white background to transparent alpha, trimmed and exported as `assets/img/actimvated-mark.png`. It sits in a bone rounded tile in the header and footer so the black part of the mark is readable on dark surfaces. The same mark is composed into `favicon-32.png`, `apple-touch-icon.png` and `og-image-v4.jpg`.
+The supplied Actimvated mark (black and metallic gold AV on white) was taken from the 512px source, converted from white background to transparent alpha and trimmed. Revision 5 replaced the 132KB `actimvated-mark.png` header/footer asset with a 128px `assets/img/actimvated-mark.webp` (6KB); the full 512px source stays in `research/logo-original-512.png`. It sits in a bone rounded tile in the header and footer so the black part of the mark is readable on dark surfaces. The same mark is composed into `favicon-32.png`, `apple-touch-icon.png` and `og-image-v4.jpg`.
 
 ## 2. Proof used on the site
 
@@ -71,7 +71,7 @@ The supplied Actimvated mark (black and metallic gold AV on white) was taken fro
 
 ## 3. Email design assets (all shown complete in v2)
 
-Full images are 720px wide WebP files (`assets/img/work-{slug}-full.webp?v=5`), each carrying a baked, repeating diagonal `ACTIMVATED / EMAIL.ACTIMVATED.COM` watermark in white with a thin dark outline. The hero uses these fulls in three slanted columns; the rail and Work page grid show each full email inside a tall inner-scroll window; the dialog shows the full image inside a scrollable stage; the final CTA uses `work-begmann-full.webp` as tilted, unboxed art. No cropped thumbnails are used anywhere in v2. Clean masters live outside the public repo at `C:\Users\user\actimvated-email-masters` and regenerate the watermarked site assets through `research/watermark_designs.py`.
+Full images are 720px wide WebP files (`assets/img/work-{slug}-full.webp?v=6`), each carrying a baked, repeating diagonal `ACTIMVATED / EMAIL.ACTIMVATED.COM` watermark in white with a thin dark outline. The dialog and final CTA use these 720px fulls. Revision 5 added responsive derivatives so the initial page does not download 1.7MB of tall fulls: `work-{slug}-hero-360.webp` and `work-{slug}-hero-600.webp` (complete, uncropped 360w/600w versions for the hero `srcset`), and `work-{slug}-card.webp` (560w uncropped versions for the work rail and Work grid cards). Hero columns show the top of each email and scrolling inside a rail/grid window still reaches the footer, so no thumbnails are cropped. Clean masters live outside the public repo at `C:\Users\user\actimvated-email-masters` and regenerate the watermarked site assets through `research/watermark_designs.py`.
 
 | Site label | Source | Type |
 |---|---|---|
@@ -97,7 +97,7 @@ The gallery and dialog say: "A mix of client emails and self-initiated concepts.
 ## 5. Claims deliberately avoided
 
 - No Klaviyo Platinum/Master/Elite badges or partner-directory claims; none were verified for Actimvated.
-- No invented client logos, testimonials, ratings, years in business or aggregate revenue claims. The trust band uses plain typographic names supplied by the client (Leoshield, This Scent, Wrapama, Inkaraa, Florist's Review, Megan's Miracle, OC Salsa, Crash Acting, Resort Pathways); no logo image files were invented. Browser images cannot be made extension-proof, so the design protection is a baked watermark plus casual drag/long-press deterrents, not a technical download block.
+- No invented client logos, testimonials, ratings, years in business or aggregate revenue claims. The trust marquee uses official logo files downloaded from each brand's own public website (Leoshield/leoshield.com.au, This Scent/thisscent.dk, Wrapama/wrapama.com, Inkaara/inkaara.com [official spelling of the supplied "Inkaraa"], Florists' Review/floristsreview.com, Megan's Miracle/megansmiraclestudio.com, OC Salsa/estebanconde.com, Resort Pathways/resortpathways.com) and, for Crash Acting, the client-supplied `CRASH ACTING LOGO.png` mark paired with its official site wordmark recoloured dark for the light strip. They are trimmed transparent WebPs totalling 99KB in `assets/img/logos/`. Browser images cannot be made extension-proof, so the design protection is a baked watermark plus casual drag/long-press deterrents, not a technical download block.
 - Hero headline is exactly two lines: "Ads bring active income." and "Email makes it passive." Services copy qualifies the positioning line: "No 'passive income' fairy tales, just the unglamorous flows and campaigns that keep sending, testing and earning."
 - No revenue guarantee; every case has a source line.
 - No fake scarcity; copy says "a small number of brands at a time".
@@ -112,3 +112,29 @@ The gallery and dialog say: "A mix of client emails and self-initiated concepts.
 5. **Publisher permission:** optional; if Travis gives written permission for naming and metrics, the anonymised case can be upgraded. Never publish MailerLite screenshots with personal data.
 6. **Legal review:** privacy and terms are plain-language drafts covering FormSubmit, no analytics/cookies, and Nigerian governing law. Get them reviewed before relying on them.
 7. **Analytics:** none installed. If added, update the privacy notice and add consent if required.
+8. **Edge cache and lab bot challenge:** Cloudflare currently returns `cf-cache-status: DYNAMIC` for HTML (TTFB 250-2,200ms in lab runs) and injects its headless-bot challenge script (`/cdn-cgi/challenge-platform/scripts/jsd/main.js`) into Lighthouse runs, adding 1-1.9s of simulated TBT. A Cloudflare Cache Rule to cache HTML at the edge is the remaining TTFB lever; allowlisting verified bots or turning off the challenge for this zone would remove the lab-only penalty. Neither is controlled by the repository.
+
+## 7. Performance and SEO pass (revision 5)
+
+### Load-speed changes
+- Header/footer mark: 132KB `actimvated-mark.png` to 6KB 128px `actimvated-mark.webp`.
+- Font: one preload URL matching the CSS `@font-face` URL, removing the duplicate 45KB font transfer (2 requests to 1).
+- Hero: `srcset` 360w/600w WebPs with `sizes` tuned to the three columns. Only the first image in each column is eager (3 total, `fetchpriority="low"`). The other six use a ratio-preserving SVG placeholder and swap to real sources on the first scroll; the third image in each column remains native-lazy until the track needs it.
+- Work rail and grid: 560w card WebPs (904KB total vs 1,665KB for fulls) load through one IntersectionObserver with `rootMargin: 400px 0px`; the dialog and CTA still load the 720w fulls. All 8 cards used to be native-lazy, which on a 390px viewport fetched four fulls (~750KB) before the work section was visible.
+- Trust logos: trimmed transparent WebPs (99KB total for 9 logos) loaded eagerly with `fetchpriority="low"` so no logo is blank when the marquee reaches it; the marquee animation only starts when the band is within 5% of the viewport, so it costs nothing during initial load.
+- Cache busting: `?v=6` across CSS, JS, page images and fulls; hero/card/logo files have unique names.
+
+### Measured results
+- Live baseline Lighthouse mobile (before): Performance 66, FCP 2.7s, LCP 3.4s, Speed Index 7.6s, TBT 560ms, total 1,957KiB. Resource table: ~1.84MB images (eight 110-356KB fulls plus hero repeats), two font transfers, 132KB header mark.
+- Final build local Lighthouse mobile (served static, two runs): Performance 77-87, FCP 1.4-1.5s, LCP 3.2s, Speed Index 2.2-2.8s, TBT 270-630ms, CLS 0, total 563KiB; Accessibility 100, Best Practices 100, SEO 100. Initial desktop image requests: 5 (mark, 3 hero images, favicon); mobile initial image requests: 11 (mark, 3 hero 360w images, 6 trust logos loaded by then, favicon); the remaining hero images, cards and third hero row load on scroll or near the work rail.
+- Live Lighthouse runs after the change score lower (43-51) even though live byte weight is 482-488KiB: the trace shows Cloudflare's `/cdn-cgi/challenge-platform/scripts/jsd/main.js` consuming 1.1-1.9s of bootup/scripting time and Cloudflare returning HTML as `DYNAMIC` (uncached TTFB 250-2,200ms). Local static runs confirm the page itself is not the cause. A Cloudflare dashboard change is needed if clean live lab scores are required.
+- LCP remains the hero lead paragraph; under simulated 4x CPU throttling its paint waits on first layout of the full page. `content-visibility: auto` on `.section` was tested and cut layout time, but broke in-page anchor offsets (#services, #faq, #design, #audit) even after an anchor correction script, so it was removed to keep anchor navigation exact (hash targets land at 112px). The remaining LCP lever is the Cloudflare edge HTML cache/TTFB and real-device rendering.
+
+### SEO changes
+- Metadata: unique title (33-56 chars) and description (103-153 chars) per page; home description trimmed from 164 to 153 chars, Work/Pricing/About/Contact titles and descriptions rewritten to match page intent and stay ?153 chars; canonical, theme-color and one robots meta per page.
+- Robots: `page()` now takes a single `robots` argument; fixed duplicate/conflicting robots tags on Thank-you, Privacy and 404. Thank-you and 404 are single `noindex, follow`; Privacy and Terms are indexable.
+- Social: added `og:image:type`, `og:image:alt`, `twitter:image:alt`.
+- Structured data (valid JSON, no invented ratings or reviews): home keeps Organization/ProfessionalService + WebSite + FAQPage; Work adds CollectionPage + BreadcrumbList + ItemList (4 case studies linking to `#uk`, `#ppe`, `#canada`, `#publisher`); Pricing replaces its bare FAQ script with a `@graph` of WebPage + BreadcrumbList + FAQPage (same 3 Q&As as the visible FAQ); About adds AboutPage + BreadcrumbList + Person (Timothy Olukoya, founder, Contra and LinkedIn sameAs); Contact adds ContactPage + BreadcrumbList; Privacy and Terms add WebPage + BreadcrumbList.
+- Headings: 404 now has an H1 (was H2); every page has exactly one H1.
+- Sitemap: lastmod moved to 2026-12-18; still excludes thank-you and 404. Robots.txt still allows everything except `/thank-you.html` and points to the sitemap.
+- Images: hero decorative images use empty alt inside the labelled hero gallery; work cards keep descriptive alt; trust logos have brand-name alt; duplicate marquee group is `aria-hidden`.`
