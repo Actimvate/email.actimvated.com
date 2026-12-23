@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://email.actimvated.com"
 EMAIL = "tim@actimvated.com"
-UPDATED = "17 December 2026"
+UPDATED = "23 December 2026"
 
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
@@ -93,6 +93,21 @@ def trust_band():
           {logos(True)}
         </ul>
       </div>
+    </div>
+  </div>
+</section>'''
+
+
+def partner_strip():
+    return f'''<section class="section section--stone partner-strip" aria-labelledby="partner-title">
+  <div class="shell partner-strip__grid">
+    <div class="partner-strip__lead reveal">
+      <div class="eyebrow">For agencies</div>
+      <h2 class="h2" id="partner-title">Email, handled under your brand.</h2>
+    </div>
+    <div class="partner-strip__body reveal" data-delay="1">
+      <p class="lead">If your clients need flows, campaigns and deliverability and you do not want to build an email department, we can carry that load white label or by referral. You keep the client and the relationship. Start with a free leak check on one client store, then decide if there is a fit.</p>
+      <div class="cta-row"><a class="btn btn--primary" href="mailto:{EMAIL}?subject=Partner%20work">Ask about partner work {ARROW}</a></div>
     </div>
   </div>
 </section>'''
@@ -188,8 +203,8 @@ def header(active=""):
       <a href="about.html"{cur("about")}>About</a>
     </nav>
     <div class="header-actions">
-      <span class="header-status">Free audit · 3-5 days</span>
-      <a class="btn btn--accent btn--sm header-cta" href="contact.html">Get my free audit {ARROW}</a>
+      <span class="header-status">Activation Audit · $297</span>
+      <a class="btn btn--accent btn--sm header-cta" href="contact.html">Book my activation audit {ARROW}</a>
     </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
       <span></span><span></span>
@@ -208,8 +223,8 @@ def header(active=""):
     </div>
   </nav>
   <div class="mobile-nav__foot">
-    <a class="btn btn--accent btn--block" href="contact.html">Get my free audit {ARROW}</a>
-    <p>Complimentary 20+ page audit. 3-5 business days. Yours to keep.</p>
+    <a class="btn btn--accent btn--block" href="contact.html">Book my activation audit {ARROW}</a>
+    <p>$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep.</p>
   </div>
 </div>'''
 
@@ -250,7 +265,7 @@ def footer():
         <ul>
           <li><a href="about.html">About Timothy</a></li>
           <li><a href="pricing.html">Pricing and guarantee</a></li>
-          <li><a href="contact.html">Free activation audit</a></li>
+          <li><a href="contact.html">Activation Audit, $297</a></li>
           <li><a href="pricing.html#faq">Pricing FAQ</a></li>
         </ul>
       </div>
@@ -299,7 +314,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="twitter:image" content="{SITE}/{og_image}">
   <meta name="twitter:image:alt" content="Actimvated Email: email marketing that turns paid traffic into repeat revenue.">
   <link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -342,10 +357,10 @@ def home_body():
         <h1 id="hero-title"><span class="line">Ads bring active income.</span> <span class="line accent-text">Email makes it passive.</span></h1>
         <p class="hero-lead">You already paid to acquire the customer. We build the flows, campaigns and deliverability that bring them back, so revenue keeps arriving after the ad click stops.</p>
         <div class="cta-row">
-          <a class="btn btn--accent" href="contact.html">Get my free audit {ARROW}</a>
+          <a class="btn btn--accent" href="contact.html">Book my activation audit {ARROW}</a>
           <a class="text-link" href="#work">See the work {ARROW}</a>
         </div>
-        <p class="hero-note">3-5 business days. Collaborator access and an NDA. Yours to keep, even if we never work together.</p>
+        <p class="hero-note">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
         <div class="hero-platforms"><span>Klaviyo</span><span>MailerLite</span><span>Kit</span><span>Omnisend</span></div>
       </div>
 
@@ -366,7 +381,7 @@ def home_body():
       <div class="stat-item"><div class="stat-item__figure tnum">4.4×</div><div class="stat-item__label">Email revenue in 29 days</div><div class="stat-item__source">UK store · £1,049 → £4,594</div></div>
       <div class="stat-item"><div class="stat-item__figure tnum">20 → 91</div><div class="stat-item__label">Sender score in 29 days</div><div class="stat-item__source">PPE ecommerce brand · name withheld</div></div>
       <div class="stat-item"><div class="stat-item__figure tnum">41.1%</div><div class="stat-item__label">Open rate across 1.62M emails</div><div class="stat-item__source">Six-title publisher · Jan-Oct 2026</div></div>
-      <div class="stat-item"><div class="stat-item__figure tnum">$0</div><div class="stat-item__label">The activation audit</div><div class="stat-item__source">20+ pages · yours to keep</div></div>
+      <div class="stat-item"><div class="stat-item__figure tnum">$297</div><div class="stat-item__label">The activation audit</div><div class="stat-item__source">Credited in full toward The Build</div></div>
     </div>
   </div>
 </section>
@@ -434,7 +449,7 @@ def home_body():
     </div>
     <div class="leaks-foot reveal">
       <p style="margin:0;color:var(--ink)">Recognise one? The audit shows where it’s happening in your account.</p>
-      <a class="text-link" href="contact.html">Get my free audit {ARROW}</a>
+      <a class="text-link" href="contact.html">Book my activation audit {ARROW}</a>
     </div>
   </div>
 </section>
@@ -600,14 +615,14 @@ def home_body():
       </div>
     </div>
     <div class="process-grid reveal">
-      <article class="step"><span class="step__num">01</span><h3>Free activation audit</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture.</p><span class="step__tag">3-5 business days</span></article>
+      <article class="step"><span class="step__num">01</span><h3>Activation Audit, $297</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture. The full $297 is credited toward The Build if you proceed within 30 days, so you do not pay twice.</p><span class="step__tag">3-5 business days</span></article>
       <article class="step"><span class="step__num">02</span><h3>Your 90-day roadmap</h3><p>Every finding ranked by revenue impact, with the fix, the owner and the order. Yours to keep, whether you hire us or not.</p><span class="step__tag">Yours to keep</span></article>
       <article class="step"><span class="step__num">03</span><h3>Build and launch</h3><p>We write, design, build and QA the flows and campaigns in your platform. First core flows live within 30 days.</p><span class="step__tag">First flows live in 30 days*</span></article>
       <article class="step"><span class="step__num">04</span><h3>Test and compound</h3><p>Monthly reporting and a standing test queue. We keep what works, kill what doesn’t and tell you why.</p><span class="step__tag">Every month</span></article>
     </div>
     <div class="process-foot reveal">
-      <a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a>
-      <span class="source">3-5 business days. Collaborator access and an NDA. Yours to keep. *On The Build and The Engine, provided access, assets and approvals arrive on time. <a href="pricing.html#guarantee">See the 30-day launch promise</a>.</span>
+      <a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a>
+      <span class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. *On The Build and The Engine, provided access, assets and approvals arrive on time. <a href="pricing.html#guarantee">See the 30-day launch promise</a>.</span>
     </div>
   </div>
 </section>
@@ -618,7 +633,7 @@ def home_body():
       <div class="section-head__main">
         <div class="eyebrow">Pricing</div>
         <h2 class="h2">Clear scope. <span class="accent-text">Clear price.</span></h2>
-        <p class="lead">Every engagement starts with the free audit. Then you choose: a one-time build, a monthly engine, or a custom project. No packages you can’t understand.</p>
+        <p class="lead">Every engagement starts with the Activation Audit. It is $297, and the full amount is credited toward The Build if you book within 30 days. Then you choose: a one-time build, a monthly engine, or a custom project. No packages you can’t understand.</p>
       </div>
       <div class="section-head__aside"><a class="text-link" href="pricing.html">Full pricing and terms {ARROW}</a></div>
     </div>
@@ -626,7 +641,7 @@ def home_body():
       <article class="plan reveal">
         <span class="plan__tag">One-time</span>
         <h3 class="plan__name">The Build</h3>
-        <div class="plan__price">From $1,500<small>Fixed scope, quoted after your audit</small></div>
+        <div class="plan__price">$1,950 fixed<small>$1,653 due after your audit credit</small></div>
         <p class="plan__desc">For stores with no flows, or a foundation that needs fixing before campaigns can work.</p>
         <ul class="plan__list">
           <li>{CHECK}<span>Core flows built: welcome, cart/checkout, post-purchase</span></li>
@@ -638,14 +653,14 @@ def home_body():
       <article class="plan plan--featured reveal" data-delay="1">
         <span class="plan__tag">Recommended</span>
         <h3 class="plan__name">The Engine</h3>
-        <div class="plan__price">From $4,500<small>Per month · 6-month minimum, then monthly</small></div>
+        <div class="plan__price">$3,500<small>Per month · 6-month minimum, then monthly</small></div>
         <p class="plan__desc">For stores ready to send consistently, improve every month and stop treating email as an afterthought.</p>
         <ul class="plan__list">
           <li>{CHECK}<span>Everything in The Build, live and optimised</span></li>
           <li>{CHECK}<span>Up to 12 campaigns a month: plan, copy, design, build</span></li>
           <li>{CHECK}<span>Deliverability monitoring, monthly report and biweekly calls</span></li>
         </ul>
-        <div class="plan__foot"><a class="btn btn--light btn--sm" href="contact.html">Start with the free audit {ARROW}</a></div>
+        <div class="plan__foot"><a class="btn btn--light btn--sm" href="contact.html">Book my activation audit {ARROW}</a></div>
       </article>
       <article class="plan reveal" data-delay="2">
         <span class="plan__tag">Quoted after audit</span>
@@ -666,6 +681,8 @@ def home_body():
   </div>
 </section>
 
+{partner_strip()}
+
 <section class="section section--paper" id="faq">
   <div class="shell faq-grid">
     <div class="faq-intro reveal">
@@ -676,8 +693,8 @@ def home_body():
     </div>
     <div class="faq-list reveal" data-delay="1">
       <details class="faq-item" open>
-        <summary>What exactly do I get in the free audit?</summary>
-        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome.</p></div>
+        <summary>What exactly do I get in the Activation Audit?</summary>
+        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome. It is $297, credited in full toward The Build if you book within 30 days.</p></div>
       </details>
       <details class="faq-item">
         <summary>What access do you need?</summary>
@@ -708,9 +725,9 @@ def home_body():
     <div class="reveal">
       <div class="eyebrow">One last thing</div>
       <h2 class="h2">Your next sale is already on your list. <span class="accent-text">Let’s go and find it.</span></h2>
-      <p>Get a 20+ page activation audit, free, and a roadmap that’s yours to keep. If you want us to build it, you’ll know exactly what that costs before you decide.</p>
-      <div class="cta-row"><a class="btn btn--accent" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3-5 business days. Collaborator access and an NDA. No newsletter. No follow-up sequence.</p>
+      <p>Get the Activation Audit and a roadmap that is yours to keep. It is $297, credited in full toward The Build if you decide to go ahead within 30 days. If you want us to build it, you’ll know exactly what that costs before you decide.</p>
+      <div class="cta-row"><a class="btn btn--accent" href="contact.html">Book my activation audit {ARROW}</a></div>
+      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. No newsletter. No follow-up sequence.</p>
     </div>
     <div class="big-cta__next reveal" data-delay="1">
       <div class="big-cta__step"><b>01</b><span>Tell me about your store. Two minutes.</span></div>
@@ -730,7 +747,7 @@ def write_home():
 {"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v4.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
 {"@type":"WebSite","@id":"https://email.actimvated.com/#website","url":"https://email.actimvated.com/","name":"Actimvated Email","publisher":{"@id":"https://email.actimvated.com/#org"},"inLanguage":"en"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What exactly do I get in the free audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep."}},
+{"@type":"Question","name":"What exactly do I get in the Activation Audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep. It is $297, credited in full toward The Build if you book within 30 days."}},
 {"@type":"Question","name":"What access do you need?","acceptedAnswer":{"@type":"Answer","text":"Collaborator or manager access to your email platform, plus read access to your store order and product data. No theme edits or code changes during the audit. We sign an NDA before anything is shared."}},
 {"@type":"Question","name":"How quickly will I see results?","acceptedAnswer":{"@type":"Answer","text":"Some fixes show up in the next few sends. Flows compound over 60-90 days as they gather data. We do not promise a specific revenue number by a specific date."}},
 {"@type":"Question","name":"Do you guarantee revenue?","acceptedAnswer":{"@type":"Answer","text":"No. Results depend on product, traffic, offer, list quality and margins. We guarantee the work we scope: if the core flows in a signed Build or Engine scope are not live within 30 days because of us, we keep working at no extra charge until they are."}}
@@ -739,7 +756,7 @@ def write_home():
 </script>'''
     out = page(
         "Actimvated | Email Marketing Agency for Ecommerce Brands",
-        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Free 20+ page email audit in 3-5 business days.",
+        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. $297 Activation Audit, credited toward The Build.",
         "index.html", body, active="home", extra_head=jsonld)
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("wrote index.html")
@@ -988,7 +1005,7 @@ def work_body():
     </div>
     <div class="leaks-foot reveal">
       <p style="margin:0;color:var(--ink)">Want this level of design on your list?</p>
-      <a class="text-link" href="contact.html">Start with the free audit {ARROW}</a>
+      <a class="text-link" href="contact.html">Book my activation audit {ARROW}</a>
     </div>
   </div>
 </section>
@@ -1015,9 +1032,9 @@ def work_body():
     <div class="reveal">
       <div class="eyebrow">Your turn</div>
       <h2 class="h2">Find the revenue already sitting in your account. <span class="accent-text">Then decide.</span></h2>
-      <p>A 20+ page activation audit and a 90-day roadmap, free. If you want us to build it, you’ll know the scope and the price first.</p>
-      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days, and comes with a 90-day roadmap. If you want us to build it, you’ll know the scope and the price first.</p>
+      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
+      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1039,7 +1056,7 @@ def pricing_body():
         <div class="eyebrow">Pricing</div>
         <h1>Pricing, out in the open. <span class="accent-text">Terms in plain words.</span></h1>
       </div>
-      <p class="lead">Every engagement starts in the same place: a free activation audit. You see what’s leaking, what it’s worth fixing and what it costs before you commit to anything.</p>
+      <p class="lead">Every engagement starts in the same place: the Activation Audit. It is $297, credited in full toward The Build if you book within 30 days. You see what’s leaking, what it’s worth fixing and what it costs before you commit to anything.</p>
     </div>
   </div>
 </section>
@@ -1049,8 +1066,8 @@ def pricing_body():
     <div class="audit-panel reveal">
       <div class="audit-panel__main">
         <div class="eyebrow">Step one, always</div>
-        <h2 class="h2">The Email Activation Audit. <span class="accent-text">Free.</span></h2>
-        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it, built from your real numbers, before you commit to a retainer or decide anything.</p>
+        <h2 class="h2">The Email Activation Audit. <span class="accent-text">$297.</span></h2>
+        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it, built from your real numbers, before you commit to a retainer or decide anything. The full $297 is credited toward The Build if you book within 30 days.</p>
         <div class="audit-includes">
           <div class="audit-include">{plan_check}<div><b>Flow scorecard</b><span>Every core flow graded on logic, timing, offer and revenue.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>Campaign review</b><span>Recent sends: cadence, creative, segmentation and results.</span></div></div>
@@ -1062,16 +1079,16 @@ def pricing_body():
       </div>
       <div class="audit-panel__side">
         <div class="eyebrow">The practical bits</div>
-        <div class="audit-price">$0</div>
-        <p>Free to qualified ecommerce brands. No card, no obligation to hire us.</p>
+        <div class="audit-price">$297</div>
+        <p>Credited in full toward The Build if you book within 30 days. No obligation to hire us afterward.</p>
         <dl>
           <div class="fact"><dt>Length</dt><dd>20+ pages</dd></div>
           <div class="fact"><dt>Turnaround</dt><dd>3-5 business days</dd></div>
           <div class="fact"><dt>What we need</dt><dd>Collaborator access + NDA</dd></div>
           <div class="fact"><dt>Ownership</dt><dd>Yours to keep, either way</dd></div>
         </dl>
-        <a class="btn btn--light btn--block" href="contact.html">Request my free audit {ARROW}</a>
-        <p class="source" style="color:var(--muted-dark);text-align:center">Not sure you qualify? Send the form anyway. I’ll tell you honestly.</p>
+        <a class="btn btn--light btn--block" href="contact.html">Book my activation audit {ARROW}</a>
+        <p class="source" style="color:var(--muted-dark);text-align:center">Not sure it fits your store? Send the form anyway. I’ll tell you honestly.</p>
       </div>
     </div>
   </div>
@@ -1083,14 +1100,14 @@ def pricing_body():
       <div class="section-head__main">
         <div class="eyebrow">Monthly &amp; project pricing</div>
         <h2 class="h2">Three ways to <span class="accent-text">work together.</span></h2>
-        <p class="lead">Quoted after the audit, so the price matches the actual work. The numbers below are honest starting points, not a bait-and-switch.</p>
+        <p class="lead">Start with the Activation Audit, then pick the route that fits. The Build is a fixed $1,950 with your $297 audit fee credited, and The Engine is $3,500 per month. Honest numbers, not a bait-and-switch.</p>
       </div>
     </div>
     <div class="plans">
       <article class="plan reveal">
         <span class="plan__tag">One-time project</span>
         <h3 class="plan__name">The Build</h3>
-        <div class="plan__price">From $1,500<small>Fixed scope, quoted after your audit</small></div>
+        <div class="plan__price">$1,950 fixed<small>$1,653 due after your audit credit</small></div>
         <p class="plan__desc">For stores with no flows, or a foundation that needs fixing before campaigns can work.</p>
         <ul class="plan__list">
           <li>{plan_check}<span>Core flow map and strategy</span></li>
@@ -1101,13 +1118,13 @@ def pricing_body():
         </ul>
         <div class="plan__foot">
           <p class="small muted" style="margin-bottom:12px">Best for: stores doing roughly $15k-$80k a month who need the engine switched on.</p>
-          <a class="text-link" href="contact.html">Start with the free audit {ARROW}</a>
+          <a class="text-link" href="contact.html">Book my activation audit {ARROW}</a>
         </div>
       </article>
       <article class="plan plan--featured reveal" data-delay="1">
         <span class="plan__tag">Recommended</span>
         <h3 class="plan__name">The Engine</h3>
-        <div class="plan__price">From $4,500<small>Per month · 6-month minimum, then monthly</small></div>
+        <div class="plan__price">$3,500<small>Per month · 6-month minimum, then monthly</small></div>
         <p class="plan__desc">For stores ready to run email properly every month and stop treating it as an afterthought.</p>
         <ul class="plan__list">
           <li>{plan_check}<span>Everything in The Build, live and optimised</span></li>
@@ -1119,7 +1136,7 @@ def pricing_body():
         </ul>
         <div class="plan__foot">
           <p class="small" style="margin-bottom:12px;color:rgba(248,244,236,.8)">Best for: established stores doing roughly $150k+ a month with a list worth waking up.</p>
-          <a class="btn btn--light btn--sm" href="contact.html">Start with the free audit {ARROW}</a>
+          <a class="btn btn--light btn--sm" href="contact.html">Book my activation audit {ARROW}</a>
         </div>
       </article>
       <article class="plan reveal" data-delay="2">
@@ -1140,7 +1157,7 @@ def pricing_body():
         </div>
       </article>
     </div>
-    <p class="small muted reveal" style="margin-top:24px;max-width:78ch">All prices in USD and separate from platform fees, which are billed to you by Klaviyo or your email platform. The Engine has a 6-month initial term, then runs month to month with 30 days’ notice. Extra campaigns or flows are quoted at a fixed rate in your proposal before work starts.</p>
+    <p class="small muted reveal" style="margin-top:24px;max-width:78ch">The Activation Audit is $297, credited in full toward The Build if you book within 30 days. All prices are in USD and separate from platform fees, which are billed to you by Klaviyo or your email platform. The Build is a fixed-fee project. The Engine has a 6-month initial term, then runs month to month with 30 days’ notice. Extra campaigns or flows are quoted at a fixed rate in your proposal before work starts.</p>
 
     <div class="pricing-compare reveal" aria-label="Compare plans">
       <table>
@@ -1177,7 +1194,7 @@ def pricing_body():
           <li><b>01</b><span><strong style="color:#fff">What we promise.</strong> If the core flows in your signed Build or Engine scope are not live within 30 days of kickoff, and the delay is on us, we keep working at no additional charge until they are live.</span></li>
           <li><b>02</b><span><strong style="color:#fff">What “live” means.</strong> Switched on in your email platform and receiving real customer traffic, not sitting in a draft or waiting on a sign-off we already have.</span></li>
           <li><b>03</b><span><strong style="color:#fff">When the clock pauses.</strong> While we’re waiting on access, brand assets, product information, approvals or feedback from your team. It restarts when they arrive.</span></li>
-          <li><b>04</b><span><strong style="color:#fff">What happens if we miss it.</strong> We work at no extra charge until the scoped flows are live. No cash refund is offered for the audit, fees already earned, or platform costs.</span></li>
+          <li><b>04</b><span><strong style="color:#fff">What happens if we miss it.</strong> We work at no extra charge until the scoped flows are live. No cash refund is offered for fees already earned (including the Activation Audit) or platform costs.</span></li>
           <li><b>05</b><span><strong style="color:#fff">What this is not.</strong> A revenue guarantee. We can’t control your product, traffic, offer or margins. No honest agency can promise a specific return, and we won’t.</span></li>
         </ul>
         <p class="guarantee__not">Applies to The Build and the first 30 days of The Engine once the signed scope and kickoff date are confirmed. The full wording is in your proposal and in our <a href="terms.html#guarantee" style="text-decoration:underline;text-underline-offset:3px;color:#fff">terms</a>.</p>
@@ -1195,7 +1212,7 @@ def pricing_body():
       </div>
     </div>
     <div class="terms-grid reveal">
-      <div class="term"><b>01</b><h3>The audit is free</h3><p>No card, no retainer, no obligation. If the roadmap is all you need, take it and run.</p></div>
+      <div class="term"><b>01</b><h3>The audit is $297</h3><p>The full $297 is credited toward The Build if you book within 30 days. If the roadmap is all you need, take it and run.</p></div>
       <div class="term"><b>02</b><h3>Six months, then monthly</h3><p>The Engine starts with a 6-month term so flows and campaigns have time to settle and compound. After that, month to month.</p></div>
       <div class="term"><b>03</b><h3>30 days’ notice</h3><p>End The Engine after the initial term with 30 days’ written notice. No hostage tactics, no awkward call.</p></div>
       <div class="term"><b>04</b><h3>Your accounts stay yours</h3><p>We work as a collaborator. You own the platform, the data and the subscriber relationship. Platform fees are separate.</p></div>
@@ -1208,13 +1225,13 @@ def pricing_body():
     <div class="faq-intro reveal">
       <div class="eyebrow">Pricing FAQ</div>
       <h2 class="h2">Money questions, <span class="accent-text">straight answers.</span></h2>
-      <p>If something’s missing, ask before you buy. That’s what the free audit is for.</p>
+      <p>If something’s missing, ask before you buy. That’s what the Activation Audit is for.</p>
       <a class="text-link" href="mailto:{EMAIL}?subject=Pricing%20question">Ask me directly {ARROW}</a>
     </div>
     <div class="faq-list reveal" data-delay="1">
       <details class="faq-item" open>
-        <summary>Why is the audit free?</summary>
-        <div class="faq-item__body"><p>It’s the best sales call we know. We get to show how we think on your actual account; you get a roadmap that’s useful whether you hire us or not. If you take the roadmap and run it yourself, that’s a fine outcome.</p></div>
+        <summary>Why does the Activation Audit cost $297?</summary>
+        <div class="faq-item__body"><p>It’s the best sales call we know. We look inside your actual account and show you what we’d fix first, in order of what it’s worth. The full $297 is credited toward The Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that’s a fine outcome.</p></div>
       </details>
       <details class="faq-item">
         <summary>What do you need from me to start a paid engagement?</summary>
@@ -1226,7 +1243,7 @@ def pricing_body():
       </details>
       <details class="faq-item">
         <summary>Do you offer refunds?</summary>
-        <div class="faq-item__body"><p>The audit is free, so there’s nothing to refund. For paid work, the 30-day launch promise applies. Outside that, fees cover work already scheduled and delivered and are non-refundable. We’d rather fix a problem than hide behind a policy.</p></div>
+        <div class="faq-item__body"><p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days. For paid work, the 30-day launch promise applies. Outside that, fees cover work already scheduled and delivered and are non-refundable. We’d rather fix a problem than hide behind a policy.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can you guarantee inbox placement or revenue?</summary>
@@ -1245,9 +1262,9 @@ def pricing_body():
     <div class="reveal">
       <div class="eyebrow">Start here</div>
       <h2 class="h2">Know what your programme needs <span class="accent-text">before you commit.</span></h2>
-      <p>The audit is free, the roadmap is yours, and the decision stays yours. That’s the whole funnel.</p>
-      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days. The roadmap is yours, and the decision stays yours. That’s the whole funnel.</p>
+      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
+      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1349,9 +1366,9 @@ def about_body():
     <div class="reveal">
       <div class="eyebrow">Let’s find out</div>
       <h2 class="h2">See what your email is <span class="accent-text">leaving on the table.</span></h2>
-      <p>A free 20+ page activation audit and a 90-day roadmap. You’ll know what I’d fix before you decide whether to hire me.</p>
-      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Get my free audit {ARROW}</a></div>
-      <p class="source">3-5 business days. Collaborator access and an NDA. Yours to keep.</p>
+      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days, and comes with a 90-day roadmap. You’ll know what I’d fix before you decide whether to hire me.</p>
+      <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
+      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1387,7 +1404,7 @@ def write_pricing():
     faq = {
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": "Why is the audit free?", "acceptedAnswer": {"@type": "Answer", "text": "It is the best sales call we know. We get to show how we think on your actual account; you get a roadmap that is useful whether you hire us or not."}},
+            {"@type": "Question", "name": "Why does the Activation Audit cost $297?", "acceptedAnswer": {"@type": "Answer", "text": "It is the best sales call we know. We look inside your actual account and show you what we would fix first, in order of what it is worth. The full $297 is credited toward The Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that is a fine outcome."}},
             {"@type": "Question", "name": "How many clients do you take at once?", "acceptedAnswer": {"@type": "Answer", "text": "A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
             {"@type": "Question", "name": "Can you guarantee inbox placement or revenue?", "acceptedAnswer": {"@type": "Answer", "text": "No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}},
         ],
@@ -1395,14 +1412,14 @@ def write_pricing():
     extra = inner_jsonld(
         "WebPage",
         "Email marketing pricing and guarantee",
-        "Transparent email marketing pricing: free activation audit, one-time builds from $1,500, and monthly email management from $4,500.",
+        "Transparent email marketing pricing: a $297 Activation Audit credited toward The Build, The Build at $1,950 fixed, and The Engine at $3,500 per month.",
         "pricing.html",
         [("Home", "index.html"), ("Pricing", "pricing.html")],
         extra=[faq],
     )
     out = page(
-        "Email Marketing Pricing & Free Audit | Actimvated",
-        "Transparent email marketing pricing: a free 20+ page activation audit, one-time builds from $1,500, and monthly email management from $4,500.",
+        "Email Marketing Pricing & Activation Audit | Actimvated",
+        "Transparent email marketing pricing: a $297 Activation Audit credited toward The Build, The Build at $1,950 fixed, and The Engine at $3,500 per month.",
         "pricing.html", body, active="pricing", extra_head=extra)
     (ROOT / "pricing.html").write_text(out, encoding="utf-8")
     print("wrote pricing.html")
@@ -1518,19 +1535,19 @@ def write_privacy():
 
 
 def write_terms():
-    toc = [("who", "Who we are"), ("audit", "The free audit"), ("paid", "Paid engagements"), ("guarantee", "30-day launch promise"), ("client", "What we need from you"), ("results", "Results & no guarantee"), ("ownership", "Ownership & confidentiality"), ("cancel", "Cancellation"), ("liability", "Liability"), ("law", "Governing law"), ("changes", "Changes"), ("contact", "Contact")]
+    toc = [("who", "Who we are"), ("audit", "The Activation Audit"), ("paid", "Paid engagements"), ("guarantee", "30-day launch promise"), ("client", "What we need from you"), ("results", "Results & no guarantee"), ("ownership", "Ownership & confidentiality"), ("cancel", "Cancellation"), ("liability", "Liability"), ("law", "Governing law"), ("changes", "Changes"), ("contact", "Contact")]
     body = f'''
 <h2 id="who">Who we are</h2>
-<p>These terms govern your use of this website and the services provided by Actimvated, a founder-led email marketing practice operated by Timothy Olukoya in Lagos, Nigeria. By requesting an audit, booking a call or engaging us for paid work, you agree to these terms. If a signed proposal or contract says something different, the signed document wins for that engagement.</p>
+<p>These terms govern your use of this website and the services provided by Actimvated, a founder-led email marketing practice operated by Timothy Olukoya in Lagos, Nigeria. By requesting an Activation Audit, booking a call or engaging us for paid work, you agree to these terms. If a signed proposal or contract says something different, the signed document wins for that engagement.</p>
 
-<h2 id="audit">The free activation audit</h2>
-<p>The audit is provided free of charge to brands we choose to accept. It is based on the access, data and information you provide, and it is delivered as a written teardown and roadmap with a walkthrough call. The audit is general business advice, not legal, financial, tax or accounting advice. You are free to use it or not. Requesting an audit does not create an obligation to hire us, and we are not obliged to accept every request.</p>
+<h2 id="audit">The Activation Audit</h2>
+<p>The Activation Audit is $297. It is based on the access, data and information you provide, and it is delivered as a written teardown and roadmap with a walkthrough call, normally within 3 to 5 business days from receiving access. The audit is general business advice, not legal, financial, tax or accounting advice. You are free to use it or not. The $297 fee is credited in full toward The Build if you book within 30 days. Booking the Activation Audit does not create an obligation to hire us for further work, and we are not obliged to accept every request.</p>
 
 <h2 id="paid">Paid engagements</h2>
-<p>Paid work is scoped and quoted in writing before it starts. Unless your proposal says otherwise:</p>
+<p>Paid work is scoped and confirmed in writing before it starts. Unless your proposal says otherwise:</p>
 <ul>
-  <li><strong>The Build</strong> is a fixed-fee, one-time project. The fee is invoiced as set out in your proposal (normally 50% to reserve the start date and 50% before launch).</li>
-  <li><strong>The Engine</strong> is a monthly retainer with a 6-month initial term, then month to month. Monthly fees are invoiced in advance. After the initial term, either side may end it with 30 days’ written notice.</li>
+  <li><strong>The Build</strong> is a fixed-fee, one-time project at $1,950. The $297 Activation Audit fee is credited in full toward The Build if you book within 30 days, leaving $1,653 due. The fee is invoiced as set out in your proposal (normally 50% to reserve the start date and 50% before launch).</li>
+  <li><strong>The Engine</strong> is a monthly retainer at $3,500 per month with a 6-month initial term, then month to month. Monthly fees are invoiced in advance. After the initial term, either side may end it with 30 days’ written notice.</li>
   <li><strong>Custom work</strong> is quoted per project or retainer and follows the payment schedule in its proposal.</li>
 </ul>
 <p>All prices are in US dollars unless stated otherwise, and are exclusive of bank transfer charges, taxes and third-party platform fees. You pay Klaviyo or your email platform directly for your subscription and usage. We do not accept responsibility for a platform’s pricing, outages or policy changes.</p>
@@ -1541,7 +1558,7 @@ def write_terms():
   <li><strong>What we promise.</strong> If the core flows in your signed Build or Engine scope are not live within 30 days of kickoff, and the delay is caused by us, we will keep working at no additional charge until they are live.</li>
   <li><strong>What “live” means.</strong> Switched on in your email platform and receiving real customer traffic, not sitting in a draft or waiting on a sign-off we already hold.</li>
   <li><strong>When the clock pauses.</strong> While we are waiting on access, brand assets, product information, approvals or feedback from your team. It restarts when those arrive.</li>
-  <li><strong>What happens if we miss it.</strong> The remedy is continued work at no extra charge until the scoped flows are live. No cash refund is offered for the audit, fees already earned, or platform costs.</li>
+  <li><strong>What happens if we miss it.</strong> The remedy is continued work at no extra charge until the scoped flows are live. No cash refund is offered for fees already earned (including the Activation Audit) or platform costs.</li>
   <li><strong>What it is not.</strong> A revenue, deliverability or ranking guarantee. Those depend on factors outside our control.</li>
 </ul>
 
@@ -1569,8 +1586,8 @@ def write_terms():
 <h2 id="contact">Contact</h2>
 <p>Questions about these terms or a project? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 '''
-    jsonld = inner_jsonld("WebPage", "Terms and guarantee", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", [("Home", "index.html"), ("Terms", "terms.html")])
-    out = page("Terms & Guarantee | Actimvated Email", "Terms for Actimvated audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}), extra_head=jsonld)
+    jsonld = inner_jsonld("WebPage", "Terms and guarantee", "Terms for Actimvated Activation Audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", [("Home", "index.html"), ("Terms", "terms.html")])
+    out = page("Terms & Guarantee | Actimvated Email", "Terms for Actimvated Activation Audits and paid email marketing engagements, including the 30-day launch promise and its clear conditions.", "terms.html", legal_body(toc, {"h1": "Terms, without the fine-print games.", "body": body}), extra_head=jsonld)
     (ROOT / "terms.html").write_text(out, encoding="utf-8")
     print("wrote terms.html")
 
@@ -1583,10 +1600,10 @@ def contact_body():
   <div class="shell">
     <div class="page-hero__grid">
       <div>
-        <div class="eyebrow">Free activation audit</div>
+        <div class="eyebrow">Activation Audit · $297</div>
         <h1>Tell me what’s <span class="accent-text">leaking.</span></h1>
       </div>
-      <p class="lead">Five fields, two minutes. I’ll reply within one business day with a straight answer on whether the audit is a fit.</p>
+      <p class="lead">Five fields, two minutes. I’ll reply within one business day with a straight answer on fit, what access I need and the next step to book the $297 Activation Audit.</p>
     </div>
   </div>
 </section>
@@ -1600,7 +1617,7 @@ def contact_body():
       <div class="contact-steps">
         <div class="contact-step"><b>01</b><div><strong>I reply within one business day.</strong><span>With a straight answer on fit and the next step.</span></div></div>
         <div class="contact-step"><b>02</b><div><strong>We sign an NDA and get access.</strong><span>Collaborator access to your email platform and read access to store data. Nothing else.</span></div></div>
-        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3-5 business days.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough.</span></div></div>
+        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3-5 business days from access.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough. $297, credited in full toward The Build if you book within 30 days.</span></div></div>
         <div class="contact-step"><b>04</b><div><strong>You decide.</strong><span>Take the roadmap and run, or we scope the build together. No pressure either way.</span></div></div>
       </div>
       <p class="contact-direct">Prefer email? <a href="mailto:{EMAIL}?subject=Activation%20audit%20question">{EMAIL}</a>. I read it myself.</p>
@@ -1615,8 +1632,8 @@ def contact_body():
 
       <div class="form-head">
         <div>
-          <h2 class="h2">Request your audit</h2>
-          <p>No card. No obligation. No newsletter.</p>
+          <h2 class="h2">Request the Activation Audit</h2>
+          <p>$297, credited in full toward The Build if you book within 30 days. No newsletter.</p>
         </div>
         <span class="form-badge">Reply in 1 business day</span>
       </div>
@@ -1689,14 +1706,14 @@ def write_contact():
     body = contact_body()
     jsonld = inner_jsonld(
         "ContactPage",
-        "Request a free email activation audit",
-        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, NDA included.",
+        "Book an Email Activation Audit",
+        "Request the $297 Activation Audit for your ecommerce store. Credited toward The Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
         "contact.html",
         [("Home", "index.html"), ("Contact", "contact.html")],
     )
     out = page(
-        "Request a Free Email Activation Audit | Actimvated",
-        "Request a free 20+ page email activation audit for your ecommerce store. Reply within one business day, audit in 3-5 business days, NDA included.",
+        "Book an Email Activation Audit | Actimvated",
+        "Request the $297 Activation Audit for your ecommerce store. Credited toward The Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
         "contact.html", body, extra_head=jsonld)
     (ROOT / "contact.html").write_text(out, encoding="utf-8")
     print("wrote contact.html")
@@ -1718,8 +1735,8 @@ def thank_you_body():
   <div class="shell">
     <div class="next-grid reveal">
       <div class="next-step"><b>01</b><h3>I read it myself.</h3><p>Within one business day you get a straight reply: fit, questions, next step. No automated sequence.</p></div>
-      <div class="next-step"><b>02</b><h3>We sign an NDA and get access.</h3><p>If the audit is a fit, I send a short NDA and ask for collaborator access to your email platform and store data.</p></div>
-      <div class="next-step"><b>03</b><h3>Your audit lands in 3-5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep.</p></div>
+      <div class="next-step"><b>02</b><h3>We sign an NDA and get access.</h3><p>If it’s a fit, I send a short NDA, confirm the $297 Activation Audit and ask for collaborator access to your email platform and store data.</p></div>
+      <div class="next-step"><b>03</b><h3>Your audit lands in 3-5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep. The $297 is credited in full toward The Build if you book within 30 days.</p></div>
     </div>
     <div class="cta-row" style="margin-top:40px">
       <a class="btn btn--primary" href="work.html">Read a case study while you wait {ARROW}</a>

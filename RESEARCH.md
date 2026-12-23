@@ -86,13 +86,16 @@ Full images are 720px wide WebP files (`assets/img/work-{slug}-full.webp?v=6`), 
 
 The gallery and dialog say: "A mix of client emails and self-initiated concepts." Do not remove that until Timothy confirms which pieces are paid client work.
 
-## 4. Offers, pricing and guarantee
+## 4. Offers, pricing and guarantee (updated 23 Dec 2026)
 
-- **Free Email Activation Audit:** 20+ page PDF, 90-day roadmap, 30-minute walkthrough, 3-5 business days, collaborator access + NDA, yours to keep. Combines YOCTO's audit/gameplan with Sticky's audit-first funnel and Magnet Monster's 90-day roadmap hook.
-- **The Build: from $1,500 one-time.** Three core flows, signup form, one campaign template, copy/design/build, 2-3 weeks, two revision rounds, 30 days support. Anchors to the founder's existing $1,500-$1,800 Contra project pricing and Sticky's $1,500 deep-dive level.
-- **The Engine: from $4,500/month, 6-month minimum, then monthly.** Up to 12 campaigns/month, flow optimisation, deliverability monitoring, monthly report + biweekly working calls. Follows Sticky's published structure ("Retainers from $4,500 a month. Six-month minimum, then month to month with 30 days notice") while keeping scope realistic for a founder-led agency. It is above the existing $1,500/month Contra retainer; confirm before launch.
-- **Custom: quoted after audit.** Migrations, deliverability rescues, launches, extra capacity.
-- **30-day launch promise (our own, not Stimulate's):** if core flows in a signed Build or Engine scope are not live within 30 days of kickoff due to our delay, we keep working at no extra charge until they are live. Clock pauses for missing access/assets/approvals. Remedy is extra work, not a cash refund. Explicitly not a revenue guarantee.
+The supplied patch `actimvated-site-patch-2026-12-23.md` replaced the launch ladder after the first five agency emails were sent. It is the current source of truth for price and offer copy.
+
+- **Activation Audit: $297.** A 20+ page PDF teardown and 90-day roadmap with a 30-minute walkthrough, delivered in 3 to 5 business days from access, collaborator access + NDA, yours to keep. The full $297 is credited toward The Build if booked within 30 days. It replaces the old free 20+ page audit, which gave away the paid product and left agency partners no margin story. The paid audit can sit alongside a free leak check for agencies.
+- **The Build: $1,950 fixed, one-time.** Three core flows built (welcome, cart/checkout, post-purchase), signup form and one campaign template, copy/design/build, 2-3 weeks, two revision rounds, 30 days support. If the Activation Audit came first and The Build follows within 30 days, $1,653 is due after the $297 audit credit.
+- **The Engine: $3,500 per month, 6-month minimum, then monthly.** Up to 12 campaigns/month, flow optimisation and new flows as scope allows, deliverability and list-health monitoring, monthly report + biweekly working calls, reply within one business day.
+- **Custom: quoted after audit.** Migrations, deliverability rescues, launches, extra campaign capacity, data projects, training. No public fixed price.
+- **Agency partner route (new):** a stone strip on the homepage between the pricing section and FAQ: "For agencies" / "Email, handled under your brand.", white-label or referral delivery, a free leak check on one client store, and an "Ask about partner work" mailto button (`subject=Partner%20work`). This is the only remaining free offer and is explicitly agency-only, not a free full audit for brands.
+- **30-day launch promise (our own, not Stimulate's):** unchanged; applies to The Build and the first 30 days of The Engine once signed scope and kickoff are confirmed. Clock pauses for missing access/assets/approvals. Remedy is extra work, not a cash refund. Explicitly not a revenue guarantee.
 
 ## 5. Claims deliberately avoided
 
@@ -101,13 +104,13 @@ The gallery and dialog say: "A mix of client emails and self-initiated concepts.
 - Hero headline is exactly two lines: "Ads bring active income." and "Email makes it passive." Services copy qualifies the positioning line: "No 'passive income' fairy tales, just the unglamorous flows and campaigns that keep sending, testing and earning."
 - No revenue guarantee; every case has a source line.
 - No fake scarcity; copy says "a small number of brands at a time".
-- No third-party tracking or ad pixels.
+- No third-party tracking or ad pixels. The offer ladder on the site comes from the 23 Dec 2026 client patch: no "From" prices, no free full audit, only the agency-specific free leak check remains.
 
 ## 6. Open items before/after launch
 
 1. **Hosting and DNS: DONE 17 Dec 2026.** Deployed to GitHub Pages at `Actimvate/email.actimvated.com`; proxied Cloudflare CNAME `email` -> `actimvate.github.io`; HTTPS via Cloudflare; HTTP redirects to HTTPS; GitHub custom domain verified.
 2. **Form activation:** the contact form posts to FormSubmit `tim@actimvated.com`. Submit once on the live site and click the confirmation email.
-3. **Pricing confirmation:** confirm $1,500 Build, $4,500/month Engine and the 6-month minimum are the numbers to honour.
+3. **Pricing confirmation: DONE 23 Dec 2026.** The client patch set the live ladder: Activation Audit $297 (credited in full toward The Build if booked within 30 days), The Build $1,950 fixed ($1,653 due after the audit credit), The Engine $3,500 per month with a 6-month minimum. See sections 4 and 8.
 4. **Design labels:** confirm which gallery pieces were paid client work vs self-initiated concepts so per-card tags can replace the blanket note.
 5. **Publisher permission:** optional; if Travis gives written permission for naming and metrics, the anonymised case can be upgraded. Never publish MailerLite screenshots with personal data.
 6. **Legal review:** privacy and terms are plain-language drafts covering FormSubmit, no analytics/cookies, and Nigerian governing law. Get them reviewed before relying on them.
@@ -122,7 +125,7 @@ The gallery and dialog say: "A mix of client emails and self-initiated concepts.
 - Hero: `srcset` 360w/600w WebPs with `sizes` tuned to the three columns. Only the first image in each column is eager (3 total, `fetchpriority="low"`). The other six use a ratio-preserving SVG placeholder and swap to real sources on the first scroll; the third image in each column remains native-lazy until the track needs it.
 - Work rail and grid: 560w card WebPs (904KB total vs 1,665KB for fulls) load through one IntersectionObserver with `rootMargin: 400px 0px`; the dialog and CTA still load the 720w fulls. All 8 cards used to be native-lazy, which on a 390px viewport fetched four fulls (~750KB) before the work section was visible.
 - Trust logos: trimmed transparent WebPs (99KB total for 9 logos) loaded eagerly with `fetchpriority="low"` so no logo is blank when the marquee reaches it; the marquee animation only starts when the band is within 5% of the viewport, so it costs nothing during initial load.
-- Cache busting: `?v=6` across CSS, JS, page images and fulls; hero/card/logo files have unique names.
+- Cache busting: CSS moved to `?v=7` for the 23 Dec partner-strip rules; JS, page images and fulls carry `?v=6`; hero/card/logo files have unique names.
 
 ### Measured results
 - Live baseline Lighthouse mobile (before): Performance 66, FCP 2.7s, LCP 3.4s, Speed Index 7.6s, TBT 560ms, total 1,957KiB. Resource table: ~1.84MB images (eight 110-356KB fulls plus hero repeats), two font transfers, 132KB header mark.
@@ -131,10 +134,39 @@ The gallery and dialog say: "A mix of client emails and self-initiated concepts.
 - LCP remains the hero lead paragraph; under simulated 4x CPU throttling its paint waits on first layout of the full page. `content-visibility: auto` on `.section` was tested and cut layout time, but broke in-page anchor offsets (#services, #faq, #design, #audit) even after an anchor correction script, so it was removed to keep anchor navigation exact (hash targets land at 112px). The remaining LCP lever is the Cloudflare edge HTML cache/TTFB and real-device rendering.
 
 ### SEO changes
-- Metadata: unique title (33-56 chars) and description (103-153 chars) per page; home description trimmed from 164 to 153 chars, Work/Pricing/About/Contact titles and descriptions rewritten to match page intent and stay ?153 chars; canonical, theme-color and one robots meta per page.
+- Metadata: unique title (33-56 chars) and description (95-155 chars) per page; home description trimmed from 164 to 153 chars at revision 5 and updated for the 23 Dec offer patch, Work/Pricing/About/Contact titles and descriptions rewritten to match page intent and stay 95-155 chars; canonical, theme-color and one robots meta per page.
 - Robots: `page()` now takes a single `robots` argument; fixed duplicate/conflicting robots tags on Thank-you, Privacy and 404. Thank-you and 404 are single `noindex, follow`; Privacy and Terms are indexable.
 - Social: added `og:image:type`, `og:image:alt`, `twitter:image:alt`.
 - Structured data (valid JSON, no invented ratings or reviews): home keeps Organization/ProfessionalService + WebSite + FAQPage; Work adds CollectionPage + BreadcrumbList + ItemList (4 case studies linking to `#uk`, `#ppe`, `#canada`, `#publisher`); Pricing replaces its bare FAQ script with a `@graph` of WebPage + BreadcrumbList + FAQPage (same 3 Q&As as the visible FAQ); About adds AboutPage + BreadcrumbList + Person (Timothy Olukoya, founder, Contra and LinkedIn sameAs); Contact adds ContactPage + BreadcrumbList; Privacy and Terms add WebPage + BreadcrumbList.
 - Headings: 404 now has an H1 (was H2); every page has exactly one H1.
-- Sitemap: lastmod moved to 2026-12-18; still excludes thank-you and 404. Robots.txt still allows everything except `/thank-you.html` and points to the sitemap.
-- Images: hero decorative images use empty alt inside the labelled hero gallery; work cards keep descriptive alt; trust logos have brand-name alt; duplicate marquee group is `aria-hidden`.`
+- Sitemap: lastmod moved to 2026-12-23 in the offer patch (was 2026-12-18); still excludes thank-you and 404. Robots.txt still allows everything except `/thank-you.html` and points to the sitemap.
+- Images: hero decorative images use empty alt inside the labelled hero gallery; work cards keep descriptive alt; trust logos have brand-name alt; duplicate marquee group is `aria-hidden`.
+
+## 8. Offer-ladder patch (23 Dec 2026)
+
+Source: `actimvated-site-patch-2026-12-23.md`, supplied by the client after five agency emails went out. The live site previously offered a free 20+ page audit, Build from $1,500 and Engine from $4,500/month; the patch aligns the site with the ladder Tim is actually selling.
+
+### Changes shipped
+- Hero proof band: `$297` / The activation audit / "Credited in full toward The Build".
+- Every audit CTA: "Book my activation audit" (header, mobile nav, hero, leak section, process, pricing cards, work, About, pricing CTA, 404, footer). Contact submit stays "Send my audit request" because the form is a request, not payment.
+- Supporting notes: "$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together."; shorter variants keep the same first two sentences plus section-specific tail.
+- Process step 01: "Activation Audit, $297" plus the credit sentence "The full $297 is credited toward The Build if you proceed within 30 days, so you do not pay twice."
+- Pricing preview intro: "Every engagement starts with the Activation Audit. It is $297, and the full amount is credited toward The Build if you book within 30 days."
+- Build card: `$1,950 fixed` + `$1,653 due after your audit credit` (home and pricing). Engine card: `$3,500` + `Per month · 6-month minimum, then monthly` (home and pricing).
+- FAQ Q1: "What exactly do I get in the Activation Audit?" with "It is $297, credited in full toward The Build if you book within 30 days." added to the answer (visible copy and FAQPage JSON-LD on home). Pricing FAQ updated to "Why does the Activation Audit cost $297?", refunds answer updated, pricing intro/terms/guarantee refund sentence aligned, pricing CTA updated.
+- Closing CTA: "Get the Activation Audit and a roadmap that is yours to keep. It is $297, credited in full toward The Build if you decide to go ahead within 30 days. ..." plus new supporting note. Work, About and pricing CTAs use the same ladder.
+- Contact page: eyebrow "Activation Audit · $297", lead mentions the $297 Activation Audit, form heading "Request the Activation Audit" with the credit line, "No card / No obligation" removed, step 03 mentions delivery from access and the credit. Contact title/meta/JSON-LD updated. Thank-you and Terms step/legal copy updated.
+- Terms page: TOC label "The Activation Audit"; section rewritten for the paid $297 audit, 3 to 5 business days from access, credit in full toward The Build within 30 days and no obligation to hire; "Paid engagements" lists Build $1,950 fixed / $1,653 after credit and Engine $3,500 per month with 6-month minimum; guarantee refund sentence updated; JSON-LD/page description updated; "Last updated" now 23 December 2026.
+- Agency partner strip added to the homepage between `#pricing` and `#faq`: stone background (`--stone`), two-column shell grid at ≥900px, header/lead left, body/CTA right, centre-aligned; copy exactly from the patch ("For agencies", "Email, handled under your brand.", white-label/referral paragraph, "Ask about partner work" button linking to `mailto:tim@actimvated.com?subject=Partner%20work`). CSS added under Partner strip; stylesheet cache version bumped to `?v=7`.
+- Metadata and schema: home/contact/pricing titles and descriptions updated (0 "free audit"); pricing JSON-LD FAQ updated; home FAQ JSON-LD updated; sitemap lastmod 2026-12-23; no em/en dashes introduced.
+
+### Checks run
+- All 9 generated pages: 0 matches for "free audit", "$0", "$1,500", "$4,500" (case-insensitive). Remaining "free" uses are only the agency free leak check, a free US print mention inside the publisher case study, the publisher account's free-plan status, the Lumya email's free gift alt text and "free to use [the audit advice] or not" in the Terms.
+- Required copy present: `$297`, `$1,950 fixed`, `$1,653 due after your audit credit`, `$3,500`, partner strip copy, FAQs, step 01, closing CTA. Pricing page contains no "free".
+- axe-core WCAG 2.0/2.1 A+AA: 0 violations on all 9 pages, 1440x900 and 390x844; no console errors or failed requests; 0 horizontal overflow at 375, 390, 768, 900, 1024, 1099, 1100, 1200, 1280, 1366, 1440, 1600 and 1920px; anchors land at 112px; rail, dialog and form validation still pass.
+- Partner strip measurements: 1440px 404px tall, heading left 56-527px, body 824-1384px, CTA 236x50px; 375px 573px tall, content 20-355px, zero overflow; 1920px shell centred 296-1624px.
+- Meta descriptions 95-155 chars and titles 33-56 chars on all pages; one H1 per page; JSON-LD parses; sitemap has 2026-12-23 lastmod.
+- Not done: audit billing/collection mechanism (no payment provider connected), legal review of the revised paid-audit terms, and FormSubmit inbox confirmation remain open.
+
+### Legal note
+Terms now state the Activation Audit is $297, delivered in 3 to 5 business days from access, credited in full toward The Build within 30 days, and that fees for work scheduled and delivered are non-refundable outside the 30-day launch promise. This matches the patch without inventing a separate audit refund policy; a lawyer should review before relying on it.`

@@ -1009,6 +1009,19 @@ h1, .display {
 .pricing-note { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .pricing-note a { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 
+/* ---------- Partner strip ---------- */
+.partner-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 64px; }
+.partner-strip__grid { display: grid; gap: 24px; }
+.partner-strip__lead .h2 { margin-top: 16px; max-width: 14ch; }
+.partner-strip__body { max-width: 560px; }
+.partner-strip__body .lead { max-width: 52ch; }
+.partner-strip__body .cta-row { margin-top: 28px; justify-content: flex-start; }
+@media (min-width: 900px) {
+  .partner-strip { padding-block: 88px; }
+  .partner-strip__grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 72px; align-items: center; }
+  .partner-strip__body { justify-self: end; width: 100%; }
+}
+
 /* ---------- FAQ ---------- */
 .faq-grid { display: grid; gap: 28px; }
 @media (min-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr); gap: 72px; align-items: start; } }
