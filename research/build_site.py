@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://email.actimvated.com"
 EMAIL = "tim@actimvated.com"
-UPDATED = "23 December 2026"
+UPDATED = "26 December 2026"
 
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
@@ -96,6 +96,69 @@ def trust_band():
     </div>
   </div>
 </section>'''
+
+
+SMALL_STORE_ANSWER = "Then we size the work to your store. Smaller stores usually start with a Starter Build at $950 or Engine Lite at $1,250 a month. Stores with an in-house person often start with Advisory at $497 a month. Payment plans are available on Builds, and the Engine initial term is matched to your store, with a pause option instead of cancellation. If none of the options fit exactly, tell us your stage after the audit and we will scope the version that does. We would rather fit the work to your store than lose you to a package that was the wrong shape."
+NO_CAP_ANSWER = "No. There is no client cap. The Build, The Engine and the advisory options are sized for different store stages, so you do not have to wait for a slot or squeeze into a package built for a bigger store."
+
+
+def pricing_cards(mode="page"):
+    build_foot = (
+        f'<a class="text-link" href="pricing.html#plans">See what’s included {ARROW}</a>'
+        if mode == "home"
+        else f'<a class="text-link" href="contact.html">Book my activation audit {ARROW}</a>'
+    )
+    return f'''<div class="plans">
+      <article class="plan reveal">
+        <span class="plan__tag">One-time</span>
+        <h3 class="plan__name">The Build</h3>
+        <div class="plan__price">From $950</div>
+        <p class="plan__tiers">Starter $950 · Core $1,950 · Growth $3,500</p>
+        <p class="plan__desc">For stores with no flows, or a foundation that needs fixing before campaigns can work. We size the Build to your store, so you never pay for scope you do not need yet.</p>
+        <ul class="plan__list">
+          <li>{CHECK}<span><strong>Starter:</strong> signup capture, welcome and abandoned cart flows</span></li>
+          <li>{CHECK}<span><strong>Core:</strong> welcome, cart and checkout, browse, post-purchase and winback foundations, plus segmentation and deliverability setup</span></li>
+          <li>{CHECK}<span><strong>Growth:</strong> the full flow suite, campaign calendar, SMS where it fits, and a 30-day optimisation window</span></li>
+          <li>{CHECK}<span>Your $297 audit fee comes off whichever Build you choose</span></li>
+        </ul>
+        <div class="plan__foot">{build_foot}</div>
+      </article>
+      <article class="plan plan--featured reveal" data-delay="1">
+        <div class="plan__tags"><span class="plan__tag">Recommended</span><span class="plan__tag plan__tag--quiet">Monthly</span></div>
+        <h3 class="plan__name">The Engine</h3>
+        <div class="plan__price">From $1,250<small>per month</small></div>
+        <p class="plan__tiers">Lite $1,250 · Core $3,500 · Growth $5,500</p>
+        <p class="plan__desc">For stores ready to send consistently and improve every month, at a level that fits your revenue today. Start where you are. Move up when the numbers say so.</p>
+        <ul class="plan__list">
+          <li>{CHECK}<span><strong>Lite:</strong> 4 campaigns a month, flow optimisation and monthly reporting</span></li>
+          <li>{CHECK}<span><strong>Core:</strong> campaigns, flows, testing and reporting for established stores</span></li>
+          <li>{CHECK}<span><strong>Growth:</strong> higher campaign volume, SMS, structured testing and faster turnaround</span></li>
+          <li>{CHECK}<span>Initial term matched to your store, with a pause option instead of cancellation</span></li>
+        </ul>
+        <div class="plan__foot"><a class="btn btn--light btn--sm" href="contact.html">Book my activation audit {ARROW}</a></div>
+      </article>
+      <article class="plan reveal" data-delay="2">
+        <span class="plan__tag">Flexible</span>
+        <h3 class="plan__name">Advisory and single fixes</h3>
+        <div class="plan__price">From $450</div>
+        <p class="plan__tiers">Single Flow Fix $450 to $750 · Advisory $497 per month</p>
+        <p class="plan__desc">Already have someone in-house, or one broken flow that needs repairing properly? Start small, fix the leak, and grow into a Build or Engine when it suits you.</p>
+        <ul class="plan__list">
+          <li>{CHECK}<span><strong>Single Flow Fix:</strong> one flow rebuilt and QA tested, fixed price agreed before we start</span></li>
+          <li>{CHECK}<span><strong>Advisory:</strong> strategy, QA and a monthly plan for your in-house person</span></li>
+          <li>{CHECK}<span>Custom scope for migrations, deliverability rescues, multi-store and multi-language programmes, quoted after your audit</span></li>
+          <li>{CHECK}<span>If none of these fit your store exactly, tell us your stage and we will scope the version that does</span></li>
+        </ul>
+        <div class="plan__foot"><a class="text-link" href="contact.html">Tell me what you need {ARROW}</a></div>
+      </article>
+    </div>'''
+
+
+def pricing_note():
+    return f'''<div class="pricing-note reveal">
+      <p class="pricing-note__close">No store should lose revenue because the package was the wrong shape. If price is the only thing in the way, <a href="contact.html">talk to us</a>. There is a version of this that fits.</p>
+      <p class="small muted" style="margin:0;max-width:78ch">The Activation Audit is $297, credited in full toward your Build if you book within 30 days. All prices are in USD and separate from platform fees, which are billed to you by Klaviyo or your email platform. Build levels are Starter $950, Core $1,950 and Growth $3,500. Engine levels are Lite $1,250, Core $3,500 and Growth $5,500 per month; the initial term is matched to your store, with a pause option instead of cancellation. Payment plans are available on Builds. Extra campaigns, flows or custom scope are quoted before work starts. <a href="pricing.html#guarantee">Read the 30-day launch promise and its terms.</a></p>
+    </div>'''
 
 
 def partner_strip():
@@ -224,7 +287,7 @@ def header(active=""):
   </nav>
   <div class="mobile-nav__foot">
     <a class="btn btn--accent btn--block" href="contact.html">Book my activation audit {ARROW}</a>
-    <p>$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep.</p>
+    <p>$297, credited in full toward your Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep.</p>
   </div>
 </div>'''
 
@@ -314,7 +377,7 @@ def page(title, desc, canonical, body, active="", og_image="assets/img/og-image-
   <meta name="twitter:image" content="{SITE}/{og_image}">
   <meta name="twitter:image:alt" content="Actimvated Email: email marketing that turns paid traffic into repeat revenue.">
   <link rel="preload" href="assets/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
   {extra_head}
 </head>
 <body{f' class="{body_class}"' if body_class else ''}>
@@ -360,7 +423,7 @@ def home_body():
           <a class="btn btn--accent" href="contact.html">Book my activation audit {ARROW}</a>
           <a class="text-link" href="#work">See the work {ARROW}</a>
         </div>
-        <p class="hero-note">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
+        <p class="hero-note">Start with a free leak check, or the Activation Audit at $297, credited in full toward your Build if you book within 30 days. Options sized to your store, from a single flow fix to a full monthly Engine. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
         <div class="hero-platforms"><span>Klaviyo</span><span>MailerLite</span><span>Kit</span><span>Omnisend</span></div>
       </div>
 
@@ -381,7 +444,7 @@ def home_body():
       <div class="stat-item"><div class="stat-item__figure tnum">4.4×</div><div class="stat-item__label">Email revenue in 29 days</div><div class="stat-item__source">UK store · £1,049 → £4,594</div></div>
       <div class="stat-item"><div class="stat-item__figure tnum">20 → 91</div><div class="stat-item__label">Sender score in 29 days</div><div class="stat-item__source">PPE ecommerce brand · name withheld</div></div>
       <div class="stat-item"><div class="stat-item__figure tnum">41.1%</div><div class="stat-item__label">Open rate across 1.62M emails</div><div class="stat-item__source">Six-title publisher · Jan-Oct 2026</div></div>
-      <div class="stat-item"><div class="stat-item__figure tnum">$297</div><div class="stat-item__label">The activation audit</div><div class="stat-item__source">Credited in full toward The Build</div></div>
+      <div class="stat-item"><div class="stat-item__figure tnum">$297</div><div class="stat-item__label">The activation audit</div><div class="stat-item__source">Credited in full toward your Build</div></div>
     </div>
   </div>
 </section>
@@ -615,14 +678,14 @@ def home_body():
       </div>
     </div>
     <div class="process-grid reveal">
-      <article class="step"><span class="step__num">01</span><h3>Activation Audit, $297</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture. The full $297 is credited toward The Build if you proceed within 30 days, so you do not pay twice.</p><span class="step__tag">3-5 business days</span></article>
+      <article class="step"><span class="step__num">01</span><h3>Activation Audit, $297</h3><p>A 20+ page teardown of your flows, campaigns, deliverability, list health and signup capture. The full $297 is credited toward whichever Build suits your store if you proceed within 30 days, so you do not pay twice.</p><span class="step__tag">3-5 business days</span></article>
       <article class="step"><span class="step__num">02</span><h3>Your 90-day roadmap</h3><p>Every finding ranked by revenue impact, with the fix, the owner and the order. Yours to keep, whether you hire us or not.</p><span class="step__tag">Yours to keep</span></article>
       <article class="step"><span class="step__num">03</span><h3>Build and launch</h3><p>We write, design, build and QA the flows and campaigns in your platform. First core flows live within 30 days.</p><span class="step__tag">First flows live in 30 days*</span></article>
       <article class="step"><span class="step__num">04</span><h3>Test and compound</h3><p>Monthly reporting and a standing test queue. We keep what works, kill what doesn’t and tell you why.</p><span class="step__tag">Every month</span></article>
     </div>
     <div class="process-foot reveal">
       <a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a>
-      <span class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. *On The Build and The Engine, provided access, assets and approvals arrive on time. <a href="pricing.html#guarantee">See the 30-day launch promise</a>.</span>
+      <span class="source">$297, credited in full toward your Build if you book within 30 days. Builds from $950 and Engine plans from $1,250 a month, sized to your store. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. *On The Build and The Engine, provided access, assets and approvals arrive on time. <a href="pricing.html#guarantee">See the 30-day launch promise</a>.</span>
     </div>
   </div>
 </section>
@@ -632,52 +695,13 @@ def home_body():
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Pricing</div>
-        <h2 class="h2">Clear scope. <span class="accent-text">Clear price.</span></h2>
-        <p class="lead">Every engagement starts with the Activation Audit. It is $297, and the full amount is credited toward The Build if you book within 30 days. Then you choose: a one-time build, a monthly engine, or a custom project. No packages you can’t understand.</p>
+        <h2 class="h2">A suitable option at <span class="accent-text">every store size.</span></h2>
+        <p class="lead">Every store is at a different stage, so there is no single package you have to fit into. Every engagement starts with the Activation Audit at $297, credited in full toward your Build if you book within 30 days. Then choose the Build and Engine level that suits your store today, and move up as you grow. Payment plans are available.</p>
       </div>
       <div class="section-head__aside"><a class="text-link" href="pricing.html">Full pricing and terms {ARROW}</a></div>
     </div>
-    <div class="plans">
-      <article class="plan reveal">
-        <span class="plan__tag">One-time</span>
-        <h3 class="plan__name">The Build</h3>
-        <div class="plan__price">$1,950 fixed<small>$1,653 due after your audit credit</small></div>
-        <p class="plan__desc">For stores with no flows, or a foundation that needs fixing before campaigns can work.</p>
-        <ul class="plan__list">
-          <li>{CHECK}<span>Core flows built: welcome, cart/checkout, post-purchase</span></li>
-          <li>{CHECK}<span>Signup form and one campaign template</span></li>
-          <li>{CHECK}<span>Delivered in 2-3 weeks, plus 30 days of support</span></li>
-        </ul>
-        <div class="plan__foot"><a class="text-link" href="pricing.html#plans">See what’s included {ARROW}</a></div>
-      </article>
-      <article class="plan plan--featured reveal" data-delay="1">
-        <span class="plan__tag">Recommended</span>
-        <h3 class="plan__name">The Engine</h3>
-        <div class="plan__price">$3,500<small>Per month · 6-month minimum, then monthly</small></div>
-        <p class="plan__desc">For stores ready to send consistently, improve every month and stop treating email as an afterthought.</p>
-        <ul class="plan__list">
-          <li>{CHECK}<span>Everything in The Build, live and optimised</span></li>
-          <li>{CHECK}<span>Up to 12 campaigns a month: plan, copy, design, build</span></li>
-          <li>{CHECK}<span>Deliverability monitoring, monthly report and biweekly calls</span></li>
-        </ul>
-        <div class="plan__foot"><a class="btn btn--light btn--sm" href="contact.html">Book my activation audit {ARROW}</a></div>
-      </article>
-      <article class="plan reveal" data-delay="2">
-        <span class="plan__tag">Quoted after audit</span>
-        <h3 class="plan__name">Custom</h3>
-        <div class="plan__price">Let’s scope it<small>Projects, migrations, rescue work</small></div>
-        <p class="plan__desc">For platform migrations, deliverability rescues, launches or a scope that doesn’t fit a box.</p>
-        <ul class="plan__list">
-          <li>{CHECK}<span>Klaviyo migrations and rebuilds</span></li>
-          <li>{CHECK}<span>Deliverability and list recovery sprints</span></li>
-          <li>{CHECK}<span>Extra campaign capacity for launches</span></li>
-        </ul>
-        <div class="plan__foot"><a class="text-link" href="contact.html">Tell me what you need {ARROW}</a></div>
-      </article>
-    </div>
-    <div class="pricing-note reveal">
-      <p style="margin:0;max-width:62ch">Platform fees are billed to you by Klaviyo or your email platform and stay in your name. <a href="pricing.html#guarantee">Read the 30-day launch promise and its terms.</a></p>
-    </div>
+    {pricing_cards("home")}
+    {pricing_note()}
   </div>
 </section>
 
@@ -694,7 +718,11 @@ def home_body():
     <div class="faq-list reveal" data-delay="1">
       <details class="faq-item" open>
         <summary>What exactly do I get in the Activation Audit?</summary>
-        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome. It is $297, credited in full toward The Build if you book within 30 days.</p></div>
+        <div class="faq-item__body"><p>A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers your flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation. Every finding is ranked by what we’d fix first and why. We walk you through it on a 30-minute call.</p><p>It’s yours to keep. If you want to take the roadmap and run it yourself, that’s a fine outcome. It is $297, credited in full toward your Build if you book within 30 days.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What if my store is small, or the packages do not fit?</summary>
+        <div class="faq-item__body"><p>Then we size the work to your store. Smaller stores usually start with a Starter Build at $950 or Engine Lite at $1,250 a month. Stores with an in-house person often start with Advisory at $497 a month. Payment plans are available on Builds, and the Engine initial term is matched to your store, with a pause option instead of cancellation. If none of the options fit exactly, tell us your stage after the audit and we will scope the version that does. We would rather fit the work to your store than lose you to a package that was the wrong shape.</p></div>
       </details>
       <details class="faq-item">
         <summary>What access do you need?</summary>
@@ -725,9 +753,9 @@ def home_body():
     <div class="reveal">
       <div class="eyebrow">One last thing</div>
       <h2 class="h2">Your next sale is already on your list. <span class="accent-text">Let’s go and find it.</span></h2>
-      <p>Get the Activation Audit and a roadmap that is yours to keep. It is $297, credited in full toward The Build if you decide to go ahead within 30 days. If you want us to build it, you’ll know exactly what that costs before you decide.</p>
+      <p>Get the Activation Audit and a roadmap that is yours to keep. It is $297, credited in full toward your Build if you decide to go ahead within 30 days. Builds start at $950 and Engine plans at $1,250 a month, and you will know exactly what your option costs before you decide.</p>
       <div class="cta-row"><a class="btn btn--accent" href="contact.html">Book my activation audit {ARROW}</a></div>
-      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. No newsletter. No follow-up sequence.</p>
+      <p class="source">$297, credited in full toward your Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together. No newsletter. No follow-up sequence.</p>
     </div>
     <div class="big-cta__next reveal" data-delay="1">
       <div class="big-cta__step"><b>01</b><span>Tell me about your store. Two minutes.</span></div>
@@ -747,7 +775,8 @@ def write_home():
 {"@type":["Organization","ProfessionalService"],"@id":"https://email.actimvated.com/#org","name":"Actimvated","url":"https://email.actimvated.com/","logo":"https://email.actimvated.com/assets/img/apple-touch-icon.png","image":"https://email.actimvated.com/assets/img/og-image-v4.jpg","email":"tim@actimvated.com","founder":{"@type":"Person","name":"Timothy Olukoya","url":"https://contra.com/timolukoya"},"description":"Email marketing agency for ecommerce brands. Klaviyo flows, campaigns, deliverability and lifecycle strategy.","areaServed":"Worldwide","sameAs":["https://contra.com/timolukoya","https://www.linkedin.com/in/olukoyatimothy"]},
 {"@type":"WebSite","@id":"https://email.actimvated.com/#website","url":"https://email.actimvated.com/","name":"Actimvated Email","publisher":{"@id":"https://email.actimvated.com/#org"},"inLanguage":"en"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What exactly do I get in the Activation Audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep. It is $297, credited in full toward The Build if you book within 30 days."}},
+{"@type":"Question","name":"What exactly do I get in the Activation Audit?","acceptedAnswer":{"@type":"Answer","text":"A 20+ page PDF and a 90-day roadmap, delivered in 3-5 business days. It covers flows, recent campaigns, deliverability and domain setup, list health, signup capture and segmentation, ranked by what to fix first. It is yours to keep. It is $297, credited in full toward your Build if you book within 30 days."}},
+{"@type":"Question","name":"What if my store is small, or the packages do not fit?","acceptedAnswer":{"@type":"Answer","text":"Then we size the work to your store. Smaller stores usually start with a Starter Build at $950 or Engine Lite at $1,250 a month. Stores with an in-house person often start with Advisory at $497 a month. Payment plans are available on Builds, and the Engine initial term is matched to your store, with a pause option instead of cancellation. If none of the options fit exactly, tell us your stage after the audit and we will scope the version that does. We would rather fit the work to your store than lose you to a package that was the wrong shape."}},
 {"@type":"Question","name":"What access do you need?","acceptedAnswer":{"@type":"Answer","text":"Collaborator or manager access to your email platform, plus read access to your store order and product data. No theme edits or code changes during the audit. We sign an NDA before anything is shared."}},
 {"@type":"Question","name":"How quickly will I see results?","acceptedAnswer":{"@type":"Answer","text":"Some fixes show up in the next few sends. Flows compound over 60-90 days as they gather data. We do not promise a specific revenue number by a specific date."}},
 {"@type":"Question","name":"Do you guarantee revenue?","acceptedAnswer":{"@type":"Answer","text":"No. Results depend on product, traffic, offer, list quality and margins. We guarantee the work we scope: if the core flows in a signed Build or Engine scope are not live within 30 days because of us, we keep working at no extra charge until they are."}}
@@ -756,7 +785,7 @@ def write_home():
 </script>'''
     out = page(
         "Actimvated | Email Marketing Agency for Ecommerce Brands",
-        "Actimvated builds Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. $297 Activation Audit, credited toward The Build.",
+        "Klaviyo flows, campaigns and deliverability that turn paid traffic into repeat revenue. Activation Audit $297, credited toward your Build; Builds from $950.",
         "index.html", body, active="home", extra_head=jsonld)
     (ROOT / "index.html").write_text(out, encoding="utf-8")
     print("wrote index.html")
@@ -1032,9 +1061,9 @@ def work_body():
     <div class="reveal">
       <div class="eyebrow">Your turn</div>
       <h2 class="h2">Find the revenue already sitting in your account. <span class="accent-text">Then decide.</span></h2>
-      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days, and comes with a 90-day roadmap. If you want us to build it, you’ll know the scope and the price first.</p>
+      <p>The Activation Audit is $297, credited in full toward your Build if you book within 30 days, and comes with a 90-day roadmap. If you want us to build it, you’ll know the scope and the price first.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
-      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
+      <p class="source">$297, credited in full toward your Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1056,7 +1085,7 @@ def pricing_body():
         <div class="eyebrow">Pricing</div>
         <h1>Pricing, out in the open. <span class="accent-text">Terms in plain words.</span></h1>
       </div>
-      <p class="lead">Every engagement starts in the same place: the Activation Audit. It is $297, credited in full toward The Build if you book within 30 days. You see what’s leaking, what it’s worth fixing and what it costs before you commit to anything.</p>
+      <p class="lead">Every engagement starts with the Activation Audit at $297, credited in full toward your Build if you book within 30 days. Then choose the Build, Engine or advisory option that fits your store today, and move up as you grow. Payment plans are available.</p>
     </div>
   </div>
 </section>
@@ -1067,7 +1096,7 @@ def pricing_body():
       <div class="audit-panel__main">
         <div class="eyebrow">Step one, always</div>
         <h2 class="h2">The Email Activation Audit. <span class="accent-text">$297.</span></h2>
-        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it, built from your real numbers, before you commit to a retainer or decide anything. The full $297 is credited toward The Build if you book within 30 days.</p>
+        <p class="lead" style="margin-top:16px;max-width:52ch">A 20+ page teardown of your account and a 90-day plan to fix it, built from your real numbers, before you commit to a retainer or decide anything. The full $297 is credited toward whichever Build suits your store if you book within 30 days.</p>
         <div class="audit-includes">
           <div class="audit-include">{plan_check}<div><b>Flow scorecard</b><span>Every core flow graded on logic, timing, offer and revenue.</span></div></div>
           <div class="audit-include">{plan_check}<div><b>Campaign review</b><span>Recent sends: cadence, creative, segmentation and results.</span></div></div>
@@ -1080,7 +1109,7 @@ def pricing_body():
       <div class="audit-panel__side">
         <div class="eyebrow">The practical bits</div>
         <div class="audit-price">$297</div>
-        <p>Credited in full toward The Build if you book within 30 days. No obligation to hire us afterward.</p>
+        <p>Credited in full toward your Build if you book within 30 days. No obligation to hire us afterward.</p>
         <dl>
           <div class="fact"><dt>Length</dt><dd>20+ pages</dd></div>
           <div class="fact"><dt>Turnaround</dt><dd>3-5 business days</dd></div>
@@ -1099,78 +1128,26 @@ def pricing_body():
     <div class="section-head reveal">
       <div class="section-head__main">
         <div class="eyebrow">Monthly &amp; project pricing</div>
-        <h2 class="h2">Three ways to <span class="accent-text">work together.</span></h2>
-        <p class="lead">Start with the Activation Audit, then pick the route that fits. The Build is a fixed $1,950 with your $297 audit fee credited, and The Engine is $3,500 per month. Honest numbers, not a bait-and-switch.</p>
+        <h2 class="h2">A suitable option at <span class="accent-text">every store size.</span></h2>
+        <p class="lead">Every store is at a different stage, so there is no single package you have to fit into. Every engagement starts with the Activation Audit at $297, credited in full toward your Build if you book within 30 days. Then choose the Build and Engine level that suits your store today, and move up as you grow. Payment plans are available.</p>
       </div>
     </div>
-    <div class="plans">
-      <article class="plan reveal">
-        <span class="plan__tag">One-time project</span>
-        <h3 class="plan__name">The Build</h3>
-        <div class="plan__price">$1,950 fixed<small>$1,653 due after your audit credit</small></div>
-        <p class="plan__desc">For stores with no flows, or a foundation that needs fixing before campaigns can work.</p>
-        <ul class="plan__list">
-          <li>{plan_check}<span>Core flow map and strategy</span></li>
-          <li>{plan_check}<span>Three core flows built: welcome, cart/checkout, post-purchase</span></li>
-          <li>{plan_check}<span>Signup form and one campaign template</span></li>
-          <li>{plan_check}<span>Copy, design and build included</span></li>
-          <li>{plan_check}<span>2-3 week delivery, two revision rounds, 30 days of support</span></li>
-        </ul>
-        <div class="plan__foot">
-          <p class="small muted" style="margin-bottom:12px">Best for: stores doing roughly $15k-$80k a month who need the engine switched on.</p>
-          <a class="text-link" href="contact.html">Book my activation audit {ARROW}</a>
-        </div>
-      </article>
-      <article class="plan plan--featured reveal" data-delay="1">
-        <span class="plan__tag">Recommended</span>
-        <h3 class="plan__name">The Engine</h3>
-        <div class="plan__price">$3,500<small>Per month · 6-month minimum, then monthly</small></div>
-        <p class="plan__desc">For stores ready to run email properly every month and stop treating it as an afterthought.</p>
-        <ul class="plan__list">
-          <li>{plan_check}<span>Everything in The Build, live and optimised</span></li>
-          <li>{plan_check}<span>Up to 12 campaigns a month: plan, copy, design, build, schedule</span></li>
-          <li>{plan_check}<span>Flow optimisation and new flows as scope allows</span></li>
-          <li>{plan_check}<span>Deliverability and list-health monitoring</span></li>
-          <li>{plan_check}<span>Monthly report and biweekly working calls</span></li>
-          <li>{plan_check}<span>Reply within one business day</span></li>
-        </ul>
-        <div class="plan__foot">
-          <p class="small" style="margin-bottom:12px;color:rgba(248,244,236,.8)">Best for: established stores doing roughly $150k+ a month with a list worth waking up.</p>
-          <a class="btn btn--light btn--sm" href="contact.html">Book my activation audit {ARROW}</a>
-        </div>
-      </article>
-      <article class="plan reveal" data-delay="2">
-        <span class="plan__tag">Quoted after audit</span>
-        <h3 class="plan__name">Custom</h3>
-        <div class="plan__price">Let’s scope it<small>Project or retainer</small></div>
-        <p class="plan__desc">For migrations, deliverability rescues, launches or a team that needs something outside the two boxes.</p>
-        <ul class="plan__list">
-          <li>{plan_check}<span>Klaviyo or MailerLite migrations and rebuilds</span></li>
-          <li>{plan_check}<span>Deliverability and list recovery sprints</span></li>
-          <li>{plan_check}<span>Extra campaign capacity around launches</span></li>
-          <li>{plan_check}<span>Lifecycle strategy, segmentation and data projects</span></li>
-          <li>{plan_check}<span>Team training and a clean handoff</span></li>
-        </ul>
-        <div class="plan__foot">
-          <p class="small muted" style="margin-bottom:12px">Best for: complex accounts, unusual stacks or a one-off problem that needs a senior pair of hands.</p>
-          <a class="text-link" href="contact.html">Tell me what you need {ARROW}</a>
-        </div>
-      </article>
-    </div>
-    <p class="small muted reveal" style="margin-top:24px;max-width:78ch">The Activation Audit is $297, credited in full toward The Build if you book within 30 days. All prices are in USD and separate from platform fees, which are billed to you by Klaviyo or your email platform. The Build is a fixed-fee project. The Engine has a 6-month initial term, then runs month to month with 30 days’ notice. Extra campaigns or flows are quoted at a fixed rate in your proposal before work starts.</p>
+    {pricing_cards("page")}
+    {pricing_note()}
 
     <div class="pricing-compare reveal" aria-label="Compare plans">
       <table>
         <thead>
-          <tr><th scope="col">What changes</th><th scope="col">The Build</th><th scope="col">The Engine</th><th scope="col">Custom</th></tr>
+          <tr><th scope="col">What changes</th><th scope="col">The Build</th><th scope="col">The Engine</th><th scope="col">Advisory &amp; fixes</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Campaigns a month</th><td data-plan="The Build">None</td><td data-plan="The Engine">Up to 12</td><td data-plan="Custom">Scoped</td></tr>
-          <tr><th scope="row">Core flows</th><td data-plan="The Build">Three core flows built</td><td data-plan="The Engine">Built and optimised</td><td data-plan="Custom">Scoped</td></tr>
-          <tr><th scope="row">Deliverability</th><td data-plan="The Build">Set up correctly at launch</td><td data-plan="The Engine">Monitored and fixed</td><td data-plan="Custom">Rescue or rebuild</td></tr>
-          <tr><th scope="row">Reporting</th><td data-plan="The Build">30-day handoff report</td><td data-plan="The Engine">Monthly report and biweekly calls</td><td data-plan="Custom">Scoped</td></tr>
-          <tr><th scope="row">Term</th><td data-plan="The Build">One-time project</td><td data-plan="The Engine">6 months, then monthly</td><td data-plan="Custom">Project or retainer</td></tr>
-          <tr><th scope="row">Best for</th><td data-plan="The Build">Switching the engine on</td><td data-plan="The Engine">Running it every month</td><td data-plan="Custom">Complex or one-off needs</td></tr>
+          <tr><th scope="row">From</th><td data-plan="The Build">$950</td><td data-plan="The Engine">$1,250 / month</td><td data-plan="Advisory &amp; fixes">$450</td></tr>
+          <tr><th scope="row">Levels</th><td data-plan="The Build">Starter / Core / Growth</td><td data-plan="The Engine">Lite / Core / Growth</td><td data-plan="Advisory &amp; fixes">Single Flow Fix / Advisory / Custom</td></tr>
+          <tr><th scope="row">Campaigns a month</th><td data-plan="The Build">None</td><td data-plan="The Engine">4+ by level</td><td data-plan="Advisory &amp; fixes">Advisory only</td></tr>
+          <tr><th scope="row">Core flows</th><td data-plan="The Build">Scoped by level</td><td data-plan="The Engine">Optimised at your level</td><td data-plan="Advisory &amp; fixes">One flow rebuilt or rescue scope</td></tr>
+          <tr><th scope="row">Reporting</th><td data-plan="The Build">30-day handoff on Growth</td><td data-plan="The Engine">Monthly reporting</td><td data-plan="Advisory &amp; fixes">Monthly plan for your team</td></tr>
+          <tr><th scope="row">Term</th><td data-plan="The Build">One-time project</td><td data-plan="The Engine">Matched to your store, pause option</td><td data-plan="Advisory &amp; fixes">Per fix or monthly</td></tr>
+          <tr><th scope="row">Best for</th><td data-plan="The Build">Building the foundation</td><td data-plan="The Engine">Running email every month</td><td data-plan="Advisory &amp; fixes">In-house teams and one-off leaks</td></tr>
         </tbody>
       </table>
     </div>
@@ -1212,9 +1189,9 @@ def pricing_body():
       </div>
     </div>
     <div class="terms-grid reveal">
-      <div class="term"><b>01</b><h3>The audit is $297</h3><p>The full $297 is credited toward The Build if you book within 30 days. If the roadmap is all you need, take it and run.</p></div>
-      <div class="term"><b>02</b><h3>Six months, then monthly</h3><p>The Engine starts with a 6-month term so flows and campaigns have time to settle and compound. After that, month to month.</p></div>
-      <div class="term"><b>03</b><h3>30 days’ notice</h3><p>End The Engine after the initial term with 30 days’ written notice. No hostage tactics, no awkward call.</p></div>
+      <div class="term"><b>01</b><h3>The audit is $297</h3><p>The full $297 is credited toward your Build if you book within 30 days. If the roadmap is all you need, take it and run.</p></div>
+      <div class="term"><b>02</b><h3>A term matched to your store</h3><p>The Engine initial term is matched to your store in the proposal, then month to month. Start at the level that fits and move up as you grow.</p></div>
+      <div class="term"><b>03</b><h3>Pause instead of cancel</h3><p>If your store needs a breather, pause The Engine instead of cancelling. Pick back up when the timing is right; the details are set out in your proposal.</p></div>
       <div class="term"><b>04</b><h3>Your accounts stay yours</h3><p>We work as a collaborator. You own the platform, the data and the subscriber relationship. Platform fees are separate.</p></div>
     </div>
   </div>
@@ -1231,19 +1208,23 @@ def pricing_body():
     <div class="faq-list reveal" data-delay="1">
       <details class="faq-item" open>
         <summary>Why does the Activation Audit cost $297?</summary>
-        <div class="faq-item__body"><p>It’s the best sales call we know. We look inside your actual account and show you what we’d fix first, in order of what it’s worth. The full $297 is credited toward The Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that’s a fine outcome.</p></div>
+        <div class="faq-item__body"><p>It’s the best sales call we know. We look inside your actual account and show you what we’d fix first, in order of what it’s worth. The full $297 is credited toward your Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that’s a fine outcome.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>What if my store is small, or the packages do not fit?</summary>
+        <div class="faq-item__body"><p>Then we size the work to your store. Smaller stores usually start with a Starter Build at $950 or Engine Lite at $1,250 a month. Stores with an in-house person often start with Advisory at $497 a month. Payment plans are available on Builds, and the Engine initial term is matched to your store, with a pause option instead of cancellation. If none of the options fit exactly, tell us your stage after the audit and we will scope the version that does. We would rather fit the work to your store than lose you to a package that was the wrong shape.</p></div>
       </details>
       <details class="faq-item">
         <summary>What do you need from me to start a paid engagement?</summary>
         <div class="faq-item__body"><p>Access to your email platform and store data, brand assets, product information, an offer calendar and one decision-maker who can approve copy. We agree the exact scope and start date in writing before any invoice is sent.</p></div>
       </details>
       <details class="faq-item">
-        <summary>How many clients do you take at once?</summary>
-        <div class="faq-item__body"><p>A small number, because the person who audits your account is the person doing the work. If I can’t give your build proper attention this month, I’ll tell you and offer a real start date rather than cram you in.</p></div>
+        <summary>Do you cap the number of clients you take on?</summary>
+        <div class="faq-item__body"><p>No. There is no client cap. The Build, The Engine and the advisory options are sized for different store stages, so you do not have to wait for a slot or squeeze into a package built for a bigger store.</p></div>
       </details>
       <details class="faq-item">
         <summary>Do you offer refunds?</summary>
-        <div class="faq-item__body"><p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days. For paid work, the 30-day launch promise applies. Outside that, fees cover work already scheduled and delivered and are non-refundable. We’d rather fix a problem than hide behind a policy.</p></div>
+        <div class="faq-item__body"><p>The Activation Audit is $297, credited in full toward your Build if you book within 30 days. For paid work, the 30-day launch promise applies. Outside that, fees cover work already scheduled and delivered and are non-refundable. We’d rather fix a problem than hide behind a policy.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can you guarantee inbox placement or revenue?</summary>
@@ -1262,9 +1243,9 @@ def pricing_body():
     <div class="reveal">
       <div class="eyebrow">Start here</div>
       <h2 class="h2">Know what your programme needs <span class="accent-text">before you commit.</span></h2>
-      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days. The roadmap is yours, and the decision stays yours. That’s the whole funnel.</p>
+      <p>The Activation Audit is $297, credited in full toward your Build if you book within 30 days. Builds start at $950 and Engine plans at $1,250 a month. The roadmap is yours, and the decision stays yours. That’s the whole funnel.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
-      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
+      <p class="source">$297, credited in full toward your Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1300,7 +1281,7 @@ def about_body():
       <h2 class="h2">I’m Timothy. <span class="accent-text">I answer every audit myself.</span></h2>
       <p>I started Actimvated because most ecommerce brands don’t have an email problem. They have an activation problem. The platform is paid for. The list exists. A welcome email is technically live and a popup collects addresses. Then nothing: no second email, no cart sequence worth reading, no idea which campaign paid for itself.</p>
       <p>I’ve built email systems for skincare, fragrance, supplements, publishing and education brands across the US, UK, Canada and Denmark, in Klaviyo, MailerLite, Kit, Omnisend and Constant Contact. Some were full rebuilds. Some were a single deliverability fix that unlocked everything else.</p>
-      <p>You won’t meet an account manager or a junior. You’ll meet me, and I’ll be the one inside your account. I take on a small number of brands at a time because that’s the only way the work stays good.</p>
+      <p>You won’t meet an account manager or a junior. You’ll meet me, and I’ll be the one inside your account. I size the work to the store in front of me, because that’s the only way the work stays good.</p>
       <div class="profile-links">
         <a class="btn btn--primary btn--sm" href="contact.html">Work with me {ARROW}</a>
         <a class="text-link text-link--sm" href="https://contra.com/timolukoya" target="_blank" rel="noopener">Contra profile ↗</a>
@@ -1366,9 +1347,9 @@ def about_body():
     <div class="reveal">
       <div class="eyebrow">Let’s find out</div>
       <h2 class="h2">See what your email is <span class="accent-text">leaving on the table.</span></h2>
-      <p>The Activation Audit is $297, credited in full toward The Build if you book within 30 days, and comes with a 90-day roadmap. You’ll know what I’d fix before you decide whether to hire me.</p>
+      <p>The Activation Audit is $297, credited in full toward your Build if you book within 30 days, and comes with a 90-day roadmap. You’ll know what I’d fix before you decide whether to hire me.</p>
       <div class="cta-row"><a class="btn btn--primary" href="contact.html">Book my activation audit {ARROW}</a></div>
-      <p class="source">$297, credited in full toward The Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
+      <p class="source">$297, credited in full toward your Build if you book within 30 days. Delivered in 3 to 5 business days from access. Yours to keep, even if we never work together.</p>
     </div>
   </div>
 </section>
@@ -1404,22 +1385,24 @@ def write_pricing():
     faq = {
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": "Why does the Activation Audit cost $297?", "acceptedAnswer": {"@type": "Answer", "text": "It is the best sales call we know. We look inside your actual account and show you what we would fix first, in order of what it is worth. The full $297 is credited toward The Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that is a fine outcome."}},
-            {"@type": "Question", "name": "How many clients do you take at once?", "acceptedAnswer": {"@type": "Answer", "text": "A small number, because the person who audits your account is the person doing the work. If I cannot give your build proper attention this month, I will tell you and offer a real start date."}},
+            {"@type": "Question", "name": "Why does the Activation Audit cost $297?", "acceptedAnswer": {"@type": "Answer", "text": "It is the best sales call we know. We look inside your actual account and show you what we would fix first, in order of what it is worth. The full $297 is credited toward your Build if you book within 30 days, so if you go ahead you do not pay twice. If you take the roadmap and run it yourself, that is a fine outcome."}},
+            {"@type": "Question", "name": "What if my store is small, or the packages do not fit?", "acceptedAnswer": {"@type": "Answer", "text": SMALL_STORE_ANSWER}},
+            {"@type": "Question", "name": "Do you cap the number of clients you take on?", "acceptedAnswer": {"@type": "Answer", "text": NO_CAP_ANSWER}},
             {"@type": "Question", "name": "Can you guarantee inbox placement or revenue?", "acceptedAnswer": {"@type": "Answer", "text": "No. We fix what is in our control: authentication, domain activation, list quality, cadence, offer and creative, and report honestly on what changes."}},
         ],
     }
+    desc = "Email marketing pricing: Activation Audit $297 credited toward your Build, Builds from $950, Engine plans from $1,250 a month, single fixes from $450."
     extra = inner_jsonld(
         "WebPage",
         "Email marketing pricing and guarantee",
-        "Transparent email marketing pricing: a $297 Activation Audit credited toward The Build, The Build at $1,950 fixed, and The Engine at $3,500 per month.",
+        desc,
         "pricing.html",
         [("Home", "index.html"), ("Pricing", "pricing.html")],
         extra=[faq],
     )
     out = page(
         "Email Marketing Pricing & Activation Audit | Actimvated",
-        "Transparent email marketing pricing: a $297 Activation Audit credited toward The Build, The Build at $1,950 fixed, and The Engine at $3,500 per month.",
+        desc,
         "pricing.html", body, active="pricing", extra_head=extra)
     (ROOT / "pricing.html").write_text(out, encoding="utf-8")
     print("wrote pricing.html")
@@ -1541,14 +1524,14 @@ def write_terms():
 <p>These terms govern your use of this website and the services provided by Actimvated, a founder-led email marketing practice operated by Timothy Olukoya in Lagos, Nigeria. By requesting an Activation Audit, booking a call or engaging us for paid work, you agree to these terms. If a signed proposal or contract says something different, the signed document wins for that engagement.</p>
 
 <h2 id="audit">The Activation Audit</h2>
-<p>The Activation Audit is $297. It is based on the access, data and information you provide, and it is delivered as a written teardown and roadmap with a walkthrough call, normally within 3 to 5 business days from receiving access. The audit is general business advice, not legal, financial, tax or accounting advice. You are free to use it or not. The $297 fee is credited in full toward The Build if you book within 30 days. Booking the Activation Audit does not create an obligation to hire us for further work, and we are not obliged to accept every request.</p>
+<p>The Activation Audit is $297. It is based on the access, data and information you provide, and it is delivered as a written teardown and roadmap with a walkthrough call, normally within 3 to 5 business days from receiving access. The audit is general business advice, not legal, financial, tax or accounting advice. You are free to use it or not. The $297 fee is credited in full toward your Build if you book within 30 days. Booking the Activation Audit does not create an obligation to hire us for further work, and we are not obliged to accept every request.</p>
 
 <h2 id="paid">Paid engagements</h2>
 <p>Paid work is scoped and confirmed in writing before it starts. Unless your proposal says otherwise:</p>
 <ul>
-  <li><strong>The Build</strong> is a fixed-fee, one-time project at $1,950. The $297 Activation Audit fee is credited in full toward The Build if you book within 30 days, leaving $1,653 due. The fee is invoiced as set out in your proposal (normally 50% to reserve the start date and 50% before launch).</li>
-  <li><strong>The Engine</strong> is a monthly retainer at $3,500 per month with a 6-month initial term, then month to month. Monthly fees are invoiced in advance. After the initial term, either side may end it with 30 days’ written notice.</li>
-  <li><strong>Custom work</strong> is quoted per project or retainer and follows the payment schedule in its proposal.</li>
+  <li><strong>The Build</strong> is a fixed-fee, one-time project with three levels: Starter at $950, Core at $1,950 and Growth at $3,500. The $297 Activation Audit fee is credited in full toward your Build if you book within 30 days. The fee is invoiced as set out in your proposal (normally 50% to reserve the start date and 50% before launch), and payment plans are available on Builds.</li>
+  <li><strong>The Engine</strong> is a monthly retainer with three levels: Lite at $1,250 per month, Core at $3,500 per month and Growth at $5,500 per month. Its initial term is matched to your store in the signed proposal, then it runs month to month. You can pause The Engine instead of cancelling; paused periods and restart terms are set out in your proposal. Monthly fees are invoiced in advance.</li>
+  <li><strong>Advisory and single fixes</strong> include a Single Flow Fix from $450 to $750 (fixed price agreed before work starts), Advisory at $497 per month, and custom-scope work such as migrations, deliverability rescues and multi-store or multi-language programmes, quoted after your audit. They follow the payment schedule in the proposal.</li>
 </ul>
 <p>All prices are in US dollars unless stated otherwise, and are exclusive of bank transfer charges, taxes and third-party platform fees. You pay Klaviyo or your email platform directly for your subscription and usage. We do not accept responsibility for a platform’s pricing, outages or policy changes.</p>
 
@@ -1572,7 +1555,7 @@ def write_terms():
 <p>When a paid engagement is completed and paid for, you own the deliverables created specifically for you (flows, campaigns, templates and documentation) and the accounts they live in. We may keep general know-how, methods, templates and anonymised learnings, and may reference the work in our portfolio only where anonymity is preserved or you have given permission. Each side will keep the other’s non-public information confidential and use it only for the engagement. We sign client NDAs on request.</p>
 
 <h2 id="cancel">Cancellation</h2>
-<p>The Build can be cancelled in writing before the start date for a full refund of any deposit paid, less any third-party costs already committed on your behalf. After work starts, it can be cancelled for the unused portion of the fee, less work completed and costs committed. The Engine can be cancelled after its 6-month initial term with 30 days’ written notice; fees for the notice period remain payable. We may suspend or end an engagement if fees are overdue, if you ask us to do something unlawful or deceptive, or if the working relationship becomes abusive. We will give you a clear handover of what has been delivered.</p>
+<p>The Build can be cancelled in writing before the start date for a full refund of any deposit paid, less any third-party costs already committed on your behalf. After work starts, it can be cancelled for the unused portion of the fee, less work completed and costs committed. The Engine initial term is matched to your store in the signed proposal; after that it runs month to month, and you can pause The Engine instead of cancelling as set out in your proposal. We may suspend or end an engagement if fees are overdue, if you ask us to do something unlawful or deceptive, or if the working relationship becomes abusive. We will give you a clear handover of what has been delivered.</p>
 
 <h2 id="liability">Liability</h2>
 <p>To the fullest extent permitted by law, Actimvated is not liable for indirect, incidental, special or consequential losses, lost profits, lost revenue, lost data or reputational harm arising from the services or this website. Our total liability for any claim relating to an engagement is limited to the fees you paid us for that engagement in the three months before the claim arose. Nothing in these terms limits liability that cannot be limited by law.</p>
@@ -1617,7 +1600,7 @@ def contact_body():
       <div class="contact-steps">
         <div class="contact-step"><b>01</b><div><strong>I reply within one business day.</strong><span>With a straight answer on fit and the next step.</span></div></div>
         <div class="contact-step"><b>02</b><div><strong>We sign an NDA and get access.</strong><span>Collaborator access to your email platform and read access to store data. Nothing else.</span></div></div>
-        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3-5 business days from access.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough. $297, credited in full toward The Build if you book within 30 days.</span></div></div>
+        <div class="contact-step"><b>03</b><div><strong>Your audit lands in 3-5 business days from access.</strong><span>20+ pages, a ranked 90-day roadmap and a 30-minute walkthrough. $297, credited in full toward your Build if you book within 30 days.</span></div></div>
         <div class="contact-step"><b>04</b><div><strong>You decide.</strong><span>Take the roadmap and run, or we scope the build together. No pressure either way.</span></div></div>
       </div>
       <p class="contact-direct">Prefer email? <a href="mailto:{EMAIL}?subject=Activation%20audit%20question">{EMAIL}</a>. I read it myself.</p>
@@ -1633,7 +1616,7 @@ def contact_body():
       <div class="form-head">
         <div>
           <h2 class="h2">Request the Activation Audit</h2>
-          <p>$297, credited in full toward The Build if you book within 30 days. No newsletter.</p>
+          <p>$297, credited in full toward your Build if you book within 30 days. No newsletter.</p>
         </div>
         <span class="form-badge">Reply in 1 business day</span>
       </div>
@@ -1707,13 +1690,13 @@ def write_contact():
     jsonld = inner_jsonld(
         "ContactPage",
         "Book an Email Activation Audit",
-        "Request the $297 Activation Audit for your ecommerce store. Credited toward The Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
+        "Request the $297 Activation Audit for your ecommerce store. Credited toward your Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
         "contact.html",
         [("Home", "index.html"), ("Contact", "contact.html")],
     )
     out = page(
         "Book an Email Activation Audit | Actimvated",
-        "Request the $297 Activation Audit for your ecommerce store. Credited toward The Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
+        "Request the $297 Activation Audit for your ecommerce store. Credited toward your Build if booked within 30 days. Reply in 1 business day; audit in 3-5 days.",
         "contact.html", body, extra_head=jsonld)
     (ROOT / "contact.html").write_text(out, encoding="utf-8")
     print("wrote contact.html")
@@ -1736,7 +1719,7 @@ def thank_you_body():
     <div class="next-grid reveal">
       <div class="next-step"><b>01</b><h3>I read it myself.</h3><p>Within one business day you get a straight reply: fit, questions, next step. No automated sequence.</p></div>
       <div class="next-step"><b>02</b><h3>We sign an NDA and get access.</h3><p>If it’s a fit, I send a short NDA, confirm the $297 Activation Audit and ask for collaborator access to your email platform and store data.</p></div>
-      <div class="next-step"><b>03</b><h3>Your audit lands in 3-5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep. The $297 is credited in full toward The Build if you book within 30 days.</p></div>
+      <div class="next-step"><b>03</b><h3>Your audit lands in 3-5 days.</h3><p>20+ pages, a ranked 90-day roadmap and a 30-minute call to walk through it. Yours to keep. The $297 is credited in full toward your Build if you book within 30 days.</p></div>
     </div>
     <div class="cta-row" style="margin-top:40px">
       <a class="btn btn--primary" href="work.html">Read a case study while you wait {ARROW}</a>
