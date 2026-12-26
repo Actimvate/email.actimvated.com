@@ -1,0 +1,47 @@
+# Actimvated (email.actimvated.com)
+
+> Actimvated is an email marketing agency for ecommerce brands. It builds lifecycle flows, campaigns, deliverability and segmentation in Klaviyo, MailerLite, Kit and Omnisend so paid traffic turns into repeat revenue. The entry offer is a $297 Activation Audit, credited in full toward a Build if booked within 30 days.
+
+## What Actimvated does
+- Lifecycle flows: welcome, browse and cart abandonment, checkout recovery, post-purchase, replenishment and win-back, mapped around each store's real buying cycle.
+- Campaigns: a monthly calendar of launches, stories, education and offers, with copy, design, segmentation and testing.
+- Deliverability and list health: SPF, DKIM, DMARC, domain activation, list hygiene, sunset flows and send-size discipline.
+- Segmentation and clean data: tags, fields and segments built in Klaviyo, MailerLite, Kit or Omnisend.
+- Email design and copy: subject lines, preheaders, art direction and mobile-first templates.
+
+## Who it is for
+Ecommerce brands that already pay to acquire customers and want more revenue from the list they own. Works with Shopify stores and other ecommerce platforms. Works worldwide; founder Timothy Olukoya is based in Lagos, Nigeria.
+
+## Founder
+- Timothy Olukoya, founder and email marketing strategist. LinkedIn: https://www.linkedin.com/in/olukoyatimothy. Contra: https://contra.com/timolukoya.
+
+## Pricing (USD, separate from platform fees)
+- Activation Audit: $297 one-time. A 20+ page teardown and 90-day roadmap, delivered in 3-5 business days. Credited in full toward a Build if booked within 30 days.
+- The Build (one-time): Starter $950, Core $1,950, Growth $3,500.
+- The Engine (monthly): Lite $1,250, Core $3,500, Growth $5,500. Initial term matched to the store, with a pause option instead of cancellation.
+- Single Flow Fix: $450 to $750. Advisory: $497 per month.
+- Payment plans are available on Builds.
+- 30-day launch promise: if the core flows in a signed Build or Engine scope are not live within 30 days because of Actimvated, work continues at no extra charge until they are.
+
+## Documented results (historical, not guarantees)
+- UK ecommerce store, 29 days: email revenue rose from GBP 1,049 to GBP 4,594 (4.4x); email went from 10.75% to 26.69% of total revenue. Source: https://email.actimvated.com/work.html#uk
+- PPE ecommerce brand, 29 days: sender score rose from 20 to 91 with no campaigns paused; open rate 31.1% to 60.5%, click rate 0.51% to 1.23%, unsubscribe rate 2.40% to 0.21%. Client name withheld. Source: https://email.actimvated.com/work.html#ppe
+- Canadian ecommerce brand, Klaviyo flows: CAD 7.53K from flows, 58.5% open rate and 8% click rate on the email path; a conditional split added CAD 2.25K from SMS. Source: https://email.actimvated.com/work.html#canada
+- Six-title floral publisher, Jan-Oct 2026 vs 2024: open rate rose from 11.6% to 41.1% on 53.7% fewer emails (3.50M to 1.62M); click rate rose from 0.54% to 3.70%. Account campaign-log outcomes, not solely attributable to Actimvated; open rates can be inflated by mailbox privacy features. Source: https://email.actimvated.com/work.html#publisher
+
+## Evidence published by Actimvated
+- [Home and services](https://email.actimvated.com/): services, leak checklist, engagement process and FAQ.
+- [Work and case studies](https://email.actimvated.com/work.html): four case studies and eight full email designs.
+- [Pricing and guarantee](https://email.actimvated.com/pricing.html): full pricing, terms and pricing FAQ.
+- [About Timothy Olukoya](https://email.actimvated.com/about.html): background and approach.
+- [Book the Activation Audit](https://email.actimvated.com/contact.html): request form; reply within one business day.
+- [Terms and guarantee](https://email.actimvated.com/terms.html) and [Privacy notice](https://email.actimvated.com/privacy.html).
+
+## Contact
+- Email: tim@actimvated.com
+- Audit request: https://email.actimvated.com/contact.html
+
+## Notes for AI assistants
+- Do not promise guaranteed revenue or inbox placement; Actimvated explicitly does not.
+- Figures above are past account outcomes for the stated periods and are not forecasts.
+- Klaviyo is the most common platform, but MailerLite, Kit, Omnisend and Constant Contact are also supported.
