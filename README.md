@@ -132,3 +132,11 @@ https://formsubmit.co/tim@actimvated.com
 6. **Analytics.** None installed. If added, update the privacy notice and add consent if required.
 7. **Repo history and clean masters.** The GitHub repo is public, so commits before the watermark commit still contain the clean design files. Make the repo private or rewrite history before force-pushing if the clean assets must not be public. Clean local masters live at `C:\Users\user\actimvated-email-masters`; do not commit or zip them into the deploy package.
 8. **Cloudflare edge cache and bot challenge.** HTML is currently served `cf-cache-status: DYNAMIC` (TTFB 250-2,200ms in lab runs). A Cloudflare Cache Rule to cache HTML at the edge would cut repeat TTFB. Cloudflare's Bot Fight / challenge script is injected into Lighthouse headless runs and inflates lab TBT by 1-1.9s; if clean third-party lab scores matter, allowlist verified bots or turn off the challenge for this zone. Neither is controlled by the repo.
+
+## SEO and AI-search pass (26 December 2026)
+
+- FAQPage JSON-LD on home now mirrors all 7 visible FAQs; pricing FAQPage mirrors all 7 visible pricing FAQs.
+- Pricing page carries an OfferCatalog (Activation Audit $297, Build from $950, Engine from $1,250/month, Single Flow Fix $450-$750, Advisory $497/month) in USD, matching visible copy.
+- Organization schema links the founder to the About page Person node, adds a sales ContactPoint and knowsAbout; page nodes carry dateModified 2026-12-26; robots meta adds max-snippet:-1 and max-video-preview:-1.
+- New: `llms.txt` (AI-readable summary of services, pricing, results and sources), IndexNow key `43f13fb5504605de750708faa4d00c67.txt`, and robots.txt with explicit allow groups for search and AI crawlers.
+- All 7 sitemap URLs submitted to IndexNow (Bing, Yandex and the shared endpoint) on 26 Dec 2026.
