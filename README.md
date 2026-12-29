@@ -99,15 +99,16 @@ GitHub Pages rebuilds in about a minute. Cloudflare caches assets for up to four
 
 ## Contact form
 
-The form posts to FormSubmit:
+The form posts to FormSubmit through its endpoint alias, which maps to `tim@actimvated.com` without putting the plain address in the form action:
 
 ```
-https://formsubmit.co/tim@actimvated.com
+https://formsubmit.co/a0cab489050dcaa62cee2667f428abb9
 ```
 
-- **First submission requires activation.** FormSubmit emails `tim@actimvated.com` a confirmation link. Click it once. After that, submissions arrive as a table and redirect to `https://email.actimvated.com/thank-you.html`.
+- **Activation: DONE 29 December 2026.** The activation link sent to `tim@actimvated.com` was clicked, and a post-activation test submission arrived and rendered the "Request received" flow. Submissions arrive as a table and redirect to `https://email.actimvated.com/thank-you.html`.
+- The alias is FormSubmit's recommended replacement for a naked email address in the form action. It is public form configuration, not a secret. It lives in `FORM_ENDPOINT` in `research/build_site.py`.
 - Hidden fields already included: `_subject`, `_next`, `_template=table`, `_captcha=false` and a `_honey` honeypot.
-- To change inbox, update `EMAIL` in `research/build_site.py`, regenerate, and update any remaining hard-coded links.
+- To change inbox, update the destination in FormSubmit, then update `EMAIL`, `FORM_ENDPOINT` if FormSubmit issues a new alias, and any remaining hard-coded links in `research/build_site.py`, then regenerate.
 
 ## Quality checks run after v2
 
@@ -124,7 +125,7 @@ https://formsubmit.co/tim@actimvated.com
 
 ## Still to do (business/hosting, not design)
 
-1. **Activate the FormSubmit inbox** with one test submission from the live site, then click the confirmation email sent to `tim@actimvated.com`.
+1. **FormSubmit inbox: DONE 29 December 2026.** Activation link clicked, post-activation test arrived, and the live form now uses FormSubmit's endpoint alias instead of the plain email address.
 2. **Pricing menu: DONE 26 December 2026.** The January 2027 paste (`15-site-update-paste-january-2027.md`) is live site-wide: Activation Audit $297 credited toward your Build, Build from $950 (Starter $950 / Core $1,950 / Growth $3,500), Engine from $1,250/month (Lite $1,250 / Core $3,500 / Growth $5,500), Advisory and single fixes from $450 (Single Flow Fix $450-$750, Advisory $497/month), no client cap, payment plans on Builds, Engine term matched to the store with pause instead of cancellation. Old 6-month minimum, $1,950 fixed, $1,653 due and "toward The Build" wording removed site-wide. The 30-day launch promise stays; legal review of the updated terms is still outstanding.
 3. **Confirm design labels.** The gallery says it is a mix of client emails and self-initiated concepts. If you tell me which are paid client work, each card can get a "Client work" or "Concept" tag.
 4. **Optional publisher permission.** The floral publisher case is anonymised pending written permission; naming it would make the case stronger.

@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://email.actimvated.com"
 EMAIL = "tim@actimvated.com"
+FORM_ENDPOINT = "https://formsubmit.co/a0cab489050dcaa62cee2667f428abb9"
 UPDATED = "26 December 2026"
 
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.1 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -1606,7 +1607,7 @@ def contact_body():
       <p class="contact-direct">Prefer email? <a href="mailto:{EMAIL}?subject=Activation%20audit%20question">{EMAIL}</a>. I read it myself.</p>
     </div>
 
-    <form class="contact-form reveal" data-contact-form action="https://formsubmit.co/{EMAIL}" method="POST" novalidate>
+    <form class="contact-form reveal" data-contact-form action="{FORM_ENDPOINT}" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New activation audit request from email.actimvated.com">
       <input type="hidden" name="_next" value="{SITE}/thank-you.html">
       <input type="hidden" name="_template" value="table">

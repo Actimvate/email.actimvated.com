@@ -111,7 +111,7 @@ The current source of truth for price and offer copy is the pasted `15-site-upda
 ## 6. Open items before/after launch
 
 1. **Hosting and DNS: DONE 17 Dec 2026.** Deployed to GitHub Pages at `Actimvate/email.actimvated.com`; proxied Cloudflare CNAME `email` -> `actimvate.github.io`; HTTPS via Cloudflare; HTTP redirects to HTTPS; GitHub custom domain verified.
-2. **Form activation:** the contact form posts to FormSubmit `tim@actimvated.com`. Submit once on the live site and click the confirmation email.
+2. **Form activation: DONE 29 Dec 2026.** The contact form posts to FormSubmit through the endpoint alias `a0cab489050dcaa62cee2667f428abb9`, which maps to `tim@actimvated.com`. The activation email was confirmed, a post-activation test submission arrived, and the live form now uses the alias in its `action` attribute instead of the naked email address. See section 10.
 3. **Pricing menu: DONE 26 Dec 2026.** The January 2027 paste superseded the 23 Dec ladder: Activation Audit $297 credited toward your Build; Build from $950 (Starter $950 / Core $1,950 / Growth $3,500); Engine from $1,250/month (Lite $1,250 / Core $3,500 / Growth $5,500) with term matched to store and pause instead of cancellation; Advisory and single fixes from $450 (Single Flow Fix $450-$750, Advisory $497/month); payment plans on Builds; no client cap. See sections 4 and 9.
 4. **Design labels:** confirm which gallery pieces were paid client work vs self-initiated concepts so per-card tags can replace the blanket note.
 5. **Publisher permission:** optional; if Travis gives written permission for naming and metrics, the anonymised case can be upgraded. Never publish MailerLite screenshots with personal data.
@@ -168,7 +168,7 @@ Source: `actimvated-site-patch-2026-12-23.md`, supplied by the client after five
 - axe-core WCAG 2.0/2.1 A+AA: 0 violations on all 9 pages, 1440x900 and 390x844; no console errors or failed requests; 0 horizontal overflow at 375, 390, 768, 900, 1024, 1099, 1100, 1200, 1280, 1366, 1440, 1600 and 1920px; anchors land at 112px; rail, dialog and form validation still pass.
 - Partner strip measurements: 1440px 404px tall, heading left 56-527px, body 824-1384px, CTA 236x50px; 375px 573px tall, content 20-355px, zero overflow; 1920px shell centred 296-1624px.
 - Meta descriptions 95-155 chars and titles 33-56 chars on all pages; one H1 per page; JSON-LD parses; sitemap has 2026-12-23 lastmod.
-- Not done: audit billing/collection mechanism (no payment provider connected), legal review of the revised paid-audit terms, and FormSubmit inbox confirmation remain open.
+- Not done: audit billing/collection mechanism (no payment provider connected) and legal review of the revised paid-audit terms remain open. FormSubmit inbox activation was completed separately on 29 Dec 2026 (section 10).
 
 ### Legal note
 Terms now state the Activation Audit is $297, delivered in 3 to 5 business days from access, credited in full toward The Build within 30 days, and that fees for work scheduled and delivered are non-refundable outside the 30-day launch promise. This matches the patch without inventing a separate audit refund policy; a lawyer should review before relying on it.`
@@ -196,7 +196,13 @@ Source: `15-site-update-paste-january-2027.md`, prepared 26 December 2026 from a
 - Required new prices present on home and Pricing: $950, $1,950, $3,500, $1,250, $5,500, $497, $450. New heading appears once on home and once on Pricing. All three tier sub-lines, closing line, hero edit, step 01 edit, process-foot closing line, new FAQ (home + pricing, visible + JSON-LD), final CTA edit, no-cap FAQ and partner strip verified.
 - Layout: 1440px home cards 711px (Build), 743px (Engine, 16px lift), 711px (Advisory); pricing note 183px; 390px cards 709-812px, zero overflow; comparison table 4 columns on desktop, mobile labelled rows. Hero fits 1280x720 (copy bottom 629px), 1100x800 (663px) and 1440x900 (756px) with the longer hero note.
 - axe-core WCAG 2.0/2.1 A+AA: 0 violations on all 9 pages at 1440x900 and 390x844. 0 console errors, 0 failed requests, 0 broken links/assets/srcset; 0 horizontal overflow at 375, 390, 768, 900, 1024, 1099, 1100, 1200, 1280, 1366, 1440, 1600, 1920px. Rail, dialog and form validation (3 errors, focuses first name) pass. JSON-LD parses on every page; every page has one H1 and one robots meta; sitemap lastmod 2026-12-26.
-- Not done: no payment provider connected for audit or payment plans; legal review of the updated paid-audit credit/refund and Engine pause terms remains open; FormSubmit inbox confirmation remains open.
+- Not done: no payment provider connected for audit or payment plans; legal review of the updated paid-audit credit/refund and Engine pause terms remains open. FormSubmit inbox activation was completed on 29 Dec 2026 (section 10).
 
 ### Legal note
 The 26 Dec paste describes pause instead of cancellation and payment plans on Builds but does not give a full pause/cancellation schedule. Terms say the initial term, paused periods and restart terms are set out in the proposal, and payment plans are available on Builds and set out in the proposal. This avoids inventing a detailed policy beyond the supplied summary; a lawyer should review before relying on it.
+
+## 10. FormSubmit activation (29 Dec 2026)
+
+The live contact form test triggered FormSubmit's activation email to `tim@actimvated.com`. The activation link was clicked, and a post-activation submission arrived and returned the "Request received" thank-you flow.
+
+FormSubmit recommends replacing the plain inbox address in the form `action` with the random endpoint string issued in its activation email. Applied: `FORM_ENDPOINT = "https://formsubmit.co/a0cab489050dcaa62cee2667f428abb9"` in `research/build_site.py`, regenerated `contact.html`, deployed, and verified with a live test submission. The visible `mailto:` links and email text still show `tim@actimvated.com` normally. The alias is public form configuration, not a secret, so keep it with the contact form code unless the destination inbox or FormSubmit setup changes.
